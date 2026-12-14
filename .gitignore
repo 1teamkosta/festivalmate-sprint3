@@ -1,0 +1,36 @@
+# 공통 — OS 및 IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+
+# 공통 — 로컬 환경변수 및 로그
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
+logs/
+
+# UI 서버 — React + Vite
+/ui/node_modules/
+/ui/dist/
+/ui/dist-ssr/
+/ui/coverage/
+*.tsbuildinfo
+.eslintcache
+
+# APP 서버 — Spring Boot + Maven
+/app/target/
+/app/**/application-local.yml
+/app/**/application-local.yaml
+/app/**/application-local.properties
+/app/**/application-secret.yml
+/app/**/application-secret.yaml
+/app/**/application-secret.properties
