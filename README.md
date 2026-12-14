@@ -1,4 +1,4 @@
-# Sprint2
+# Sprint3
 
 ## KOSTA 팀프로젝트 1조 저장소입니다.
 
