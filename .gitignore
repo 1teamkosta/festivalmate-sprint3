@@ -1,14 +1,16 @@
 # 공통 — OS 및 IDE
-.DS_Store
+*.DS_Store
 Thumbs.db
 Desktop.ini
 .idea/
-.vscode/
+*.idea
+**/.vscode/*
+!/.vscode/extensions.json
 *.iml
 *.ipr
 *.iws
-*.swp
-*.swo
+*.sw?
+*.local
 
 # 공통 — 로컬 환경변수 및 로그
 .env
@@ -19,18 +21,57 @@ Desktop.ini
 logs/
 
 # UI 서버 — React + Vite
-/ui/node_modules/
+node_modules/
 /ui/dist/
 /ui/dist-ssr/
 /ui/coverage/
 *.tsbuildinfo
 .eslintcache
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+/ui/npm-debug.log*
+/ui/yarn-debug.log*
+/ui/yarn-error.log*
+/ui/pnpm-debug.log*
+/ui/lerna-debug.log*
 
 # APP 서버 — Spring Boot + Maven
 /app/target/
+/app/HELP.md
+/app/.mvn/wrapper/maven-wrapper.jar
 /app/**/application-local.yml
 /app/**/application-local.yaml
 /app/**/application-local.properties
 /app/**/application-secret.yml
 /app/**/application-secret.yaml
 /app/**/application-secret.properties
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# STS
+/app/.apt_generated
+/app/.classpath
+/app/.factorypath
+/app/.project
+/app/.settings
+/app/.springBeans
+/app/.sts4-cache
+
+# NetBeans
+/app/nbproject/private/
+/app/nbbuild/
+/app/dist/
+/app/nbdist/
+/app/.nb-gradle/
+/app/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### mac ###
+/app/src/.DS_Store
+/app/src/main/.DS_Store
+/app/src/main/java/.DS_Store
+/app/src/main/java/kr/.DS_Store
+/app/src/main/java/kr/swdl/.DS_Store
