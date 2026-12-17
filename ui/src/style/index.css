@@ -1,4 +1,4 @@
-@import './style/reset.css';
+@import url(reset.css);
 
 :root{
 /* 사용자 컬러 */

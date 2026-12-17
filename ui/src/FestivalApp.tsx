@@ -1,5 +1,4 @@
 import { Route, Routes } from 'react-router'
-import './style/index.css'
 import MyPage from './pages/user/MyPage'
 import Festivals from './pages/festival/Festivals'
 import MyClubs from './pages/club/MyClubs'
