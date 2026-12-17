@@ -1,0 +1,382 @@
+:where(
+  .button,
+  .round-button,
+  .text-field,
+  .search-field,
+  .festival-card,
+  .list-card,
+  .member-row
+) {
+  color: var(--color-black);
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+  line-height: 1.35;
+}
+
+.button,
+.round-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--main-color-blue);
+  background: var(--main-color-blue);
+}
+
+.button {
+  min-height: 48px;
+  padding: 8px 22px;
+  border-radius: 10px;
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.button-full {
+  min-height: 53px;
+  width: 100%;
+}
+
+.button-rounded {
+  width: min(233px, 100%);
+  border-radius: 999px;
+}
+
+.button-outline,
+.button-google {
+  border-width: 2px;
+  color: var(--color-black);
+  background: var(--color-white);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.button-danger {
+  border-color: var(--color-red);
+  background: var(--color-red);
+}
+
+.button-edit,
+.button-delete {
+  min-width: 45px;
+  min-height: 26px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--color-gray-500);
+  border-color: currentColor;
+  background: var(--color-white);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.button-delete {
+  color: var(--color-red);
+}
+
+.round-button-tag {
+  gap: 3px;
+  min-height: 41px;
+  padding: 6px 12px;
+  border-color: var(--color-gray-500);
+  border-radius: 999px;
+  background: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.round-button-selected {
+  border: 2px solid var(--main-color-blue);
+  padding: 5px 11px;
+}
+
+.round-button-selected svg {
+  color: var(--main-color-blue);
+}
+
+.round-button-icon {
+  width: min(85px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--color-white);
+}
+
+.text-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.text-field label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.text-field input {
+  min-width: 0;
+  width: 100%;
+  min-height: 53px;
+  padding: 10px 19px;
+  border: 1px solid var(--color-gray-100);
+  border-radius: 10px;
+  background: var(--color-gray-100);
+  font-size: 16px;
+}
+
+.text-field input[type="password"] {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.text-field-outline input {
+  border-color: var(--color-gray-500);
+  background: var(--color-white);
+}
+
+.text-field p {
+  color: var(--color-gray-500);
+  font-size: 13px;
+}
+
+.text-field-success p {
+  color: var(--main-color-blue);
+}
+
+.text-field-error input {
+  border-color: var(--color-red);
+}
+
+.text-field-error p {
+  color: var(--color-red);
+}
+
+.text-field input::placeholder,
+.search-field input::placeholder {
+  color: var(--color-gray-500);
+  opacity: 1;
+}
+
+.search-field {
+  display: flex;
+  align-items: stretch;
+  min-height: 53px;
+  border-radius: 20px;
+  background: var(--color-gray-100);
+}
+
+.search-field-outlined {
+  min-height: 50px;
+  border: 1px solid var(--color-gray-500);
+  background: var(--color-white);
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.search-field input:focus,
+.search-field-type select:focus {
+  outline: none;
+}
+
+.search-field-submit {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-field-submit {
+  min-width: 50px;
+  padding-inline: 10px;
+}
+
+.search-field-outlined .search-field-submit {
+  color: var(--color-gray-500);
+}
+
+.search-field-type {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-gray-500);
+  border-radius: 0 20px 20px 0;
+}
+
+.search-field-type select {
+  min-width: 85px;
+  padding: 0 21px 0 8px;
+  border-radius: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-field-type svg {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  color: var(--color-gray-500);
+  pointer-events: none;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.search-field-type path {
+  fill: currentColor;
+}
+
+.festival-card,
+.list-card {
+  cursor: pointer;
+}
+
+.festival-card {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.festival-poster {
+  position: relative;
+  aspect-ratio: 116 / 141;
+  background: var(--color-cyan-pastel);
+}
+
+.festival-tag {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  max-width: calc(100% - 8px);
+  padding: 3px 8px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 999px;
+  background: var(--color-white);
+  font-size: 10px;
+}
+
+.festival-card h3,
+.festival-card p,
+.festival-tag,
+.list-card h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.festival-card p,
+.list-card-date,
+.member-role,
+.member-popularity,
+.member-remove,
+.member-transfer {
+  color: var(--color-gray-500);
+}
+
+.list-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 90px;
+  padding: 8px clamp(12px, 5vw, 20px) 10px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: 10px;
+  background: var(--color-gray-25);
+}
+
+.list-card h3 {
+  font-size: clamp(16px, 5vw, 20px);
+  font-weight: 600;
+}
+
+.list-card-footer,
+.list-card-count,
+.member-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-card-footer {
+  justify-content: space-between;
+}
+
+.list-card-date {
+  font-size: 12px;
+}
+
+.list-card-count {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.member-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.member-info {
+  display: grid;
+  flex: 0 1 max(13rem, 60%);
+  grid-template-columns: 32px minmax(0, 1fr) 3.2em 1.7em;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.member-info img {
+  display: block;
+  width: 100%;
+}
+
+.member-name {
+  overflow-wrap: anywhere;
+}
+
+.member-actions {
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.member-like,
+.member-dislike {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  color: var(--color-white);
+  background: var(--color-gray-100);
+}
+
+:is(.member-like, .member-dislike) path {
+  fill: currentColor;
+}
+
+.member-like svg {
+  transform: rotate(-90deg);
+}
+
+.member-dislike svg {
+  transform: rotate(90deg);
+}
+
+.member-remove {
+  display: grid;
+  place-items: center;
+}
+
+.member-transfer {
+  padding: 3px 6px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 999px;
+  font-size: 11px;
+}

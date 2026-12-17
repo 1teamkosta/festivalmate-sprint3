@@ -98,6 +98,10 @@ button {
   padding: 0;
 }
 
+button:enabled {
+  cursor: pointer;
+}
+
 /* 링크 스타일 제거 */
 a {
   text-decoration: none;
