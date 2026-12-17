@@ -1,19 +1,17 @@
 package kr.swdl.sprint2.service;
 
-import kr.swdl.sprint2.repository.FestivalListQuery;
-import kr.swdl.sprint2.repository.FestivalsRepository;
-import kr.swdl.sprint2.service.properties.ProgressStatus;
-import kr.swdl.sprint2.service.properties.Status;
-import kr.swdl.sprint2.vo.Festival;
+import kr.swdl.sprint2.festival.FestivalListQuery;
+import kr.swdl.sprint2.festival.FestivalsRepository;
+import kr.swdl.sprint2.festival.FestivalsService;
+import kr.swdl.sprint2.util.properties.ProgressStatus;
+import kr.swdl.sprint2.util.properties.Status;
+import kr.swdl.sprint2.festival.Festival;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.text.ParseException;
 import java.util.List;
 
 @SpringBootTest

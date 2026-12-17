@@ -1,7 +1,8 @@
 package kr.swdl.sprint2.repository;
 
-import kr.swdl.sprint2.service.properties.PageProperties;
-import kr.swdl.sprint2.vo.Notice;
+import kr.swdl.sprint2.notice.Notice;
+import kr.swdl.sprint2.notice.NoticeRepository;
+import kr.swdl.sprint2.util.properties.PageProperties;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

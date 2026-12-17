@@ -1,19 +1,10 @@
 package kr.swdl.sprint2.service;
-import kr.swdl.sprint2.dto.UserDTO;
-import kr.swdl.sprint2.dto.UserDetailDTO;
-import kr.swdl.sprint2.repository.UserListQuery;
-import kr.swdl.sprint2.repository.UserRepository;
-import kr.swdl.sprint2.service.properties.Status;
+import kr.swdl.sprint2.user.*;
 
-import kr.swdl.sprint2.service.properties.UserStatus;
-import kr.swdl.sprint2.vo.User;
-import kr.swdl.sprint2.vo.UserActivity;
-import org.apache.ibatis.ognl.ASTChain;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
 import java.util.List;

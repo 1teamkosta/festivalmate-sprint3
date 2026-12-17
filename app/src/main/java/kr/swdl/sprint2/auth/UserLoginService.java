@@ -1,8 +1,7 @@
 package kr.swdl.sprint2.auth;
 
-import kr.swdl.sprint2.repository.LoginRepository;
-import kr.swdl.sprint2.service.properties.AccountRole;
-import kr.swdl.sprint2.vo.User;
+import kr.swdl.sprint2.util.properties.AccountRole;
+import kr.swdl.sprint2.user.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

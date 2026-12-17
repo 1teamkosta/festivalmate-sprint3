@@ -1,9 +1,10 @@
 package kr.swdl.sprint2.service;
 
-import kr.swdl.sprint2.dto.NoticeDTO;
-import kr.swdl.sprint2.repository.ListQuery;
-import kr.swdl.sprint2.repository.NoticeRepository;
-import kr.swdl.sprint2.vo.Notice;
+import kr.swdl.sprint2.notice.NoticeDTO;
+import kr.swdl.sprint2.util.ListQuery;
+import kr.swdl.sprint2.notice.NoticeRepository;
+import kr.swdl.sprint2.notice.Notice;
+import kr.swdl.sprint2.notice.NoticeService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

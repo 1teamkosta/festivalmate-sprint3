@@ -1,15 +1,13 @@
 package kr.swdl.sprint2.auth;
 
-import kr.swdl.sprint2.service.properties.AccountRole;
-import kr.swdl.sprint2.vo.User;
+import kr.swdl.sprint2.util.properties.AccountRole;
+import kr.swdl.sprint2.user.User;
 import org.jspecify.annotations.Nullable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 
 public class UserLoginDetail implements UserDetails {
     private AccountRole accountRole;

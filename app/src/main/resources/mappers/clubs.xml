@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="kr.swdl.sprint2.repository.ClubRepository">
-    <select id="getClubs" resultType="kr.swdl.sprint2.vo.Club">
+<mapper namespace="kr.swdl.sprint2.club.ClubRepository">
+    <select id="getClubs" resultType="kr.swdl.sprint2.club.Club">
         SELECT c.club_number as clubNumber, c.status, f.festival_number as festivalNumber , f.festival_name as festivalName, c.club_name as clubName, c.purpose, a.account_number as accountNumber, a.nickname, c.created_at as createdAt
         FROM clubs c
         JOIN festivals f ON f.FESTIVAL_NUMBER = c.FESTIVAL_NUMBER
@@ -47,7 +47,7 @@
         </where>
     </select>
 
-    <select id="getClubDetail" resultType="kr.swdl.sprint2.vo.Club">
+    <select id="getClubDetail" resultType="kr.swdl.sprint2.club.Club">
         SELECT
             c.club_number AS clubNumber,c.status,c.club_name AS clubName,c.meeting_date AS meetingDate,
             c.created_at AS createdAt,f.festival_number AS festivalNumber,f.festival_name AS festivalName,
@@ -63,7 +63,7 @@
         WHERE c.club_number = #{clubNumber}
     </select>
 
-    <select id="getClubUser" resultType="kr.swdl.sprint2.vo.Attendee">
+    <select id="getClubUser" resultType="kr.swdl.sprint2.club.Attendee">
         SELECT a.account_number as accountNumber, a.NICKNAME, atd.ATTENDEE_ROLE as attendeeRole
         FROM accounts a
                  JOIN attendees atd ON atd.ACCOUNT_NUMBER = a.ACCOUNT_NUMBER

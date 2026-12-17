@@ -1,9 +1,10 @@
 package kr.swdl.sprint2.service;
 
-import kr.swdl.sprint2.dto.TagDetailDTO;
-import kr.swdl.sprint2.repository.TagListQuery;
-import kr.swdl.sprint2.service.properties.Status;
-import kr.swdl.sprint2.service.properties.TagType;
+import kr.swdl.sprint2.tag.TagDetailDTO;
+import kr.swdl.sprint2.tag.TagListQuery;
+import kr.swdl.sprint2.util.properties.Status;
+import kr.swdl.sprint2.util.properties.TagType;
+import kr.swdl.sprint2.tag.TagService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
