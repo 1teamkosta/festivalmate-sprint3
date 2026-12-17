@@ -31,17 +31,17 @@ function MemberRow(props: MemberRowProps) {
         <div className="member-actions">
           {props.showLikes && (
             <>
-              <button type="button" className="member-like" title={nickname + " 추천"}>
+              <button type="button" className="member-like">
                 <HugeiconsIcon icon={PlayIcon} size={22} />
               </button>
-              <button type="button" className="member-dislike" title={nickname + " 비추천"}>
+              <button type="button" className="member-dislike">
                 <HugeiconsIcon icon={PlayIcon} size={22} />
               </button>
             </>
           )}
           {props.showOwnerActions && (
             <>
-              <button type="button" className="member-remove" title={nickname + " 내보내기"}>
+              <button type="button" className="member-remove">
                 <HugeiconsIcon icon={LogoutSquare02Icon} size={20} />
               </button>
               <button type="button" className="member-transfer">위임</button>

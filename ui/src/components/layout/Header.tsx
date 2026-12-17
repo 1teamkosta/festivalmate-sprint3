@@ -27,7 +27,6 @@ function Header() {
           ref={menuButton}
           type="button"
           className="header-menu"
-          title={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
           onClick={() => setMenuOpen(!menuOpen)}
         >
           <HugeiconsIcon icon={Menu01Icon} size={42} strokeWidth={1.7} />

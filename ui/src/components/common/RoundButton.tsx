@@ -10,15 +10,14 @@ interface TagButtonProps extends Tag {
 
 interface IconButtonProps {
   buttonStyle: "add" | "up";
-  label: string;
 }
 
 function RoundButton(props: TagButtonProps | IconButtonProps) {
-  if ("label" in props) {
+  if (!("tagNumber" in props)) {
     const icon = props.buttonStyle === "up" ? ArrowUp01Icon : Add01Icon;
 
     return (
-      <button type="button" className="round-button round-button-icon" title={props.label}>
+      <button type="button" className="round-button round-button-icon">
         <HugeiconsIcon icon={icon} size={props.buttonStyle === "up" ? 44 : 36} strokeWidth={2.6} />
       </button>
     );

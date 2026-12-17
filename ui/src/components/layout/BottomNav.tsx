@@ -10,9 +10,9 @@ interface BottomNavProps {
 }
 
 const pages = [
-  { name: "clubs", label: "내 모임 조회", icon: UserGroup02Icon },
-  { name: "festivals", label: "축제 조회", icon: Home03Icon },
-  { name: "myPage", label: "마이페이지", icon: UserCircleIcon },
+  { name: "clubs", icon: UserGroup02Icon },
+  { name: "festivals", icon: Home03Icon },
+  { name: "myPage", icon: UserCircleIcon },
 ] as const;
 
 function BottomNav(props: BottomNavProps) {
@@ -23,7 +23,6 @@ function BottomNav(props: BottomNavProps) {
           <button
             key={page.name}
             type="button"
-            title={page.label}
             className={page.name === props.activePage ? "bottom-nav-active" : undefined}
             onClick={() => props.onPageChange(page.name)}
           >

@@ -15,7 +15,6 @@ function SideMenu(props: SideMenuProps) {
         type="button"
         className="side-menu-back"
         tabIndex={-1}
-        title="사이드 메뉴 닫기"
         onClick={props.onClose}
       />
       <nav className="side-menu">

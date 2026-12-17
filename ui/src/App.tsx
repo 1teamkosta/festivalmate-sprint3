@@ -94,7 +94,7 @@ export function App() {
             {festivals.map(festival => <FestivalCard key={festival.festivalNumber} {...festival} />)}
           </div>
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
-            <RoundButton buttonStyle="up" label="맨 위로" />
+            <RoundButton buttonStyle="up" />
           </div>
         </section>
 
@@ -103,7 +103,7 @@ export function App() {
           <SearchField />
           <ClubCard {...club} />
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
-            <RoundButton buttonStyle="add" label="모임 생성" />
+            <RoundButton buttonStyle="add" />
           </div>
         </section>
 

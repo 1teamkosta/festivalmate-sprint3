@@ -26,7 +26,7 @@ function SearchField(props: SearchFieldProps) {
         defaultValue={props.value ?? ""}
         placeholder={props.placeholder}
       />
-      <button type="button" className="search-field-submit" title="검색">
+      <button type="button" className="search-field-submit">
         <HugeiconsIcon icon={Search01Icon} size={28} />
       </button>
     </div>
