@@ -1,5 +1,5 @@
 export interface Popularity {
-  col: number;
-  col2?: number;
+  popularityNumber: number;
+  reviewedAccountNumber?: number;
   accountNumber?: number;
 }

@@ -1,7 +1,7 @@
 export interface Attendee {
   attendeeId: number;
   attendeeRole?: number;
-  isKick?: unknown;
+  isKick?: number;
   clubNumber?: number;
   accountNumber?: number;
 }

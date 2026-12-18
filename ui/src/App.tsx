@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Button from "./components/common/Button";
 import ClubCard from "./components/common/ClubCard";
 import FestivalCard from "./components/common/FestivalCard";
@@ -8,7 +7,6 @@ import RoundButton from "./components/common/RoundButton";
 import SearchField from "./components/common/SearchField";
 import TextField from "./components/common/TextField";
 import BottomNav from "./components/layout/BottomNav";
-import type { BottomPage } from "./components/layout/BottomNav";
 import Header from "./components/layout/Header";
 import type { Club } from "./types/club";
 import type { Festival } from "./types/festival";
@@ -48,8 +46,6 @@ const heading = { fontSize: 22, fontWeight: 700 };
 const row = { display: "flex", flexWrap: "wrap" as const, alignItems: "center", gap: 8 };
 
 export function App() {
-  const [activePage, setActivePage] = useState<BottomPage>("festivals");
-
   return (
     <>
       <Header />
@@ -128,7 +124,7 @@ export function App() {
           <NoticeCard {...notice} />
         </section>
       </main>
-      <BottomNav activePage={activePage} onPageChange={setActivePage} />
+      <BottomNav />
     </>
   );
 }
