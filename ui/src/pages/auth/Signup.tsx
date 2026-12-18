@@ -10,7 +10,7 @@ interface SignupProps {
   emailTaken?: boolean;
 }
 
-function Signup({ idAvailable = false, emailTaken = false }: SignupProps) {
+function Signup(props: SignupProps) {
   return (
     <>
       <Header />
@@ -24,7 +24,7 @@ function Signup({ idAvailable = false, emailTaken = false }: SignupProps) {
 
         <div className="signup-fields">
           <TextField label="닉네임" />
-          <TextField label="아이디" status={idAvailable ? "id-available" : "default"} />
+          <TextField label="아이디" status={props.idAvailable ? "id-available" : "default"} />
           <TextField
             label="비밀번호"
             type="password"
@@ -34,8 +34,8 @@ function Signup({ idAvailable = false, emailTaken = false }: SignupProps) {
           <TextField
             label="이메일"
             type="email"
-            status={emailTaken ? "error" : "default"}
-            message={emailTaken ? "이미 등록된 이메일입니다" : undefined}
+            status={props.emailTaken ? "error" : "default"}
+            message={props.emailTaken ? "이미 등록된 이메일입니다" : undefined}
           />
         </div>
 

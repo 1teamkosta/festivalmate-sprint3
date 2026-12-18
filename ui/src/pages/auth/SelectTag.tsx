@@ -1,24 +1,38 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router";
 import Button from "../../components/common/Button";
 import RoundButton from "../../components/common/RoundButton";
 import Header from "../../components/layout/Header";
 import type { Tag } from "../../types/tag";
+import { allTags, tags } from "../../utils/tagData";
 import "./selectTag.css";
 
-// axios 연결하면 지워야함 토글 함수도...
-const tags: Tag[] = [
-  { tagNumber: 1, tagName: "음식" },
-  { tagNumber: 2, tagName: "전통 / 문화" },
-];
-
 function SelectTag() {
-  const [selectedTags, setSelectedTags] = useState<number[]>([]);
+  const { state } = useLocation();
+  const fromMyPage = Boolean(state?.tags);
+  const options = fromMyPage ? allTags : tags;
+  const [selectedTags, setSelectedTags] = useState<Tag[]>(state?.tags ?? []);
 
-  function toggleTag(number: number) {
-    setSelectedTags(current =>
-      current.includes(number)
-        ? current.filter(tag => tag !== number)
-        : [...current, number]
+  function toggleTag(tag: Tag, selected: boolean) {
+    if (selected) {
+      setSelectedTags(selectedTags.filter(item => item.tagNumber !== tag.tagNumber));
+    } else {
+      setSelectedTags([...selectedTags, tag]);
+    }
+  }
+
+  const tagButtons = [];
+
+  for (let i = 0; i < options.length; i++) {
+    const tag = options[i];
+    const selected = selectedTags.some(item => item.tagNumber === tag.tagNumber);
+    tagButtons.push(
+      <RoundButton
+        key={tag.tagNumber}
+        {...tag}
+        selected={selected}
+        onClick={() => toggleTag(tag, selected)}
+      />
     );
   }
 
@@ -32,16 +46,16 @@ function SelectTag() {
         </div>
         <div className="select-tag-list">
           {/*axios 연결후 아래 수정 필요함. */}
-          {tags.map(tag => (
-            <RoundButton
-              key={tag.tagNumber}
-              {...tag}
-              selected={selectedTags.includes(tag.tagNumber)}
-              onClick={() => toggleTag(tag.tagNumber)}
-            />
-          ))}
+          {tagButtons}
         </div>
-        <Button fullWidth>등록하기</Button>
+        {fromMyPage ? (
+          <Link to="/user/mypage" replace state={{ tags: selectedTags }}
+            className="button button-primary button-full">
+            등록하기
+          </Link>
+        ) : (
+          <Button fullWidth>등록하기</Button>
+        )}
       </main>
     </>
   );

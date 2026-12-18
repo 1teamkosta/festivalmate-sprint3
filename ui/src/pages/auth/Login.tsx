@@ -6,11 +6,7 @@ import TextField from "../../components/common/TextField";
 import Header from "../../components/layout/Header";
 import "./login.css";
 
-interface LoginProps {
-  passwordError?: boolean;
-}
-
-function Login({ passwordError = false }: LoginProps) {
+function Login(props: { passwordError?: boolean }) {
   return (
     <>
       <Header />
@@ -27,8 +23,8 @@ function Login({ passwordError = false }: LoginProps) {
           <TextField
             label="비밀번호"
             type="password"
-            status={passwordError ? "error" : "default"}
-            message={passwordError ? "비밀번호가 일치하지 않습니다" : undefined}
+            status={props.passwordError ? "error" : "default"}
+            message={props.passwordError ? "비밀번호가 일치하지 않습니다" : undefined}
           />
         </div>
 
