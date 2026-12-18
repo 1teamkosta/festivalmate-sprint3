@@ -1,7 +1,8 @@
 package kr.swdl.sprint2.service;
-import kr.swdl.sprint2.repository.ClubListQuery;
-import kr.swdl.sprint2.service.properties.Purpose;
-import kr.swdl.sprint2.service.properties.Status;
+import kr.swdl.sprint2.club.ClubListQuery;
+import kr.swdl.sprint2.club.service.ClubService;
+import kr.swdl.sprint2.util.properties.Purpose;
+import kr.swdl.sprint2.util.properties.Status;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

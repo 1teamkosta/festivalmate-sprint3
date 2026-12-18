@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>관리자 대시보드 | 축제메이트</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link th:href="@{/css/component.css}" rel="stylesheet">
+    <link th:href="@{/css/index.css}" rel="stylesheet">
+    <script th:src="@{/js/dashboard.js}" defer></script>
+</head>
+<body data-admin-page="dashboard">
+    <a class="visually-hidden-focusable skip-link" href="#main-content">본문 바로가기</a>
+    <div th:replace="~{component/header}"></div>
+    <div th:replace="~{component/sidebar}"></div>
+
+    <main id="main-content" class="admin-main" tabindex="-1">
+        <div class="container-fluid">
+            <div class="mb-4">
+                <h1 class="h3 fw-bold mb-2">
+                    <span>안녕하세요,</span>
+                    <span th:text="${#authentication.principal.nickname}">김관리</span>님
+                </h1>
+                <p class="text-secondary small mb-0">축제와 회원의 주요 현황을 한눈에 확인하세요.</p>
+            </div>
+
+            <!-- 화면 구성용 예시 값. 추후 서버에서 집계한 데이터로 교체한다. -->
+            <section class="row g-3 mb-4" aria-label="주요 현황">
+                <div class="col-12 col-md-4">
+                    <div class="dashboard-summary-card">
+                        <h2 class="dashboard-summary-label"><span class="dashboard-summary-mark" aria-hidden="true"></span>등록된 축제 수</h2>
+                        <p class="dashboard-summary-value"><span th:text="${countByFestival}">248</span><span class="fs-6 fw-normal text-secondary ms-2">개</span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="dashboard-summary-card">
+                        <h2 class="dashboard-summary-label"><span class="dashboard-summary-mark" aria-hidden="true"></span>전체 회원 수</h2>
+                        <p class="dashboard-summary-value"><span th:text="${festivalReviewCount}">12,480</span><span class="fs-6 fw-normal text-secondary ms-2">명</span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="dashboard-summary-card">
+                        <h2 class="dashboard-summary-label"><span class="dashboard-summary-mark" aria-hidden="true"></span>오늘 신규 회원</h2>
+                        <p class="dashboard-summary-value"><span th:text="${attendeeCount}">312</span><span class="fs-6 fw-normal text-secondary ms-2">명</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="dashboard-card dashboard-festivals" aria-labelledby="dashboard-festivals-heading">
+                    <div class="dashboard-card-heading">
+                        <h2 id="dashboard-festivals-heading">최근 등록 축제 현황</h2>
+                        <a class="dashboard-more" th:href="@{/admin/festivalsView}">전체 보기 →</a>
+                    </div>
+                    <div class="dashboard-festival-table-wrap">
+                        <table class="table align-middle dashboard-table mb-0">
+                            <caption class="visually-hidden">최근 축제 현황 예시</caption>
+                            <thead class="text-center">
+                                <tr><th scope="col" class="text-start">축제 이름</th><th scope="col">장소</th><th scope="col">기간</th><th scope="col">진행상황</th></tr>
+                            </thead>
+                            <tbody class="text-center">
+                                <tr th:each="festival : ${getRecentFestival}">
+                                    <td class="text-start fw-medium"><a class="list-detail-link" th:href="@{/admin/festivalDetailView/{id}(id=${festival.festivalNumber})}"
+                                                                        th:text="${festival.festivalName}">서울 재즈 페스티벌</a></td>
+                                    <td class="dashboard-festival-place" title="서울특별시 송파구 올림픽공원 야외무대">서울특별시 송파구 올림픽공원 야외무대</td>
+                                    <td>
+                                        <time th:text="${festival.startDate}"></time><br>~
+                                        <time th:text="${festival.endDate}"></time>
+                                    </td>
+                                    <td>
+                                        <span class="dashboard-status"
+                                              th:classappend="${festival.progressStatus == 0 ? 'dashboard-status-ended' : (festival.progressStatus == 1 ? 'dashboard-status-current' : 'dashboard-status-upcoming')}"
+                                              th:text="${festival.progressStatus == 0 ? '종료' : (festival.progressStatus == 1 ? '진행 중' : '진행 예정')}"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="dashboard-card dashboard-genre" aria-labelledby="dashboard-genre-heading">
+                    <div class="dashboard-card-heading">
+                        <h2 id="dashboard-genre-heading">사용 중인 태그 분포</h2>
+<!--                        <a class="dashboard-more" href="tags/tags.html">태그 보기 →</a>-->
+                    </div>
+                    <div class="dashboard-genre-content">
+                        <div class="dashboard-donut" role="img" id="dashboard-genre-chart" aria-label="사용 중인 태그 분포">
+                            <svg class="dashboard-donut-chart" id="dashboard-genre-segments" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
+                            <div class="dashboard-donut-label" aria-hidden="true"><strong th:text="${countByTag}">0</strong><span>전체 태그</span></div>
+                        </div>
+                        <ul class="dashboard-legend" id="dashboard-genre-legend"
+                            aria-label="태그별 비율">
+                            <li th:each="tag : ${getGenreTagDistribution}" th:attr="data-color=${tag.color}, data-percent=${tag.percent}">
+                                <span class="dashboard-legend-dot" th:style="|background-color: ${tag.color};|"></span>
+                                <span th:text="${tag.tagName}"></span>
+                                <strong th:text="|${tag.percent}%|"></strong>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="dashboard-card dashboard-low-popularity" aria-labelledby="dashboard-low-popularity-heading">
+                    <div class="dashboard-card-heading">
+                        <h2 id="dashboard-low-popularity-heading">인기도 낮은 회원</h2>
+                        <a class="dashboard-more" th:href="@{/admin/usersView}">전체 보기 →</a>
+                    </div>
+                    <p class="small text-secondary mb-3">인기도가 낮은 순으로 5명을 표시합니다.</p>
+                    <div class="table-responsive">
+                        <table class="table align-middle dashboard-low-popularity-table mb-0">
+                            <caption class="visually-hidden">인기도 오름차순 회원 예시</caption>
+                            <thead><tr><th scope="col">닉네임</th><th scope="col" class="text-center">인기도</th></tr></thead>
+                            <tbody>
+                                <tr th:each="user : ${bottom5ByPopularity}">
+                                    <td>
+                                        <a class="list-detail-link"
+                                           th:href="@{/admin/userDetailView/{id}(id=${user.accountNumber})}"
+                                           th:text="${user.nickname}"></a>
+                                    </td>
+                                    <td class="text-center fw-semibold" th:text="${user.popularity}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="dashboard-card dashboard-activity" aria-labelledby="dashboard-activity-heading">
+                    <div class="dashboard-card-heading"><h2 id="dashboard-activity-heading">사용자 누적 활동 현황</h2></div>
+                    <dl class="row g-0 mb-0">
+                        <div class="col-4 dashboard-activity-item"><dt>축제 평가 수</dt><dd><svg class="dashboard-activity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span th:text="${countByFestivalReview}">18,432</span></dd></div>
+                        <div class="col-4 dashboard-activity-item"><dt>모임 참여자 수</dt><dd><svg class="dashboard-activity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 21v-2a6 6 0 0 0-4-5.7"/></svg><span th:text="${countByAttendee}">28,000</span></dd></div>
+                        <div class="col-4 dashboard-activity-item"><dt>찜한 축제 수</dt><dd><svg class="dashboard-activity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span th:text="${likedFestivalCount}">5,362</span></dd></div>
+                    </dl>
+                </section>
+
+                <section class="dashboard-card dashboard-interests" aria-labelledby="dashboard-interests-heading">
+                    <div class="dashboard-card-heading">
+                        <h2 id="dashboard-interests-heading">사용자 선택 관심사 TOP 5</h2>
+                    </div>
+                    <ol class="dashboard-ranking">
+                        <li><span class="dashboard-rank" aria-label="1위">1</span><span class="dashboard-interest-tag" data-interest-tag="음악" th:text="${top5ByPopularity[0].tagName}"  th:style="|background-color: ${top5ByPopularity[0].color};|">음악</span><span class="dashboard-ranking-count" th:text="${top5ByPopularity[0].count}">3,842회</span></li>
+                        <li><span class="dashboard-rank" aria-label="2위">2</span><span class="dashboard-interest-tag" data-interest-tag="먹거리" th:text="${top5ByPopularity[1].tagName}" th:style="|background-color: ${top5ByPopularity[1].color};|">먹거리</span><span class="dashboard-ranking-count" th:text="${top5ByPopularity[1].count}">2,415회</span></li>
+                        <li><span class="dashboard-rank" aria-label="3위">3</span><span class="dashboard-interest-tag" data-interest-tag="전시" th:text="${top5ByPopularity[2].tagName}" th:style="|background-color: ${top5ByPopularity[2].color};|">전시</span><span class="dashboard-ranking-count" th:text="${top5ByPopularity[2].count}">2,177회</span></li>
+                        <li><span class="dashboard-rank" aria-label="4위">4</span><span class="dashboard-interest-tag" data-interest-tag="도시" th:text="${top5ByPopularity[3].tagName}" th:style="|background-color: ${top5ByPopularity[3].color};|">도시</span><span class="dashboard-ranking-count" th:text="${top5ByPopularity[3].count}">1,892회</span></li>
+                        <li><span class="dashboard-rank" aria-label="5위">5</span><span class="dashboard-interest-tag" data-interest-tag="체험" th:text="${top5ByPopularity[4].tagName}" th:style="|background-color: ${top5ByPopularity[4].color};|">체험</span><span class="dashboard-ranking-count" th:text="${top5ByPopularity[4].count}">1,434회</span></li>
+                    </ol>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
