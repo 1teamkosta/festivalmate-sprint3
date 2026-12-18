@@ -1,4 +1,4 @@
-import type { Notice } from "../../types/notice";
+import type { Notice } from "../types/notice";
 
 // 목록과 상세 화면에서 함께 사용하는 예시 공지
 export const notices: Notice[] = [
