@@ -1,0 +1,179 @@
+@import url("./root.css");
+@import url("./header.css");
+@import url("./sidebar.css");
+
+/*공통배치, 버튼, 입력창, 페이지 네이션...*/
+
+body {
+    margin: 0;
+    color: var(--admin-text);
+    background-color: #f5f6f8;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+}
+
+.admin-main {
+    margin-left: 220px;
+    padding: calc(72px + 36px) 24px 40px;
+}
+
+/* 버튼·페이지 선택·입력 포커스를 파란색으로 통일한다. */
+.btn-primary {
+    --bs-btn-color: var(--admin-on-primary);
+    --bs-btn-bg: var(--admin-primary);
+    --bs-btn-border-color: var(--admin-primary);
+    --bs-btn-hover-color: var(--admin-on-primary);
+    --bs-btn-hover-bg: var(--admin-primary-hover);
+    --bs-btn-hover-border-color: var(--admin-primary-hover);
+    --bs-btn-active-color: var(--admin-on-primary);
+    --bs-btn-active-bg: var(--admin-primary-active);
+    --bs-btn-active-border-color: var(--admin-primary-active);
+    --bs-btn-disabled-color: var(--admin-on-primary);
+    --bs-btn-disabled-bg: var(--admin-primary);
+    --bs-btn-disabled-border-color: var(--admin-primary);
+    --bs-btn-focus-shadow-rgb: 22, 93, 255;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--admin-primary);
+    --bs-btn-border-color: var(--admin-primary);
+    --bs-btn-hover-color: var(--admin-on-primary);
+    --bs-btn-hover-bg: var(--admin-primary);
+    --bs-btn-hover-border-color: var(--admin-primary);
+    --bs-btn-active-color: var(--admin-on-primary);
+    --bs-btn-active-bg: var(--admin-primary-hover);
+    --bs-btn-active-border-color: var(--admin-primary-hover);
+    --bs-btn-disabled-color: var(--admin-primary);
+    --bs-btn-disabled-border-color: var(--admin-primary);
+    --bs-btn-focus-shadow-rgb: 22, 93, 255;
+}
+
+.pagination {
+    --bs-pagination-color: var(--admin-primary);
+    --bs-pagination-hover-color: var(--admin-primary-hover);
+    --bs-pagination-hover-bg: var(--admin-primary-soft);
+    --bs-pagination-focus-color: var(--admin-primary-hover);
+    --bs-pagination-focus-bg: var(--admin-primary-soft);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem var(--admin-focus-ring);
+    --bs-pagination-active-color: var(--admin-on-primary);
+    --bs-pagination-active-bg: var(--admin-primary);
+    --bs-pagination-active-border-color: var(--admin-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 0.25rem var(--admin-focus-ring);
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 1040;
+    padding: 8px 12px;
+    background-color: #fff;
+}
+
+@media (max-width: 767.98px) {
+    .admin-main {
+        margin-left: 0;
+        padding: 24px 4px;
+    }
+}
+
+/* 목록 일괄 선택·상태 변경 UI. 실제 선택/적용 동작은 추후 연결한다. */
+.list-toolbar > form {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.list-toolbar .list-bulk-actions {
+    flex-shrink: 0;
+}
+
+.list-toolbar .list-bulk-status,
+.list-toolbar .list-bulk-actions .btn {
+    min-height: 42px;
+}
+
+.list-bulk-status {
+    width: 150px;
+}
+
+.list-selection-column {
+    width: 48px;
+    min-width: 48px;
+    text-align: center;
+}
+
+.list-selection-input {
+    margin: 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.list-selection-input:checked {
+    background-color: var(--admin-primary);
+    border-color: var(--admin-primary);
+}
+
+.list-selection-input:focus {
+    border-color: var(--admin-primary-border);
+    box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+/* 모임·회원 목록은 내부 스크롤 동작을 유지하고 스크롤바 표시만 숨긴다. */
+body[data-admin-page="club"] .table-responsive,
+body[data-admin-page="users"] .table-responsive {
+    scrollbar-width: none;
+}
+body[data-admin-page="club"] .table-responsive::-webkit-scrollbar,
+body[data-admin-page="users"] .table-responsive::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+/* 관리 목록의 열 이름은 동일한 글자 크기를 사용한다. */
+.festival-table thead th,
+.club-table thead th,
+.user-table thead th,
+.tag-table thead th {
+    font-size: 0.875rem;
+}
+
+/* 목록 컬럼 정렬 버튼 */
+.list-detail-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.list-detail-link:hover,
+.list-detail-link:focus-visible {
+    color: var(--admin-primary);
+    text-decoration: underline;
+}
+
+.column-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.column-sort span {
+    color: var(--admin-muted);
+    font-size: 0.85em;
+}
+
+.column-sort:focus-visible {
+    outline: 2px solid var(--admin-text);
+    outline-offset: 4px;
+    border-radius: 2px;
+}

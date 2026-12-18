@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>모임 관리 | 축제메이트</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link th:href="@{/css/component.css}" rel="stylesheet">
+    <link th:href="@{/css/clubs.css}" rel="stylesheet">
+    <script th:src="@{/js/list.js}" defer></script>
+    <script th:src="@{/js/clubs.js}" defer></script>
+</head>
+<body data-admin-page="club">
+    <a class="visually-hidden-focusable skip-link" href="#main-content">본문 바로가기</a>
+    <div th:replace="~{component/header}"></div>
+    <div th:replace="~{component/sidebar}"></div>
+
+    <main id="main-content" class="admin-main" tabindex="-1">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+                <h1 class="h3 fw-bold mb-0">모임 관리</h1>
+            </div>
+            <section class="bg-white border rounded-3 p-4" aria-labelledby="club-list-heading">
+                <h2 id="club-list-heading" class="visually-hidden">모임 목록과 검색</h2>
+                <div class="nav nav-tabs club-tabs mb-4" role="tablist" aria-label="모임 종류">
+                    <button class="nav-link active" type="button" role="tab" id="club-all-tab" data-club-type-tab="all" aria-selected="true" aria-controls="club-tab-panel">전체</button>
+                    <button class="nav-link" type="button" role="tab" id="club-food-tab" data-club-type-tab="food" aria-selected="false" aria-controls="club-tab-panel" tabindex="-1">음식메이트</button>
+                    <button class="nav-link" type="button" role="tab" id="club-festival-tab" data-club-type-tab="festival" aria-selected="false" aria-controls="club-tab-panel" tabindex="-1">축제메이트</button>
+                </div>
+                <div role="tabpanel" id="club-tab-panel" aria-labelledby="club-all-tab">
+                    <!-- 일괄 상태 변경 UI: 전체 선택·상태 적용 동작은 추후 연결한다. -->
+                    <div class="list-toolbar d-flex flex-wrap align-items-center gap-3 mb-3">
+                        <div class="list-bulk-actions d-flex flex-wrap align-items-center gap-2" role="group" aria-label="선택한 모임 상태 변경">
+                            <label class="small text-secondary me-1" for="club-bulk-status">선택 항목</label>
+                            <select class="form-select form-select-sm list-bulk-status" id="club-bulk-status" name="bulkStatus">
+                                <option value="">변경할 상태</option>
+                                    <option value="visible">공개</option>
+                                    <option value="hidden">비공개</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm"
+                                    type="button"
+                                    data-bulk-action="club"
+                                    th:attr="data-update-url=@{/admin/clubs/state}">
+                                상태 변경
+                            </button>
+                        </div>
+                        <form class="club-search d-flex flex-column flex-sm-row gap-2 ms-auto" aria-label="모임 검색">
+                            <div class="club-search-setting">
+                                <label class="visually-hidden" for="club-search-type">검색 기준</label>
+                                <select class="form-select" id="club-search-type" name="searchType" required>
+                                    <option value="">검색 유형</option>
+                                    <option value="festivalName">축제 이름</option>
+                                    <option value="clubName">모임 이름</option>
+                                    <option value="nickname">모임 개설자</option>
+                                </select>
+                            </div>
+                            <div class="flex-grow-1">
+                                <label class="visually-hidden" for="club-keyword">검색어</label>
+                                <div class="input-group">
+                                    <input class="form-control" id="club-keyword" name="keyword" type="search" placeholder="검색어를 입력하세요">
+                                    <button class="btn btn-outline-primary" type="submit">검색</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <p class="small text-secondary mb-2" id="club-result-count" role="status">검색 결과 <span th:text="${totalCount}">11</span>건</p>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle club-table mb-0">
+                            <caption class="visually-hidden">모임 관리 예시 목록, 페이지당 10개</caption>
+                        <!-- 탭·검색 결과와 관계없이 동일한 열 너비를 사용한다. -->
+                        <colgroup>
+                            <col class="club-column-select">
+                            <col class="club-column-number">
+                            <col class="club-column-status">
+                            <col class="club-column-name">
+                            <col class="club-column-name">
+                            <col class="club-column-purpose">
+                            <col class="club-column-host">
+                            <col class="club-column-date">
+                        </colgroup>
+                            <thead class="table-light text-center">
+                                <tr>
+                                    <th scope="col" class="list-selection-column">
+                                        <input class="form-check-input list-selection-input" type="checkbox" id="club-select-all" aria-label="현재 페이지 모임 전체 선택">
+                                    </th>
+                                    <th scope="col">번호</th>
+                                    <th scope="col">
+                                        <details class="club-status-filter" id="club-status-filter">
+                                            <summary>상태 <span class="fs-6" aria-hidden="true">▾</span><span class="visually-hidden"> 필터</span></summary>
+                                            <div class="club-status-options" role="group" aria-label="공개 상태 필터">
+                                                <button type="button" data-status-filter="all" aria-pressed="true">전체</button>
+                                                <button type="button" data-status-filter="visible" aria-pressed="false">공개만 보기</button>
+                                                <button type="button" data-status-filter="hidden" aria-pressed="false">비공개만 보기</button>
+                                            </div>
+                                        </details>
+                                    </th>
+                                    <th scope="col">축제 이름</th>
+                                    <th scope="col">모임 이름</th>
+                                    <th scope="col" class="club-purpose">모임 목적</th>
+                                    <th scope="col" class="club-host-heading">모임 개설자</th>
+
+                                    <th scope="col"><button type="button" class="column-sort" data-sort="createdAt" aria-label="개설일 정렬">개설일 <span class="fs-6" aria-hidden="true">↕</span></button></th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center" id="club-list">
+                                <tr data-club-type="festival" data-status="visible" th:each="club : ${clubs}">
+                                    <td class="list-selection-column"><input class="form-check-input list-selection-input" type="checkbox" name="clubIds" th:value="${club.clubNumber}" aria-label="모임 1번 선택"></td>
+                                    <td data-field="clubId" th:text="${club.clubNumber}">1</td>
+                                    <td><span class="badge"  th:classappend="${club.status == 1 ? 'club-status-visible' : 'club-status-hidden'}" th:text="${club.status == 1 ? '공개' : '비공개'}">공개</span></td>
+                                    <td class="club-festival text-start" data-field="festivalName"><a class="list-detail-link" th:href="@{/admin/festivalDetailView/{id}(id=${club.festivalNumber})}" th:text="${club.festivalName}">부산 락 페스티벌</a></td>
+                                    <td class="club-title fw-medium text-start" data-field="clubName"><a class="list-detail-link" th:href="@{/admin/clubDetailView/{clubNumber}(clubNumber=${club.clubNumber})}" th:text="${club.clubName}">처음 가는 락페 함께 즐겨요</a></td>
+                                    <td class="club-purpose" data-field="purpose" th:text="${club.purpose}">축제메이트</td>
+                                    <td data-field="nickname"><a class="list-detail-link" th:href="@{/admin/userDetailView/{accountNumber}(accountNumber=${club.accountNumber})}" th:text="${club.nickname}">김축제</a></td>
+
+                                    <td data-sort-field="createdAt" data-sort-value="2026-10-30"><time datetime="2026-10-30" th:text="${club.createdAt}">2026.10.30</time></td>
+                                </tr>
+                                <tr id="club-empty" hidden>
+                                    <td colspan="8" class="py-5 text-secondary">조건에 맞는 모임이 없습니다.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav id="club-pagination"
+                         th:attr="data-current-page=${currentPage},
+                                  data-total-pages=${totalPages},
+                                  data-total-count=${totalCount}">
+                        <ul class="pagination justify-content-center mb-0"></ul>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

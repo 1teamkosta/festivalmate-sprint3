@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>태그 관리 | 축제메이트</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link th:href="@{/css/component.css}" rel="stylesheet">
+    <link th:href="@{/css/tags.css}" rel="stylesheet">
+    <script th:src="@{/js/list.js}" defer></script>
+    <script th:src="@{/js/tags.js}" defer></script>
+</head>
+<body data-admin-page="tags">
+    <a class="visually-hidden-focusable skip-link" href="#main-content">본문 바로가기</a>
+    <div th:replace="~{component/header}"></div>
+    <div th:replace="~{component/sidebar}"></div>
+
+    <main id="main-content" class="admin-main" tabindex="-1">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+                <h1 class="h3 fw-bold mb-0">태그 관리</h1>
+                <button class="btn btn-primary" type="button" id="tag-add-button">태그 추가</button>
+            </div>
+
+            <section class="row g-3 mb-4" aria-label="태그 현황">
+                <div class="col-12 col-md-4">
+                    <div class="tag-stat"><h2>축제 장르 태그</h2><p><span id="tag-genre-count" th:text="${tags.genreCount}">12</span><span class="fs-6 fw-normal ms-1">개</span></p></div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="tag-stat"><h2>추천 대상 태그</h2><p><span id="tag-target-count" th:text="${tags.targetCount}">5</span><span class="fs-6 fw-normal ms-1">개</span></p></div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="tag-stat"><h2>전체 태그 수</h2><p><span id="tag-total-count" th:text="${tags.tagCount}">17</span><span class="fs-6 fw-normal ms-1">개</span></p></div>
+                </div>
+            </section>
+
+            <section class="bg-white border rounded-3 p-4" aria-label="태그 목록과 검색">
+                <div class="nav nav-tabs tag-tabs mb-4" role="tablist" aria-label="태그 종류">
+                    <button class="nav-link active" type="button" role="tab" id="tag-all-tab" aria-selected="true" aria-controls="tag-panel" data-tag-type="all">전체 태그</button>
+                    <button class="nav-link" type="button" role="tab" id="tag-genre-tab" aria-selected="false" aria-controls="tag-panel" tabindex="-1" data-tag-type="genre">축제 장르 태그</button>
+                    <button class="nav-link" type="button" role="tab" id="tag-target-tab" aria-selected="false" aria-controls="tag-panel" tabindex="-1" data-tag-type="target">추천 대상 태그</button>
+                </div>
+                <div role="tabpanel" id="tag-panel" aria-labelledby="tag-all-tab">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+                        <h2 class="h6 fw-semibold mb-0" id="tag-list-heading">전체 태그 목록</h2>
+                        <form class="tag-search ms-md-auto" id="tag-search-form" role="search">
+                            <label class="visually-hidden" for="tag-search">태그 이름 검색</label>
+                            <div class="input-group">
+                                <input class="form-control" type="search" id="tag-search" placeholder="태그 이름을 입력하세요" name="keyword">
+                                <button class="btn btn-outline-primary" type="submit">검색</button>
+                            </div>
+                        </form>
+                    </div>
+                    <p class="small text-secondary mb-2" id="tag-result-count" role="status"></p>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle tag-table mb-0">
+                            <caption class="visually-hidden">태그 관리 목록, 페이지당 10개</caption>
+                            <colgroup>
+                                <col class="tag-column-id">
+                                <col class="tag-column-status">
+                                <col class="tag-column-name">
+                                <col class="tag-column-description">
+                                <col class="tag-column-usage">
+                                <col class="tag-column-actions">
+                            </colgroup>
+                            <thead class="table-light text-center">
+                                <tr>
+                                    <th scope="col">번호</th>
+                                    <th scope="col">
+                                        <details class="tag-status-filter" id="tag-status-filter">
+                                            <summary>상태 <span class="fs-6" aria-hidden="true">▾</span><span class="visually-hidden"> 필터</span></summary>
+                                            <div class="tag-status-options" role="group" aria-label="태그 공개 상태 필터">
+                                                <button type="button" data-tag-status-filter="all" aria-pressed="true">전체</button>
+                                                <button type="button" data-tag-status-filter="visible" aria-pressed="false">공개만 보기</button>
+                                                <button type="button" data-tag-status-filter="hidden" aria-pressed="false">비공개만 보기</button>
+                                            </div>
+                                        </details>
+                                    </th>
+                                    <th scope="col" aria-sort="none">태그 이름</th>
+                                    <th scope="col">설명</th>
+                                    <th scope="col" aria-sort="none"><button class="column-sort" type="button" id="tag-usage-sort" data-tag-sort="usage" aria-label="사용 중인 축제 수 정렬">사용 중인 축제 수 <span class="fs-6" aria-hidden="true">↕</span></button></th>
+                                    <th scope="col">관리</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center" id="tag-list" th:each="tag : ${tags.listTag}">
+                                <td th:text="${tag.tagNumber}"></td>
+                                <td>
+                                    <span class="badge"
+                                           th:classappend="${tag.status == 1 ? 'tag-status-visible' : 'tag-status-hidden'}"
+                                           th:text="${tag.status == 1 ? '공개' : '비공개'}">
+                                    </span>
+                                </td>
+                                <td>
+                                    <span th:title="${tag.tagName}" class="tag-name-badge"
+                                                                   th:text="${tag.tagName}"
+                                                                   th:style="|background-color: ${tag.color};|">
+
+                                    </span>
+                                </td>
+                                <td class="text-start" th:text="${tag.contents}"></td>
+                                <td th:text="${tag.festivalCount}"></td>
+                                <td>수정</td>
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav class="mt-4" aria-label="태그 목록 페이지" id="tag-pagination"
+                         th:attr="data-current-page=${pagination.pageNum},
+                                      data-total-pages=${pagination.pages},
+                                      data-total-count=${pagination.total}" >
+                        <ul class="pagination justify-content-center mb-0" id="tag-pages"></ul>
+                    </nav>
+                </div>
+            </section>
+            <p class="small text-secondary mt-3 mb-0" id="tag-feedback" role="status"></p>
+        </div>
+    </main>
+
+    <!-- 기본 HTML dialog: X 버튼과 Escape로 닫을 수 있다. -->
+    <dialog class="tag-dialog" id="tag-dialog" aria-labelledby="tag-dialog-title">
+        <div class="tag-dialog-header">
+            <h2 class="h5 fw-bold mb-0" id="tag-dialog-title">태그 추가</h2>
+            <button class="btn-close" type="button" id="tag-dialog-close" aria-label="태그 추가 창 닫기"></button>
+        </div>
+        <form id="tag-form">
+            <div class="tag-dialog-body">
+                <div class="mb-3">
+                    <label class="form-label" for="tag-name">태그이름 <span class="tag-required" aria-hidden="true">*</span></label>
+                    <input class="form-control" id="tag-name" name="name" placeholder="태그이름을 입력하세요" maxlength="20" required autofocus>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="tag-type">태그 종류 <span class="tag-required" aria-hidden="true">*</span></label>
+                    <select class="form-select" id="tag-type" name="type" required>
+                        <option value="genre">축제 장르</option>
+                        <option value="target">추천 대상</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="tag-status">상태 <span class="tag-required" aria-hidden="true">*</span></label>
+                    <select class="form-select" id="tag-status" name="status" required>
+                        <option value="visible">공개</option>
+                        <option value="hidden">비공개</option>
+                    </select>
+                </div>
+                <fieldset class="mb-3">
+                    <legend class="form-label fs-6" id="tag-color-label">색상 <span class="tag-required" aria-hidden="true">*</span></legend>
+                    <input type="hidden" id="tag-color" name="color">
+                    <div class="tag-color-palette" id="tag-color-palette" role="group" aria-labelledby="tag-color-label" aria-describedby="tag-color-help"></div>
+                    <p class="form-text mb-0" id="tag-color-help">원하는 색상을 선택하세요. 선택한 색상에는 체크가 표시됩니다.</p>
+                    <p class="visually-hidden" id="tag-color-selection" role="status"></p>
+                </fieldset>
+                <div>
+                    <label class="form-label" for="tag-description">설명</label>
+                    <textarea class="form-control" id="tag-description" name="description" rows="2" maxlength="200" placeholder="태그에 대한 설명을 입력하세요"></textarea>
+                </div>
+            </div>
+            <div class="tag-dialog-footer">
+                <button class="btn btn-outline-secondary" type="button" id="tag-dialog-cancel">취소</button>
+                <button class="btn btn-primary" type="submit" id="tag-save">태그 추가</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

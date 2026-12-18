@@ -1,0 +1,129 @@
+/* 모임 관리 목록 */
+.club-tabs {
+    --bs-nav-link-color: var(--admin-muted);
+    --bs-nav-link-hover-color: var(--admin-text);
+    --bs-nav-tabs-link-active-color: var(--admin-on-primary);
+    --bs-nav-tabs-link-active-bg: var(--admin-primary);
+    --bs-nav-tabs-link-active-border-color: var(--admin-primary);
+}
+
+.club-status-visible {
+    background-color: var(--admin-status-visible-bg);
+    color: var(--admin-status-visible-text);
+}
+
+.club-status-hidden {
+    background-color: var(--admin-status-hidden-bg);
+    color: var(--admin-status-hidden-text);
+}
+
+.club-search {
+    width: 100%;
+    max-width: 640px;
+}
+
+.club-search-setting {
+    flex: 0 0 150px;
+}
+
+.club-search .form-select,
+.club-search .form-control,
+.club-search .btn {
+    min-height: 42px;
+}
+
+.club-search .btn {
+    padding-right: 22px;
+    padding-left: 22px;
+}
+
+.club-table {
+    width: 100%;
+    min-width: 1050px;
+    table-layout: fixed;
+}
+
+/* 이름 두 열은 남는 공간을 반씩 나눠 쓰고, 나머지 열은 고정 너비를 사용한다. */
+.club-column-select { width: 48px; }
+.club-column-number { width: 76px; }
+.club-column-status { width: 92px; }
+.club-column-name { width: calc((100% - 594px) / 2); }
+.club-column-purpose { width: 112px; }
+.club-column-host { width: 130px; }
+.club-purpose { white-space: nowrap; }
+.club-column-date { width: 136px; }
+
+.club-table [data-sort-field="createdAt"] {
+    white-space: nowrap;
+}
+
+.club-table th,
+.club-table td {
+    padding: 18px 12px;
+}
+
+.club-table .club-title,
+.club-table .club-festival {
+    overflow-wrap: anywhere;
+}
+
+.club-table .club-host-heading,
+.club-table [data-field="host"] {
+    min-width: 130px;
+    white-space: nowrap;
+}
+
+.club-status-filter {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.club-status-filter summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.club-status-filter summary::-webkit-details-marker {
+    display: none;
+}
+
+.club-status-filter summary span {
+    color: var(--admin-muted);
+    font-size: 0.8em;
+}
+
+.club-status-options {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    z-index: 1;
+    width: 140px;
+    padding: 6px;
+    transform: translateX(-50%);
+    background-color: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+}
+
+.club-status-options button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--admin-text);
+    text-align: left;
+}
+
+.club-status-options button:hover,
+.club-status-options button[aria-pressed="true"] {
+    background-color: var(--admin-primary-soft);
+}
+
+@media (max-width: 575.98px) {
+    .club-search-setting {
+        flex-basis: auto;
+    }
+}
