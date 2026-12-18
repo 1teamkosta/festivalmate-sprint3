@@ -1,0 +1,33 @@
+.user-page {
+  --page-width: 430px;
+  --page-padding: clamp(16px, 7vw, 30px);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 28px var(--page-padding) calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 36px);
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+  color: var(--color-black);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.user-page h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.user-page h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.page-heading a {
+  display: grid;
+  flex-shrink: 0;
+}
