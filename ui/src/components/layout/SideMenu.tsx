@@ -29,7 +29,7 @@ function SideMenu(props: SideMenuProps) {
             </Link>
           </li>
           <li>
-            <Link to="/user/notices">
+            <Link to="/user/mypage">
               <button type="button" className="side-menu-item">마이페이지</button>
             </Link>
           </li>

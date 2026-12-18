@@ -26,6 +26,8 @@ function FestivalApp() {
           <Route path='myClubs' element={<MyClubs />} />
           <Route path='findClubs' element={<FindClubs />} />
           <Route path='clubDetail' element={<ClubDetail />} />
+          <Route path='myClubDetail' element={<ClubDetail myClub />} />
+          <Route path='editClub' element={<ClubsForm edit />} />
           <Route path='clubsForm' element={<ClubsForm />} />
           <Route path='mypage' element={<MyPage />} />
           <Route path='myFestivalLikes' element={<MyFestivalLikes />} />
