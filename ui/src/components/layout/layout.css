@@ -106,12 +106,12 @@
   padding: 0 12px;
 }
 
-.bottom-nav button {
+.bottom-nav-buttons > a {
   display: grid;
   place-items: center;
   color: var(--color-gray-500);
 }
 
-.bottom-nav button.bottom-nav-active {
+.bottom-nav-buttons > a.bottom-nav-active {
   color: var(--main-color-blue);
 }

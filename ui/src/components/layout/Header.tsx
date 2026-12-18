@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import logo from "../../assets/logo.svg";
 import SideMenu from "./SideMenu";
 import "./layout.css";
+import { Link } from "react-router";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,10 +20,12 @@ function Header() {
       if (event.key === "Escape" && menuOpen) closeMenu();
     }}>
       <header className="header">
-        <span className="header-logo">
-          <img src={logo} alt="" />
-          축제메이트
-        </span>
+        <Link to='/user/'>
+          <span className="header-logo">
+            <img src={logo} alt="" />
+            축제메이트
+          </span>
+        </Link>
         <button
           ref={menuButton}
           type="button"
