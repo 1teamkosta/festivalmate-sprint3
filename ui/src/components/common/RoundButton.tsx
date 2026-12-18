@@ -6,6 +6,7 @@ import "./common.css";
 interface TagButtonProps extends Tag {
   buttonStyle?: "tag";
   selected?: boolean;
+  onClick?: () => void;
 }
 
 interface IconButtonProps {
@@ -26,7 +27,11 @@ function RoundButton(props: TagButtonProps | IconButtonProps) {
   const selected = props.selected ?? false;
 
   return (
-    <button type="button" className={selected ? "round-button round-button-tag round-button-selected" : "round-button round-button-tag"}>
+    <button
+      type="button"
+      className={selected ? "round-button round-button-tag round-button-selected" : "round-button round-button-tag"}
+      onClick={props.onClick}
+    >
       <HugeiconsIcon icon={selected ? Tick01Icon : Add01Icon} size={17} strokeWidth={2.5} />
       {props.tagName ?? "태그 이름 없음"}
     </button>

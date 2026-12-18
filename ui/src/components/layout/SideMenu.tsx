@@ -10,7 +10,7 @@ interface SideMenuProps {
 function SideMenu(props: SideMenuProps) {
   return (
     <div className="side-menu-screen" hidden={!props.open}>
-
+      <button type="button" className="side-menu-back" onClick={props.onClose} />
       <nav className="side-menu">
         <ul>
           <li>

@@ -1,0 +1,36 @@
+.signup-page {
+  display: grid;
+  gap: 24px;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 24px 30px 30px;
+  color: var(--color-black);
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+}
+
+.signup-heading {
+  display: flex;
+  justify-content: space-between;
+}
+
+.signup-heading h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.signup-close {
+  display: grid;
+  place-items: center;
+}
+
+.signup-fields {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.signup-fields label,
+.signup-fields p {
+  line-height: 1.35;
+}

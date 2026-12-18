@@ -47,7 +47,11 @@
 
 .side-menu-screen {
   position: fixed;
-  inset: var(--header-height) 0 calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  inset: var(--header-height) 0 0;
+}
+
+body:has(.bottom-nav) .side-menu-screen {
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
 }
 
 .side-menu-back {

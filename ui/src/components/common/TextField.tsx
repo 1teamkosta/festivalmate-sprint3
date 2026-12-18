@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type ChangeEventHandler } from "react";
 import "./common.css";
 
 const availabilityMessages = {
@@ -9,6 +9,7 @@ const availabilityMessages = {
 interface TextFieldProps {
   label: string;
   value?: string;
+  onChange?: ChangeEventHandler<HTMLInputElement>;
   placeholder?: string;
   type?: "text" | "password" | "email";
   message?: string;
@@ -31,6 +32,7 @@ function TextField(props: TextFieldProps) {
         id={id}
         type={props.type ?? "text"}
         defaultValue={props.value ?? ""}
+        onChange={props.onChange}
         placeholder={props.placeholder}
       />
       {message && <p>{message}</p>}
