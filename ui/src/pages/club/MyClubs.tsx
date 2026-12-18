@@ -1,8 +1,7 @@
+import Clubs from "./Clubs";
+
 function MyClubs() {
-  return (
-    <>
-    </>
-  );
+  return <Clubs myClubs />;
 }
 
 export default MyClubs;

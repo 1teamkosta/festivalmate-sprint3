@@ -1,8 +1,7 @@
+import Clubs from "./Clubs";
+
 function FindClubs() {
-  return (
-    <>
-    </>
-  );
+  return <Clubs />;
 }
 
 export default FindClubs;
