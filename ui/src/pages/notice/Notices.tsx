@@ -2,24 +2,28 @@ import { Link } from "react-router";
 import NoticeCard from "../../components/common/NoticeCard";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
-import { notices } from "./noticeData";
+import { notices } from "../../utils/noticeData";
 import "./notices.css";
 
 function Notices() {
+  const noticeCards = [];
+
+  for (let i = 0; i < notices.length; i++) {
+    const notice = notices[i];
+    noticeCards.push(
+      <Link key={notice.noticeNumber} to="/user/noticesDetail">
+        <NoticeCard {...notice} />
+      </Link>
+    );
+  }
+
   return (
     <>
       <Header />
       <main className="notices-page">
         <h1>공지사항</h1>
         <div className="notices-list">
-          {notices.map(notice => (
-            <Link
-              key={notice.noticeNumber}
-              to={`/user/noticesDetail?noticeNumber=${notice.noticeNumber}`}
-            >
-              <NoticeCard {...notice} />
-            </Link>
-          ))}
+          {noticeCards}
         </div>
       </main>
       <BottomNav />
