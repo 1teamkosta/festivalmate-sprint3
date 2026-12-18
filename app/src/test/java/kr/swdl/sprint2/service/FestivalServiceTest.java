@@ -1,11 +1,11 @@
 package kr.swdl.sprint2.service;
 
 import kr.swdl.sprint2.festival.FestivalListQuery;
-import kr.swdl.sprint2.festival.FestivalsRepository;
-import kr.swdl.sprint2.festival.FestivalsService;
+import kr.swdl.sprint2.festival.repository.FestivalsRepository;
+import kr.swdl.sprint2.festival.service.FestivalsService;
 import kr.swdl.sprint2.util.properties.ProgressStatus;
 import kr.swdl.sprint2.util.properties.Status;
-import kr.swdl.sprint2.festival.Festival;
+import kr.swdl.sprint2.festival.vo.Festival;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

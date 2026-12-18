@@ -1,6 +1,11 @@
 package kr.swdl.sprint2.service;
 import kr.swdl.sprint2.user.*;
 
+import kr.swdl.sprint2.user.dto.UserDTO;
+import kr.swdl.sprint2.user.dto.UserDetailDTO;
+import kr.swdl.sprint2.user.repository.UserRepository;
+import kr.swdl.sprint2.user.service.UserService;
+import kr.swdl.sprint2.user.vo.User;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

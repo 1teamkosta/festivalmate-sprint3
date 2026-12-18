@@ -1,7 +1,7 @@
 package kr.swdl.sprint2.auth;
 
 import kr.swdl.sprint2.util.properties.AccountRole;
-import kr.swdl.sprint2.user.User;
+import kr.swdl.sprint2.user.vo.User;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

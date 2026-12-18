@@ -2,9 +2,9 @@ package kr.swdl.sprint2.repository;
 
 import kr.swdl.sprint2.util.properties.Status;
 import kr.swdl.sprint2.util.properties.TagType;
-import kr.swdl.sprint2.tag.Tag;
+import kr.swdl.sprint2.tag.vo.Tag;
 import kr.swdl.sprint2.tag.TagListQuery;
-import kr.swdl.sprint2.tag.TagRepository;
+import kr.swdl.sprint2.tag.repository.TagRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

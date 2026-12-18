@@ -2,7 +2,7 @@ package kr.swdl.sprint2.repository;
 
 import kr.swdl.sprint2.auth.LoginRepository;
 import kr.swdl.sprint2.util.properties.AccountRole;
-import kr.swdl.sprint2.user.User;
+import kr.swdl.sprint2.user.vo.User;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

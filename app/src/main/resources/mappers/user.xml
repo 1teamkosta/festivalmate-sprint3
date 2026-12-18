@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!DOCTYPE mapper  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="kr.swdl.sprint2.user.UserRepository">
-    <select id="getUsers" resultType="kr.swdl.sprint2.user.User">
+<mapper namespace="kr.swdl.sprint2.user.repository.UserRepository">
+    <select id="getUsers" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number, status, nickname, email, popularity, in_date
         FROM accounts
         <where>account_role = 1
@@ -15,7 +15,7 @@
         </if>
         </where>
     </select>
-    <select id="getUsersByNickname" resultType="kr.swdl.sprint2.user.User">
+    <select id="getUsersByNickname" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number, status, nickname, email, popularity, in_date
         FROM accounts
         <where>account_role = 1
@@ -29,28 +29,28 @@
 
         </where>
     </select>
-    <select id="getUsersByStatus" resultType="kr.swdl.sprint2.user.User">
+    <select id="getUsersByStatus" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number, status, nickname, email, popularity, in_date
         FROM accounts
         WHERE status = #{status} and account_role = 1
     </select>
-    <select id="sortUsersByPoopularity" resultType="kr.swdl.sprint2.user.User">
+    <select id="sortUsersByPoopularity" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number, status, nickname, email, popularity, in_date
         FROM accounts
         WHERE account_role = 1
     </select>
-    <select id="sortUsersByInDate" resultType="kr.swdl.sprint2.user.User">
+    <select id="sortUsersByInDate" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number, status, nickname, email, popularity, in_date
         FROM accounts
         WHERE account_role = 1
         ORDER BY in_date DESC
     </select>
-    <select id="getUser" resultType="kr.swdl.sprint2.user.User">
+    <select id="getUser" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number,id,nickname,email,popularity,in_date,status
         FROM accounts
         WHERE account_number = #{accountNumber};
     </select>
-    <select id="getClubByUser" resultType="kr.swdl.sprint2.user.UserActivity">
+    <select id="getClubByUser" resultType="kr.swdl.sprint2.user.vo.UserActivity">
         SELECT
             c.club_number,
             a.attendee_role,
@@ -74,7 +74,7 @@
             #{accountNumber}
         </foreach>
     </update>
-    <select id="getUsersByConditionAndNickname" parameterType="map" resultType="kr.swdl.sprint2.user.User">
+    <select id="getUsersByConditionAndNickname" parameterType="map" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number, status, nickname, email, popularity, in_date
         FROM accounts WHERE account_role = 1
             <if test="nickname != null and nickname != ''">

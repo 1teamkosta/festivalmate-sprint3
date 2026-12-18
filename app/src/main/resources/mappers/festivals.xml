@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="kr.swdl.sprint2.festival.FestivalsRepository">
-    <select id="getFestivals" parameterType="kr.swdl.sprint2.festival.FestivalListQuery" resultType="kr.swdl.sprint2.festival.Festival">
+<mapper namespace="kr.swdl.sprint2.festival.repository.FestivalsRepository">
+    <select id="getFestivals" parameterType="kr.swdl.sprint2.festival.FestivalListQuery" resultType="kr.swdl.sprint2.festival.vo.Festival">
         SELECT
         f.festival_number,
         f.status,
@@ -61,7 +61,7 @@
         <!--        </choose>-->
     </select>
 
-    <select id="getFestival" parameterType="int" resultType="kr.swdl.sprint2.festival.Festival">
+    <select id="getFestival" parameterType="int" resultType="kr.swdl.sprint2.festival.vo.Festival">
         SELECT
             f.festival_number,
             f.status,
@@ -76,7 +76,7 @@
         WHERE f.festival_number = #{festivalNumber};
     </select>
 
-    <select id="getMainTag" parameterType="int" resultType="kr.swdl.sprint2.festival.FestivalTag">
+    <select id="getMainTag" parameterType="int" resultType="kr.swdl.sprint2.festival.vo.FestivalTag">
         SELECT
             t.tag_name AS tagName,
             t.color AS color
@@ -86,7 +86,7 @@
           AND at.is_main = 1;
     </select>
 
-    <select id="getAddTag" parameterType="int" resultType="kr.swdl.sprint2.festival.FestivalTag">
+    <select id="getAddTag" parameterType="int" resultType="kr.swdl.sprint2.festival.vo.FestivalTag">
         SELECT
             t.tag_name AS tagName,
             t.color AS color
@@ -110,7 +110,7 @@
           AND fr_like.review = #{review};
     </select>
 
-    <insert id="addFestival" parameterType="kr.swdl.sprint2.festival.Festival">
+    <insert id="addFestival" parameterType="kr.swdl.sprint2.festival.vo.Festival">
         INSERT INTO festivals (
             festival_number,
             festival_name,
@@ -144,7 +144,7 @@
         SELECT LASTVAL(festivals_seq);
     </select>
 
-    <insert id="addAddTag" parameterType="kr.swdl.sprint2.festival.AddTag">
+    <insert id="addAddTag" parameterType="kr.swdl.sprint2.festival.vo.AddTag">
         INSERT INTO add_tags (
             add_tag_number,
             is_main,
@@ -169,7 +169,7 @@
         WHERE festival_number = #{festivalNumber}
         )
     </update>
-    <update id="setFestival" parameterType="kr.swdl.sprint2.festival.Festival">
+    <update id="setFestival" parameterType="kr.swdl.sprint2.festival.vo.Festival">
         UPDATE festivals
         SET
             festival_name = #{festivalName},

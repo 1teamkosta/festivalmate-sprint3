@@ -1,7 +1,7 @@
 package kr.swdl.sprint2.auth;
 
-import kr.swdl.sprint2.user.UserJoinDTO;
-import kr.swdl.sprint2.user.User;
+import kr.swdl.sprint2.user.dto.UserJoinDTO;
+import kr.swdl.sprint2.user.vo.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;

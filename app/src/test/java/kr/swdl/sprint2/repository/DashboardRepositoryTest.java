@@ -1,6 +1,6 @@
 package kr.swdl.sprint2.repository;
 
-import kr.swdl.sprint2.dashboard.DashboardRepository;
+import kr.swdl.sprint2.dashboard.repository.DashboardRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

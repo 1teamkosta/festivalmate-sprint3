@@ -1,6 +1,6 @@
 package kr.swdl.sprint2.auth;
 
-import kr.swdl.sprint2.user.User;
+import kr.swdl.sprint2.user.vo.User;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper

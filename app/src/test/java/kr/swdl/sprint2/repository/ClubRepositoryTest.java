@@ -2,7 +2,7 @@ package kr.swdl.sprint2.repository;
 
 
 import kr.swdl.sprint2.club.ClubListQuery;
-import kr.swdl.sprint2.club.ClubRepository;
+import kr.swdl.sprint2.club.repository.ClubRepository;
 import kr.swdl.sprint2.util.properties.Purpose;
 import kr.swdl.sprint2.util.properties.Status;
 import org.junit.jupiter.api.Assertions;
