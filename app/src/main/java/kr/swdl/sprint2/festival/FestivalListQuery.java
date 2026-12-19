@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.util.List;
+
 @SuperBuilder
 @Getter
 @Setter
@@ -15,4 +17,5 @@ import lombok.experimental.SuperBuilder;
 public class FestivalListQuery extends ListQuery {
     private Integer filterByStatus;
     private Integer filterByProgressStatus;
+    private List<Integer> tagId;
 }

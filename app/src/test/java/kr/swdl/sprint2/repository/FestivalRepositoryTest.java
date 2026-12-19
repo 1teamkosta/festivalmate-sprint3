@@ -88,6 +88,7 @@ public class FestivalRepositoryTest {
 //        System.out.println(festivalsRepository.getFestivals(FestivalListQuery.builder().filterByStatus(Status.PUBLIC.getCode()).build()));
     }
 
+
     @Test
     void getFestival_FilterByProgressStatus(){
         Assertions.assertTrue(festivalsRepository.getFestivals(FestivalListQuery.builder().filterByProgressStatus(progressStatus.closed()).build()).size() > 0);
@@ -96,6 +97,23 @@ public class FestivalRepositoryTest {
         Assertions.assertTrue(festivalsRepository.getFestivals(FestivalListQuery.builder().filterByProgressStatus(777).build()).size() == 0);
 //        System.out.println(festivalsRepository.getFestivals(FestivalListQuery.builder().filterByProgressStatus(FestivalProgressStatus.CLOSED.getCode()).build()));
     }
+
+    @Test
+    void getFestival_FilterByTagId(){
+        Assertions.assertFalse(festivalsRepository.getFestivals(FestivalListQuery.builder().tagId(List.of(1)).build()).size()>30);
+        Assertions.assertFalse(festivalsRepository.getFestivals(FestivalListQuery.builder().tagId(List.of(2)).build()).size()>30);
+        Assertions.assertTrue(festivalsRepository.getFestivals(FestivalListQuery.builder().tagId(List.of(1,2)).build()).size()>30);
+    }
+    @Test
+    void getFEstival_SearchByContent(){
+        Assertions.assertEquals(30, festivalsRepository.getFestivals(FestivalListQuery.builder().searchBy("content").keyword("축제").build()).size());
+    }
+    @Test
+    void getFEstival_SearchByNameOrContent(){
+        Assertions.assertTrue(festivalsRepository.getFestivals(FestivalListQuery.builder().searchBy("festivalNameAndContent").keyword("축제").build()).size()>30);
+    }
+
+
 
     @Test
     void getMainTag(){
@@ -231,5 +249,16 @@ public class FestivalRepositoryTest {
     @Test
     void getFestivalNumbers() {
         System.out.println(festivalsRepository.getFestivalNumbers());
+    }
+
+    @Test
+    void addFestivalLikes(){
+        festivalsRepository.addFestivalLikes(223,10);
+    }
+    @Test
+    void delFestivalLikes(){
+        festivalsRepository.addFestivalLikes(223,10);
+        festivalsRepository.delFestivalLikes(223,10);
+        festivalsRepository.addFestivalLikes(223,10);
     }
 }

@@ -36,29 +36,30 @@
                     <when test="query.searchBy == 'mainTag'">
                         AND t.tag_name LIKE CONCAT('%', #{query.keyword}, '%')
                     </when>
+                    <when test="query.searchBy == 'content'">
+                        AND f.contents LIKE CONCAT('%', #{query.keyword}, '%')
+                    </when>
+                    <when test="query.searchBy == 'festivalNameAndContent'">
+                        AND (f.festival_name LIKE CONCAT('%', #{query.keyword}, '%')
+                        OR f.contents LIKE CONCAT('%', #{query.keyword}, '%'))
+                    </when>
                     <otherwise>
                         AND 1 = 0
                     </otherwise>
                 </choose>
             </if>
+            <if test="query.tagId != null">
+                AND EXISTS (
+                SELECT 1
+                FROM add_tags at_filter
+                WHERE at_filter.festival_number = f.festival_number
+                AND at_filter.tag_number IN
+                <foreach collection="query.tagId" item="tagId" open="(" separator="," close=")">
+                    #{tagId}
+                </foreach>
+                )
+            </if>
         </where>
-        <!--        <choose>-->
-        <!--            <when test="orderBy == 'startDateDesc'">-->
-        <!--                ORDER BY f.start_date DESC-->
-        <!--            </when>-->
-        <!--            <when test="orderBy == 'startDateAsc'">-->
-        <!--                ORDER BY f.start_date ASC-->
-        <!--            </when>-->
-        <!--            <when test="orderBy == 'likesDesc'">-->
-        <!--                ORDER BY festivalLikes DESC-->
-        <!--            </when>-->
-        <!--            <when test="orderBy == 'likesAsc'">-->
-        <!--                ORDER BY festivalLikes ASC-->
-        <!--            </when>-->
-        <!--            <otherwise>-->
-        <!--                ORDER BY f.festival_number DESC-->
-        <!--            </otherwise>-->
-        <!--        </choose>-->
     </select>
 
     <select id="getFestival" parameterType="int" resultType="kr.swdl.sprint2.festival.vo.Festival">
@@ -203,5 +204,13 @@
             festival_number
         FROM festivals
     </select>
-
+    <insert id="addFestivalLikes">
+        INSERT INTO
+            festival_likes (festival_like_number,festival_number,account_number)
+        VALUES (NEXTVAL(festival_likes_seq), #{festivalNumber}, #{accountNumber})
+    </insert>
+    <delete id="delFestivalLikes">
+        DELETE FROM festival_likes
+        WHERE festival_number = #{festivalNumber} AND account_number = #{accountNumber}
+    </delete>
 </mapper>
