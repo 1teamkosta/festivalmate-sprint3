@@ -28,10 +28,13 @@ function Festivals() {
       <main className="user-page festivals-page">
         <div className="festivals-heading">
           <h1>축제 조회</h1>
-          <button type="button">
-            종료일순
+          <div className="festivals-sort">
+            <select>
+              <option>종료일순</option>
+              <option>찜 많은순</option>
+            </select>
             <HugeiconsIcon icon={PlayIcon} size={14} />
-          </button>
+          </div>
           <Link to="/user/festivalsFilter">필터</Link>
         </div>
         <SearchField searchStyle="outlined" />
