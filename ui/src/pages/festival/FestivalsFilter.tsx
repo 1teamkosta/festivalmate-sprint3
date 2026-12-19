@@ -2,12 +2,13 @@ import { Tick01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
-import Button from "../../components/common/Button";
 import RoundButton from "../../components/common/RoundButton";
+import { useGoBack } from "../../hooks/useGoBack";
 import { filterTags, selectedTags } from "../../sampleData/tagData";
 import "./festivalsFilter.css";
 
 function FestivalsFilter() {
+  const goBack = useGoBack("/user/");
   const tagButtons = [];
 
   for (let i = 0; i < filterTags.length; i++) {
@@ -35,7 +36,9 @@ function FestivalsFilter() {
         <div className="filter-options">
           {tagButtons}
         </div>
-        <Button fullWidth>선택하기</Button>
+        <button type="button" className="button button-primary button-full" onClick={goBack}>
+          선택하기
+        </button>
       </main>
       <BottomNav />
     </>
