@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import NoticeCard from "../../components/common/NoticeCard";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
-import { notices } from "../../utils/noticeData";
+import { notices } from "../../sampleData/noticeData";
 import "./notices.css";
 
 function Notices() {

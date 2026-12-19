@@ -1,4 +1,5 @@
 @import url(reset.css);
+@import url(userPage.css);
 
 :root {
   --page-min-width: 374px;

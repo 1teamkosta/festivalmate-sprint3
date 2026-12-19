@@ -4,10 +4,9 @@ import { Link, useLocation } from "react-router";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
 import profileImage from "../../assets/defaultProfileIMG.svg";
-import { likedFestivals, profile, profileTags, reviewedFestivals } from "../../utils/userData";
+import { likedFestivals, profile, profileTags, reviewedFestivals } from "../../sampleData/userData";
 import UserFestivals from "./UserFestivals";
 import DragRow from "./DragRow";
-import "../userPage.css";
 import "./myPage.css";
 
 function MyPage() {

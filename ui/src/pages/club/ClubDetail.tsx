@@ -5,8 +5,7 @@ import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
 import Button from "../../components/common/Button";
 import MemberRow from "../../components/common/MemberRow";
-import { attendees, clubs, members, meetingTime } from "../../utils/clubData";
-import "../userPage.css";
+import { attendees, clubs, members, meetingTime } from "../../sampleData/clubData";
 import "./clubs.css";
 
 function ClubDetail(props: { myClub?: boolean }) {

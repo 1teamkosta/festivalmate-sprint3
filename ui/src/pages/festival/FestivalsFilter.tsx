@@ -4,8 +4,7 @@ import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
 import Button from "../../components/common/Button";
 import RoundButton from "../../components/common/RoundButton";
-import { filterTags, selectedTags } from "../../utils/tagData";
-import "../userPage.css";
+import { filterTags, selectedTags } from "../../sampleData/tagData";
 import "./festivalsFilter.css";
 
 function FestivalsFilter() {

@@ -1,6 +1,6 @@
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
-import { reviewedFestivals } from "../../utils/userData";
+import { reviewedFestivals } from "../../sampleData/userData";
 import UserFestivals from "./UserFestivals";
 
 function MyFestivalReviews() {

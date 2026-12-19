@@ -5,8 +5,7 @@ import ClubCard from "../../components/common/ClubCard";
 import SearchField from "../../components/common/SearchField";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
-import { clubs } from "../../utils/clubData";
-import "../userPage.css";
+import { clubs } from "../../sampleData/clubData";
 import "./clubs.css";
 
 function Clubs(props: { myClubs?: boolean }) {

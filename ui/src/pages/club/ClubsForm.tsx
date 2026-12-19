@@ -4,9 +4,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import TextField from "../../components/common/TextField";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
-import { clubs } from "../../utils/clubData";
-import { festivals } from "../../utils/festivalData";
-import "../userPage.css";
+import { clubs } from "../../sampleData/clubData";
+import { festivals } from "../../sampleData/festivalData";
 import "./clubs.css";
 
 function ClubsForm(props: { edit?: boolean }) {

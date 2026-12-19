@@ -6,8 +6,7 @@ import RoundButton from "../../components/common/RoundButton";
 import SearchField from "../../components/common/SearchField";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
-import { festivals } from "../../utils/festivalData";
-import "../userPage.css";
+import { festivals } from "../../sampleData/festivalData";
 import "./festivals.css";
 
 function Festivals() {

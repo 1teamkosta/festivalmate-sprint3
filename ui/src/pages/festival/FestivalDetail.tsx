@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "react-router";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
-import { festivals, relatedTags } from "../../utils/festivalData";
+import { festivals, relatedTags } from "../../sampleData/festivalData";
 import "../../components/common/common.css";
 import "./festivalDetail.css";
 

@@ -4,7 +4,6 @@ import { Link } from "react-router";
 import FestivalCard from "../../components/common/FestivalCard";
 import DragRow from "./DragRow";
 import type { Festival } from "../../types/festival";
-import "../userPage.css";
 import "./myPage.css";
 
 interface UserFestivalsProps {

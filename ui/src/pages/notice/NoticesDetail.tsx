@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "react-router";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
-import { notices } from "../../utils/noticeData";
+import { notices } from "../../sampleData/noticeData";
 import "./notices.css";
 import "./noticesDetail.css";
 

@@ -4,7 +4,7 @@ import Button from "../../components/common/Button";
 import RoundButton from "../../components/common/RoundButton";
 import Header from "../../components/layout/Header";
 import type { Tag } from "../../types/tag";
-import { allTags, tags } from "../../utils/tagData";
+import { allTags, tags } from "../../sampleData/tagData";
 import "./selectTag.css";
 
 function SelectTag() {
