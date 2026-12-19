@@ -2,6 +2,7 @@ import { ArrowRight01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "react-router";
 import FestivalCard from "../../components/common/FestivalCard";
+import { useGoBack } from "../../hooks/useGoBack";
 import DragRow from "./DragRow";
 import type { Festival } from "../../types/festival";
 import "./myPage.css";
@@ -13,6 +14,7 @@ interface UserFestivalsProps {
 }
 
 function UserFestivals(props: UserFestivalsProps) {
+  const goBack = useGoBack("/user/mypage");
   const festivalCards = [];
 
   for (let i = 0; i < props.festivals.length; i++) {
@@ -33,9 +35,9 @@ function UserFestivals(props: UserFestivalsProps) {
       ) : (
         <div className="page-heading">
           <h1>{props.title}</h1>
-          <Link to="/user/mypage">
+          <button type="button" onClick={goBack}>
             <HugeiconsIcon icon={Cancel01Icon} size={32} strokeWidth={2} />
-          </Link>
+          </button>
         </div>
       )}
       {props.moreTo ? (

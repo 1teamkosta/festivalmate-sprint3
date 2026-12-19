@@ -4,18 +4,21 @@ import { Link } from "react-router";
 import Button from "../../components/common/Button";
 import TextField from "../../components/common/TextField";
 import Header from "../../components/layout/Header";
+import { useGoBack } from "../../hooks/useGoBack";
 import "./login.css";
 
 function Login(props: { passwordError?: boolean }) {
+  const goBack = useGoBack("/user/");
+
   return (
     <>
       <Header />
       <main className="login-page">
         <div className="login-heading">
           <h1>로그인</h1>
-          <Link to="/user/" className="login-close">
+          <button type="button" className="login-close" onClick={goBack}>
             <HugeiconsIcon icon={Cancel01Icon} size={32} strokeWidth={2} />
-          </Link>
+          </button>
         </div>
 
         <div className="login-fields">

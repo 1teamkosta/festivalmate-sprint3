@@ -5,10 +5,12 @@ import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
 import Button from "../../components/common/Button";
 import MemberRow from "../../components/common/MemberRow";
+import { useGoBack } from "../../hooks/useGoBack";
 import { attendees, clubs, members, meetingTime } from "../../sampleData/clubData";
 import "./clubs.css";
 
 function ClubDetail(props: { myClub?: boolean }) {
+  const goBack = useGoBack(props.myClub ? "/user/myClubs" : "/user/findClubs");
   const club = clubs[0];
 
   const memberRows = [];
@@ -39,7 +41,9 @@ function ClubDetail(props: { myClub?: boolean }) {
             <p>{club.purpose}</p>
             <h1>{club.clubName}</h1>
           </div>
-          <Link to={props.myClub ? "/user/myClubs" : "/user/findClubs"}><HugeiconsIcon icon={Cancel01Icon} size={32} /></Link>
+          <button type="button" onClick={goBack}>
+            <HugeiconsIcon icon={Cancel01Icon} size={32} />
+          </button>
         </div>
         <p className="club-date">모임일시 {club.meetingDate} {meetingTime}</p>
         <p className="club-description">{club.contents}</p>

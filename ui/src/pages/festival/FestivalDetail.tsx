@@ -3,11 +3,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "react-router";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
+import { useGoBack } from "../../hooks/useGoBack";
 import { festivals, relatedTags } from "../../sampleData/festivalData";
 import "../../components/common/common.css";
 import "./festivalDetail.css";
 
 function FestivalDetail() {
+  const goBack = useGoBack("/user/");
   const festival = festivals[0];
 
   const tagChips = [];
@@ -27,9 +29,9 @@ function FestivalDetail() {
       <main className="festival-detail">
         <div className="festival-detail-heading">
           <h1>축제 상세</h1>
-          <Link to="/user/">
+          <button type="button" onClick={goBack}>
             <HugeiconsIcon icon={Cancel01Icon} size={32} strokeWidth={2} />
-          </Link>
+          </button>
         </div>
 
         <article className="festival-detail-card">

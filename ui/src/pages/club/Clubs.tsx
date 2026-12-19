@@ -5,10 +5,12 @@ import ClubCard from "../../components/common/ClubCard";
 import SearchField from "../../components/common/SearchField";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
+import { useGoBack } from "../../hooks/useGoBack";
 import { clubs } from "../../sampleData/clubData";
 import "./clubs.css";
 
 function Clubs(props: { myClubs?: boolean }) {
+  const goBack = useGoBack("/user/festivalDetail");
   const clubCards = [];
 
   for (let i = 0; i < clubs.length; i++) {
@@ -27,9 +29,9 @@ function Clubs(props: { myClubs?: boolean }) {
         <div className="page-heading">
           <h1>{props.myClubs ? "내 모임" : "모임찾기"}</h1>
           {!props.myClubs && (
-            <Link to="/user/festivalDetail">
+            <button type="button" onClick={goBack}>
               <HugeiconsIcon icon={ArrowLeft02Icon} size={42} />
-            </Link>
+            </button>
           )}
         </div>
         <div className="club-tabs">

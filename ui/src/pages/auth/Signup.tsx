@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "react-router";
 import TextField from "../../components/common/TextField";
 import Header from "../../components/layout/Header";
+import { useGoBack } from "../../hooks/useGoBack";
 import "./signup.css";
 
 interface SignupProps {
@@ -11,15 +12,17 @@ interface SignupProps {
 }
 
 function Signup(props: SignupProps) {
+  const goBack = useGoBack("/user/login");
+
   return (
     <>
       <Header />
       <main className="signup-page">
         <div className="signup-heading">
           <h1>회원가입</h1>
-          <Link to="/user/login" className="signup-close">
+          <button type="button" className="signup-close" onClick={goBack}>
             <HugeiconsIcon icon={Cancel01Icon} size={32} strokeWidth={2} />
-          </Link>
+          </button>
         </div>
 
         <div className="signup-fields">

@@ -4,11 +4,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import TextField from "../../components/common/TextField";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
+import { useGoBack } from "../../hooks/useGoBack";
 import { clubs } from "../../sampleData/clubData";
 import { festivals } from "../../sampleData/festivalData";
 import "./clubs.css";
 
 function ClubsForm(props: { edit?: boolean }) {
+  const goBack = useGoBack(props.edit ? "/user/myClubDetail" : "/user/festivalDetail");
   const club = props.edit ? clubs[0] : undefined;
   const festival = festivals[0];
 
@@ -24,7 +26,9 @@ function ClubsForm(props: { edit?: boolean }) {
       <main className="user-page">
         <div className="page-heading">
           <h1>{props.edit ? "모임수정" : "모임생성"}</h1>
-          <Link to={props.edit ? "/user/myClubDetail" : "/user/festivalDetail"}><HugeiconsIcon icon={Cancel01Icon} size={32} /></Link>
+          <button type="button" onClick={goBack}>
+            <HugeiconsIcon icon={Cancel01Icon} size={32} />
+          </button>
         </div>
         <div className="club-form">
           <label>축제<input readOnly value={festival.festivalName ?? ""} /></label>
@@ -41,9 +45,15 @@ function ClubsForm(props: { edit?: boolean }) {
               {countOptions}
             </select>
           </label>
-          <Link to="/user/myClubDetail" className="button button-primary button-rounded">
-            {props.edit ? "수정 완료" : "모임 생성"}
-          </Link>
+          {props.edit ? (
+            <button type="button" className="button button-primary button-rounded" onClick={goBack}>
+              수정 완료
+            </button>
+          ) : (
+            <Link to="/user/myClubDetail" replace className="button button-primary button-rounded">
+              모임 생성
+            </Link>
+          )}
         </div>
       </main>
       <BottomNav />
