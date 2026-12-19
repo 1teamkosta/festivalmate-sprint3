@@ -1,0 +1,35 @@
+.login-page,
+.login-fields {
+  display: grid;
+  gap: 20px;
+}
+
+.login-page {
+  padding: 20px 30px;
+  color: var(--color-black);
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+}
+
+.login-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.login-heading h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.login-close {
+  display: grid;
+  place-items: center;
+}
+
+.login-signup {
+  justify-self: end;
+  color: var(--main-color-blue);
+  font-weight: 600;
+  text-decoration: underline;
+}

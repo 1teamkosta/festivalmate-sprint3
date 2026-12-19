@@ -1,0 +1,90 @@
+@import url(reset.css);
+@import url(userPage.css);
+
+:root {
+  --page-min-width: 374px;
+  /* 430px부터 바깥 여백을 늘려 태블릿에서는 한쪽에 최대 24px을 둔다. */
+  --page-gutter: clamp(0px, (100% - 430px) / 14, 24px);
+  --page-width: clamp(var(--page-min-width), calc(100% - 2 * var(--page-gutter)), 768px);
+  --page-side-space: max(0px, (100% - var(--page-width)) / 2);
+
+  /* 사용자 컬러 */
+  --color-white: #ffffff;
+  --color-black: #010101;
+  --color-gray-500: #808080; /*진한회색*/
+  --color-gray-100: #e9e9e9; /*텍스트필드*/
+  --color-gray-25: #fafafa; /* 카드 색깔 */
+  --main-color-blue: #6ea1ed;
+  --color-red: #ed3f43;
+
+  --color-cyan-pastel: #c2f5ff;
+  --color-yellow-pastel: #fed769;
+  --color-pink-pastel: #fbb4b3;
+  --color-lemon-pastel: #fcfed7;
+  --color-lavender-pastel: #ece5f3;
+  --color-slate-pastel: #e1e7eb;
+  --color-lime-pastel: #e2f2cb;
+  --color-mint-pastel: #ddeee4;
+
+  --tag-color-pastel-01: #fadadd;
+  --tag-color-pastel-02: #fbe5d6;
+  --tag-color-pastel-03: #ffe0b2;
+  --tag-color-pastel-04: #fff0ad;
+  --tag-color-pastel-05: #f1f4b8;
+  --tag-color-pastel-06: #ddeccb;
+  --tag-color-pastel-07: #cdebdd;
+  --tag-color-pastel-08: #ccefeb;
+  --tag-color-pastel-09: #d3eff5;
+  --tag-color-pastel-10: #dceaf5;
+  --tag-color-pastel-11: #d8defa;
+  --tag-color-pastel-12: #e2d9f3;
+  --tag-color-pastel-13: #ecddf4;
+  --tag-color-pastel-14: #f2d9eb;
+  --tag-color-pastel-15: #f5dede;
+  --tag-color-pastel-16: #e6ddd2;
+  --tag-color-pastel-17: #e2e7ed;
+
+  /* 관리자 컬러 */
+  --admin-sidebar-bg: #141820;
+  --admin-sidebar-hover: #252c39;
+  --admin-sidebar-text: #ffffff;
+  --admin-sidebar-muted: #a7b0c0;
+  --admin-sidebar-border: #343d4d;
+  --admin-status-visible-bg: #dceaf5;
+  --admin-status-visible-text: #315a7a;
+  --admin-status-hidden-bg: #eeeeee;
+  --admin-status-hidden-text: #555555;
+  --admin-progress-ongoing-bg: #dceee3;
+  --admin-progress-ongoing-text: #315e43;
+  --admin-progress-upcoming-bg: #ece5f5;
+  --admin-progress-upcoming-text: #655080;
+  --admin-progress-ended-bg: #e2e8ee;
+  --admin-progress-ended-text: #506174;
+  --admin-surface: #ffffff;
+  --admin-border: #dee2e6;
+  --admin-muted: #6c757d;
+  --admin-required: #b42318;
+  --admin-action-muted-bg: #656b70;
+  --admin-action-muted-hover: #50565b;
+  --admin-overlay: rgba(37, 43, 54, 0.4);
+  /* 기본 테마: 파란색 강조, 검정 계열 텍스트와 네비게이션 */
+  --admin-primary: #165dff;
+  --admin-primary-hover: #0047db;
+  --admin-primary-active: #003bb8;
+  --admin-primary-soft: #edf3ff;
+  --admin-primary-border: #bdd0ff;
+  --admin-chart-secondary: #73a4ff;
+  --admin-on-primary: #ffffff;
+  --admin-text: #171b24;
+  --admin-focus-ring: rgba(22, 93, 255, 0.22);
+  --bs-primary: #165dff;
+  --bs-primary-rgb: 22, 93, 255;
+  --bs-link-color: #165dff;
+  --bs-link-hover-color: #0047db;
+  --bs-focus-ring-color: rgba(22, 93, 255, 0.22);
+}
+
+#root > main {
+  width: var(--page-width);
+  margin-inline: auto;
+}
