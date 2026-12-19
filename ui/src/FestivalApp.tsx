@@ -14,8 +14,11 @@ import NoticesDetail from './pages/notice/NoticesDetail'
 import Signup from './pages/auth/Signup'
 import SelectTag from './pages/auth/SelectTag'
 import Login from './pages/auth/Login'
+import { useSavePage } from './hooks/useSavePage'
 
 function FestivalApp() {
+  useSavePage()
+
   return (
     <>
       <Routes>
