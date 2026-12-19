@@ -13,6 +13,7 @@
         f.end_date,
         f.progress_status,
         f.address,
+        f.image_url,
         (
         SELECT COUNT(fl.festival_like_number)
         FROM festival_likes fl
