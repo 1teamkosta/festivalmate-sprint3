@@ -9,7 +9,7 @@
   margin: 0;
 }
 
-.notice-detail-heading a {
+.notice-detail-heading button {
   display: grid;
   place-items: center;
 }

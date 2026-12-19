@@ -1,8 +1,5 @@
 .user-page {
-  --page-width: 430px;
   --page-padding: clamp(16px, 7vw, 30px);
-  max-width: var(--page-width);
-  margin: 0 auto;
   padding: 28px var(--page-padding) calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 36px);
   font-family: Pretendard, "Malgun Gothic", sans-serif;
   color: var(--color-black);
@@ -27,7 +24,8 @@
   font-weight: 700;
 }
 
-.page-heading a {
+.page-heading a,
+.page-heading button {
   display: grid;
   flex-shrink: 0;
 }

@@ -1,6 +1,4 @@
 .festival-detail {
-  max-width: 430px;
-  margin: 0 auto;
   padding: 28px 16px calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 12px);
   color: var(--color-black);
   font-family: Pretendard, "Malgun Gothic", sans-serif;
@@ -22,7 +20,7 @@
   font-weight: 700;
 }
 
-.festival-detail-heading a,
+.festival-detail-heading button,
 .festival-reactions button {
   display: grid;
   place-items: center;

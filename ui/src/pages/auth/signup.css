@@ -1,8 +1,6 @@
 .signup-page {
   display: grid;
   gap: 24px;
-  max-width: 430px;
-  margin: 0 auto;
   padding: 24px 30px 30px;
   color: var(--color-black);
   font-family: Pretendard, "Malgun Gothic", sans-serif;

@@ -1,6 +1,4 @@
 .notices-page {
-  max-width: 430px;
-  margin: 0 auto;
   padding: 28px 30px calc(var(--bottom-nav-height) + 36px + env(safe-area-inset-bottom));
   color: var(--color-black);
   font-family: Pretendard, "Malgun Gothic", sans-serif;

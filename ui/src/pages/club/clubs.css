@@ -40,7 +40,7 @@
 
 .club-add {
   position: fixed;
-  right: max(20px, calc(50% - 185px));
+  right: calc(var(--page-side-space) + var(--page-padding));
   bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 8px);
   width: min(20vw, 85px);
 }

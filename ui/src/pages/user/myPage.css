@@ -109,6 +109,7 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.user-page .page-heading a {
+.user-page .page-heading a,
+.user-page .page-heading button {
   align-self: center;
 }

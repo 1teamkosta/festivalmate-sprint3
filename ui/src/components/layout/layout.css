@@ -3,6 +3,11 @@
   --bottom-nav-height: 90px;
 }
 
+.header-area,
+.bottom-nav {
+  min-width: var(--page-min-width);
+}
+
 .header-area {
   position: sticky;
   z-index: 3;
