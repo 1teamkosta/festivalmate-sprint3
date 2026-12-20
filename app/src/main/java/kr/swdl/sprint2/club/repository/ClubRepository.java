@@ -20,7 +20,55 @@ public interface ClubRepository {
 
     void setClubsStatus(List<Integer> clubNumbers, int status);
 
+    List<Club> getMyClubs(
+            @Param("accountNumber") int accountNumber,
+            @Param("purpose") String purpose,
+            @Param("query") ClubListQuery query
+    );
+    List<Club> getClubsByFestival(
+            @Param("festivalNumber") int festivalNumber,
+            @Param("purpose") String purpose,
+            @Param("query") ClubListQuery query
+    );
+    int addClub(Club club);
 
+    int setClub(Club club);
+
+    int addHostRole(@Param("accountNumber") int accountNumber);
+
+    Club getClubDetailByFestival(@Param("clubNumber") int clubNumber);
+
+    List<Attendee> getClubAttendeesByFestival(@Param("clubNumber") int clubNumber);
+
+    Attendee getAttendeeStatus(
+            @Param("clubNumber") int clubNumber,
+            @Param("accountNumber") int accountNumber
+    );
+
+    int addAttendee(
+            @Param("clubNumber") int clubNumber,
+            @Param("accountNumber") int accountNumber
+    );
+
+
+    int delAttendee(
+            @Param("clubNumber") int clubNumber,
+            @Param("accountNumber") int accountNumber
+    );
+
+    int setAttendeeRole(
+            @Param("clubNumber") int clubNumber,
+            @Param("accountNumber") int accountNumber,
+            @Param("attendeeRole") int attendeeRole
+    );
+
+    int delClub(@Param("clubNumber") int clubNumber);
 }
+
+
+
+
+
+
 
 
