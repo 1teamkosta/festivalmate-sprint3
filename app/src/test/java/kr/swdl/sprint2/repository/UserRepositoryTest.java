@@ -1,6 +1,7 @@
 package kr.swdl.sprint2.repository;
 
 
+import kr.swdl.sprint2.tag.repository.TagRepository;
 import kr.swdl.sprint2.util.properties.Status;
 import kr.swdl.sprint2.util.properties.UserStatus;
 import kr.swdl.sprint2.user.vo.User;
@@ -22,6 +23,8 @@ import java.util.List;
 public class UserRepositoryTest {
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    TagRepository tagRepository;
     @Autowired
     private Status status;
     @Autowired
@@ -136,6 +139,38 @@ public class UserRepositoryTest {
     void getUsers_SearchByNickname_FilterByStatus_NotFound(){
         System.out.println(userRepository.getUsers(UserListQuery.builder().searchBy("nickname").keyword("여행가김씨").filterByStatus(userStatus.banned()).build()));
         Assertions.assertFalse(userRepository.getUsers(UserListQuery.builder().searchBy("nickname").keyword("여행가김씨").filterByStatus(userStatus.banned()).build()).size()>0);
+    }
+
+    @Test
+    void getMyLikeFestivals() {
+        Assertions.assertEquals(10, userRepository.getMyLikeFestivals(2).size());
+        Assertions.assertEquals(0, userRepository.getMyLikeFestivals(25453434).size());
+    }
+
+    @Test
+    void getMyReviewFestivals() {
+        Assertions.assertEquals(10, userRepository.getMyLikeFestivals(4).size());
+        Assertions.assertEquals(0, userRepository.getMyLikeFestivals(25453434).size());
+    }
+
+    @Test
+    void setUserNickname(){
+        String newNickname = "new";
+        userRepository.setUserNickname(newNickname, 2);
+        Assertions.assertEquals(newNickname, userRepository.getUser(2).getNickname());
+    }
+
+    @Test
+    void addUserChoiceTags(){
+        List<Integer> tagNumbers = List.of(2, 4, 5, 7);
+        userRepository.addUserChoiceTags(tagNumbers, 2);
+        Assertions.assertEquals(9, tagRepository.getMyTags(2).size());
+    }
+
+    @Test
+    void deleteUserChoiceTags(){
+        userRepository.deleteUserChoiceTags(2);
+        Assertions.assertEquals(0, tagRepository.getMyTags(2).size());
     }
 }
 

@@ -12,6 +12,7 @@ public interface TagRepository {
     int countTags(@Param("tagType")Integer tagType);
     List<Tag> getTags(@Param("query") TagListQuery query);
     Tag getTagDetail(@Param("tagNumber") int tagNumber);
+    List<Tag> getMyTags(@Param("accountNumber") int accountNumber);
     void addTag(@Param("tag") Tag tag);
     void setTag(@Param("tag") Tag tag);
 }

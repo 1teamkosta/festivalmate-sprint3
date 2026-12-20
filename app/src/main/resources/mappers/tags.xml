@@ -29,6 +29,11 @@
             </where>
         </if>
     </select>
+    <select id="getMyTags" resultType="kr.swdl.sprint2.tag.vo.Tag">
+        SELECT t.tag_number, t.tag_name, t.color FROM tags t
+        JOIN choice_tags ct ON ct.account_number = #{accountNumber}
+        WHERE t.tag_number = ct.tag_number
+    </select>
     <select id="getTagDetail" resultType="kr.swdl.sprint2.tag.vo.Tag">
         SELECT tag_number, status, tag_name, contents, tag_type, color FROM tags
         WHERE tag_number = #{tagNumber}
