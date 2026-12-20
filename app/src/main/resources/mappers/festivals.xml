@@ -214,4 +214,13 @@
         DELETE FROM festival_likes
         WHERE festival_number = #{festivalNumber} AND account_number = #{accountNumber}
     </delete>
+    <insert id="addFestivalReview">
+        INSERT INTO
+            festival_reviews (review_number,review,festival_number,account_number)
+        VALUES (NEXTVAL(festival_reviews_seq),#{review}, #{festivalNumber}, #{accountNumber})
+    </insert>
+    <delete id="delFestivalReview">
+        DELETE FROM festival_reviews
+        WHERE festival_number = #{festivalNumber} AND account_number = #{accountNumber}
+    </delete>
 </mapper>

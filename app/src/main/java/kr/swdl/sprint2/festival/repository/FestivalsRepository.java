@@ -28,4 +28,6 @@ public interface FestivalsRepository {
     List<Integer> getFestivalNumbers();
     void addFestivalLikes(@Param("festivalNumber") int festivalNumber,@Param("accountNumber") int accountNumber);
     void delFestivalLikes(@Param("festivalNumber") int festivalNumber,@Param("accountNumber") int accountNumber);
+    void addFestivalReview(@Param("review") int review, @Param("festivalNumber") int festivalNumber,@Param("accountNumber") int accountNumber);
+    void delFestivalReview(@Param("festivalNumber") int festivalNumber,@Param("accountNumber") int accountNumber);
 }

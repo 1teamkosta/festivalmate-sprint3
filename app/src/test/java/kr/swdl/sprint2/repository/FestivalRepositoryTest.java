@@ -261,4 +261,14 @@ public class FestivalRepositoryTest {
         festivalsRepository.delFestivalLikes(223,10);
         festivalsRepository.addFestivalLikes(223,10);
     }
+    @Test
+    void addFestivalReview(){
+        festivalsRepository.addFestivalReview(1,223,10);
+    }
+    @Test
+    void delFestivalReview(){
+        festivalsRepository.addFestivalReview(1,223,10);
+        festivalsRepository.delFestivalReview(223,10);
+        festivalsRepository.addFestivalReview(1,223,10);
+    }
 }
