@@ -31,4 +31,14 @@ public class CustomerFestivalServiceTest {
         customerFestivalService.delFestivalLikes(223,10);
         customerFestivalService.addFestivalLikes(223,10);
     }
+    @Test
+    void addFestivalReviews(){
+        customerFestivalService.addFestivalReviews(1,223,10);
+    }
+    @Test
+    void delFestivalReviews(){
+        customerFestivalService.addFestivalReviews(1,223,10);
+        customerFestivalService.delFestivalReviews(223,10);
+        customerFestivalService.addFestivalReviews(1,223,10);
+    }
 }

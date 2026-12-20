@@ -106,5 +106,11 @@ public class CustomerFestivalService {
     public void delFestivalLikes(int festivalNumber,int accountNumber){
         festivalsRepository.delFestivalLikes(festivalNumber,accountNumber);
     }
+    public void addFestivalReviews(int review, int festivalNumber, int accountNumber){
+        festivalsRepository.addFestivalReview(review,festivalNumber,accountNumber);
+    }
+    public void delFestivalReviews(int festivalNumber, int accountNumber){
+        festivalsRepository.delFestivalReview(festivalNumber,accountNumber);
+    }
 
 }
