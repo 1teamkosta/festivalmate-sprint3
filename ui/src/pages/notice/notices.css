@@ -1,0 +1,18 @@
+.notices-page {
+  padding: 28px 30px calc(var(--bottom-nav-height) + 36px + env(safe-area-inset-bottom));
+  color: var(--color-black);
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+}
+
+.notices-page h1 {
+  margin-bottom: 24px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.notices-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}

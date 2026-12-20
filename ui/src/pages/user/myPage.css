@@ -1,0 +1,115 @@
+.my-page section {
+  margin-top: 28px;
+}
+
+.my-page h2,
+.my-page h2 a,
+.my-page h2 button,
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-card {
+  gap: 18px;
+  padding: 18px 14px;
+  margin-top: 10px;
+  border: 2px solid var(--main-color-blue);
+  border-radius: 20px;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-card h2 {
+  font-size: clamp(16px, 5vw, 22px);
+}
+
+.profile-card p {
+  margin-top: 4px;
+  font-size: 20px;
+  color: var(--color-gray-500);
+}
+
+.profile-image {
+  position: relative;
+  flex: 0 0 min(18vw, 80px);
+}
+
+.profile-image img {
+  width: 100%;
+}
+
+.profile-image button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: var(--color-white);
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.profile-tags,
+.my-festival-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  user-select: none;
+  cursor: grab;
+  scrollbar-width: none;
+  margin-top: 14px;
+  margin-right: calc(-1 * var(--page-padding));
+  padding-right: var(--page-padding);
+}
+
+.my-festival-row .festival-card {
+  cursor: inherit;
+}
+
+.profile-tags:active,
+.my-festival-row:active {
+  cursor: grabbing;
+}
+
+.profile-tags::-webkit-scrollbar,
+.my-festival-row::-webkit-scrollbar {
+  display: none;
+}
+
+.profile-tags span {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  font-size: 20px;
+  font-weight: 600;
+  border: 2px solid var(--main-color-blue);
+  border-radius: 30px;
+}
+
+.my-festival-row a {
+  flex: 0 0 116px;
+  min-width: 0;
+}
+
+.my-festival-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 10px;
+  margin-top: 24px;
+}
+
+.my-festival-row .festival-card,
+.my-festival-grid .festival-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.user-page .page-heading a,
+.user-page .page-heading button {
+  align-self: center;
+}

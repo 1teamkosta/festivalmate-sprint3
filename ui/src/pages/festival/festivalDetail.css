@@ -1,0 +1,118 @@
+.festival-detail {
+  padding: 28px 16px calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 12px);
+  color: var(--color-black);
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+  font-size: clamp(16px, 4.65vw, 20px);
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.festival-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 12px 20px;
+}
+
+.festival-detail-heading h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.festival-detail-heading button,
+.festival-reactions button {
+  display: grid;
+  place-items: center;
+}
+
+.festival-detail-card {
+  padding: 20px;
+  border: 2px solid var(--main-color-blue);
+  border-radius: 10px;
+}
+
+.festival-summary,
+.festival-details {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: 16px 14px;
+}
+
+.festival-summary .festival-poster {
+  align-self: start;
+}
+
+.festival-summary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.festival-info {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 12px;
+}
+
+.festival-reactions,
+.festival-details dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.festival-info h2 {
+  font-size: 1.45em;
+  font-weight: 700;
+}
+
+.festival-chip {
+  padding: 6px 13px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.festival-details {
+  align-items: center;
+  margin: 16px 0 28px;
+}
+
+.festival-details dt,
+.festival-description h3 {
+  font-weight: 700;
+}
+
+.festival-details dd {
+  font-size: 0.9em;
+}
+
+.festival-description p {
+  white-space: pre-line;
+}
+
+.festival-links {
+  display: flex;
+  gap: 12px;
+  margin: 24px 10px 8px;
+}
+
+.festival-links .button {
+  flex: 1;
+  min-height: 44px;
+  padding: 6px;
+  font-size: inherit;
+}
+
+@media (max-width: 380px) {
+  .festival-detail-card {
+    padding: 14px;
+  }
+
+  .festival-chip {
+    padding: 5px 9px;
+  }
+}
