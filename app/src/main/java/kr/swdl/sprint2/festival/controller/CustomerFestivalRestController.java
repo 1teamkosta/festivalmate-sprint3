@@ -1,0 +1,59 @@
+package kr.swdl.sprint2.festival.controller;
+
+import com.github.pagehelper.PageInfo;
+import kr.swdl.sprint2.auth.UserLoginDetail;
+import kr.swdl.sprint2.festival.FestivalListQuery;
+import kr.swdl.sprint2.festival.dto.CustomerFestivalDTO;
+import kr.swdl.sprint2.festival.dto.CustomerFestivalDetailDTO;
+import kr.swdl.sprint2.festival.service.CustomerFestivalService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/use")
+@RequiredArgsConstructor
+public class CustomerFestivalRestController {
+    private final CustomerFestivalService customerFestivalService;
+
+    @GetMapping("/festivals")
+    public ResponseEntity<PageInfo<CustomerFestivalDTO>> getFestivals(@ModelAttribute FestivalListQuery festivalListQuery){
+        PageInfo<CustomerFestivalDTO> festivals = new PageInfo<>(customerFestivalService.getFestivals(festivalListQuery));
+        return ResponseEntity.ok(festivals);
+    }
+    @GetMapping("/festival/{festivalNumber}")
+    public ResponseEntity<CustomerFestivalDetailDTO> getFestivalDetail(@PathVariable("festivalNumber") int festivalNumber){
+        return ResponseEntity.ok(customerFestivalService.getFestival(festivalNumber));
+    }
+    @PostMapping("/festival/{festivalNumber}/like")
+    public ResponseEntity<Void> addFestivalLike(@PathVariable("festivalNumber") int festivalNumber ,@AuthenticationPrincipal UserLoginDetail userLoginDetail){
+
+        int accountNumber = userLoginDetail.getAccountNumber();
+        customerFestivalService.addFestivalLikes(festivalNumber,accountNumber);
+
+        return ResponseEntity.ok().build();
+    }
+    @DeleteMapping("/festival/{festivalNumber}/like")
+    public ResponseEntity<Void> delFestivalLike(@PathVariable("festivalNumber") int festivalNumber, @AuthenticationPrincipal UserLoginDetail userLoginDetail) {
+
+            int accountNumber = userLoginDetail.getAccountNumber();
+            customerFestivalService.delFestivalLikes(festivalNumber, accountNumber);
+            return ResponseEntity.ok().build();
+
+    }
+    @PostMapping("/festival/{festivalNumber}/review")
+    public ResponseEntity<Void> addFestivalReviews(@PathVariable("festivalNumber") int festivalNumber, @RequestParam("review") int review, @AuthenticationPrincipal UserLoginDetail userDetail) {
+
+        int accountNumber = userDetail.getAccountNumber();
+        customerFestivalService.addFestivalReviews(review,festivalNumber, accountNumber);
+        return ResponseEntity.ok().build();
+    }
+    @DeleteMapping("/festival/{festivalNumber}/review")
+    public ResponseEntity<Void> delFestivalReviews(@PathVariable("festivalNumber") int festivalNumber, @AuthenticationPrincipal UserLoginDetail userDetail) {
+
+        int accountNumber = userDetail.getAccountNumber();
+        customerFestivalService.delFestivalLikes(festivalNumber, accountNumber);
+        return ResponseEntity.ok().build();
+    }
+}
