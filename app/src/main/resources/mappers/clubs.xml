@@ -122,6 +122,7 @@
     <select id="getClubsByFestival" resultType="kr.swdl.sprint2.club.vo.Club">
         SELECT
         c.club_number,
+        c.festival_number,
         c.club_name,
         c.purpose,
         (
@@ -167,9 +168,11 @@
         SELECT
             c.club_number,
             c.festival_number,
+            f.festival_name,
             c.purpose,
             c.club_name,
             c.meeting_date,
+            c.created_at,
             c.contents,
             (
                 SELECT COUNT(*)
@@ -178,8 +181,9 @@
                   AND sub.is_kick IS NULL
             ) AS curCount,
             c.max_count
-        FROM clubs c
-        WHERE c.club_number = #{clubNumber}
+        FROM clubs c, festivals f
+        WHERE c.festival_number = f.festival_number
+          AND c.club_number = #{clubNumber}
           AND c.status = 1
     </select>
 
@@ -230,7 +234,6 @@
         DELETE FROM attendees
         WHERE club_number = #{clubNumber}
           AND account_number = #{accountNumber}
-          AND attendee_role = 1
           AND is_kick IS NULL
     </delete>
 
@@ -258,4 +261,14 @@
         WHERE club_number = #{clubNumber}
           AND status = 1
     </update>
+
+    <update id="setKick">
+        UPDATE attendees
+        SET is_kick = 1
+        WHERE club_number = #{clubNumber}
+          AND account_number = #{accountNumber}
+          AND attendee_role = 1
+          AND is_kick IS NULL
+    </update>
+
 </mapper>

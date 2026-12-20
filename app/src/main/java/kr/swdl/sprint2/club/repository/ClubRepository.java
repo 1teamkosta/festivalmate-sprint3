@@ -63,6 +63,10 @@ public interface ClubRepository {
     );
 
     int delClub(@Param("clubNumber") int clubNumber);
+
+    int setKick(@Param("clubNumber") int clubNumber,
+                     @Param("accountNumber") int accountNumber);
+
 }
 
 
