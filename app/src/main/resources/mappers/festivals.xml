@@ -223,4 +223,14 @@
         DELETE FROM festival_reviews
         WHERE festival_number = #{festivalNumber} AND account_number = #{accountNumber}
     </delete>
+    <select id="getFestivalLike">
+        SELECT festival_like_number
+        FROM festival_likes
+        WHERE festival_number = #{festivalNumber} AND account_number = #{accountNumber}
+    </select>
+    <select id="getFestivalReview">
+        SELECT review
+        FROM festival_reviews
+        WHERE festival_number = #{festivalNumber} AND account_number = #{accountNumber}
+    </select>
 </mapper>
