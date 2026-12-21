@@ -9,7 +9,7 @@ import "../../components/common/common.css";
 import "./festivalDetail.css";
 
 function FestivalDetail() {
-  const goBack = useGoBack("/user/");
+  const goBack = useGoBack("/");
   const festival = festivals[0];
 
   const tagChips = [];

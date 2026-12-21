@@ -10,7 +10,7 @@ import { festivals } from "../../sampleData/festivalData";
 import "./clubs.css";
 
 function ClubsForm(props: { edit?: boolean }) {
-  const goBack = useGoBack(props.edit ? "/user/myClubDetail" : "/user/festivalDetail");
+  const goBack = useGoBack(props.edit ? "/user/myClubDetail" : "/festivalDetail");
   const club = props.edit ? clubs[0] : undefined;
   const festival = festivals[0];
 

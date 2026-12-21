@@ -20,7 +20,7 @@ function UserFestivals(props: UserFestivalsProps) {
   for (let i = 0; i < props.festivals.length; i++) {
     const festival = props.festivals[i];
     festivalCards.push(
-      <Link key={festival.festivalNumber} to="/user/festivalDetail">
+      <Link key={festival.festivalNumber} to="/festivalDetail">
         <FestivalCard {...festival} />
       </Link>
     );

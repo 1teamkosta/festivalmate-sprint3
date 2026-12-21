@@ -12,7 +12,7 @@ interface SignupProps {
 }
 
 function Signup(props: SignupProps) {
-  const goBack = useGoBack("/user/login");
+  const goBack = useGoBack("/login");
 
   return (
     <>
@@ -42,7 +42,7 @@ function Signup(props: SignupProps) {
           />
         </div>
 
-        <Link to="/user/selectTag" className="button button-primary button-full">
+        <Link to="/selectTag" className="button button-primary button-full">
           가입하기
         </Link>
       </main>
