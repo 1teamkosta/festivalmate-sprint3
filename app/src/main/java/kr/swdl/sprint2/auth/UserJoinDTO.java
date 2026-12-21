@@ -1,4 +1,4 @@
-package kr.swdl.sprint2.user.dto;
+package kr.swdl.sprint2.auth;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

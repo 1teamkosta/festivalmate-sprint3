@@ -13,9 +13,9 @@ public class UserLoginDetail implements UserDetails {
     private AccountRole accountRole;
     private User user;
 
-    public UserLoginDetail(User user, AccountRole accountRolerole) {
+    public UserLoginDetail(User user, AccountRole accountRoll) {
         this.user = user;
-        this.accountRole = accountRolerole;
+        this.accountRole = accountRoll;
     }
 
     @Override
@@ -24,11 +24,9 @@ public class UserLoginDetail implements UserDetails {
         authorities.add(new GrantedAuthority() {
             @Override
             public @Nullable String getAuthority() {
-                String role = "";
+                String role = accountRole.admin().authority();
 
-                if(user.getAccountRole() == accountRole.admin().code())
-                    role = accountRole.admin().authority();
-                else if(user.getAccountRole() == accountRole.user().code())
+                if(user.getAccountRole() == accountRole.user().code())
                     role = accountRole.user().authority();
 
                 return role;
