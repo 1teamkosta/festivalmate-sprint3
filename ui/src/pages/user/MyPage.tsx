@@ -8,6 +8,11 @@ import { likedFestivals, profile, profileTags, reviewedFestivals } from "../../s
 import UserFestivals from "./UserFestivals";
 import DragRow from "./DragRow";
 import "./myPage.css";
+import { requestData } from "../../utils/axiosApi";
+import { useEffect, useState } from "react";
+import type { Account } from "../../types/account";
+import type { Festival } from "../../types/festival";
+import type { Tag } from "../../types/tag";
 
 function MyPage() {
   const { state } = useLocation();
@@ -21,6 +26,28 @@ function MyPage() {
       <span key={tag.tagNumber}>{tag.tagName}</span>
     );
   }
+
+  interface MyPageData extends Account {
+    likeFestivals: Festival[];
+    reviewFestivals: Festival[];
+    myTags: Tag[];
+  }
+
+  const [myPage, setMyPage] = useState<MyPageData | null>(null);
+
+  async function getMyPage() {
+    const response = await requestData({
+      method: "get",
+      url: "/user/mypage",
+      withCredentials: true
+    });
+
+    setMyPage(response);
+  }
+
+  useEffect(() => {
+    getMyPage();
+  }, []);
 
   return (
     <>
