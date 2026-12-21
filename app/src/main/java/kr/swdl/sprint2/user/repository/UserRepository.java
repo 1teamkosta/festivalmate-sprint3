@@ -22,4 +22,5 @@ public interface UserRepository  {
     void setUserNickname(@Param("newNickname")  String newNickname, @Param("accountNumber") int accountNumber);
     void addUserChoiceTags(@Param("tagNumbers") List<Integer> tagNumbers, @Param("accountNumber") int accountNumber);
     void deleteUserChoiceTags(@Param("accountNumber") int accountNumber);
+    void setUserProfileImage(@Param("profileImage") String profileImage, @Param("accountNumber") int accountNumber);
 }

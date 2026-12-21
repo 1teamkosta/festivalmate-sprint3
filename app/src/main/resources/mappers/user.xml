@@ -46,7 +46,7 @@
         ORDER BY in_date DESC
     </select>
     <select id="getUser" resultType="kr.swdl.sprint2.user.vo.User">
-        SELECT account_number,id,nickname,email,popularity,in_date,status
+        SELECT account_number,id,nickname,email,popularity,in_date,status,profile_image
         FROM accounts
         WHERE account_number = #{accountNumber};
     </select>
@@ -124,4 +124,10 @@
         DELETE FROM choice_tags
         WHERE account_number = #{accountNumber}
     </delete>
+    <update id="setUserProfileImage">
+        update accounts
+        set profile_image = #{profileImage}
+        WHERE account_number = #{accountNumber}
+    </update>
+
 </mapper>

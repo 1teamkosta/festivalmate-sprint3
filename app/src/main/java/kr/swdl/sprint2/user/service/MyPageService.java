@@ -27,6 +27,7 @@ public class MyPageService {
         dto.setAccountNumber(accountNumber);
         dto.setNickname(user.getNickname());
         dto.setPopularity(user.getPopularity());
+        dto.setProfileImage(user.getProfileImage());
 
         List<MyTagDTO> myTags = new ArrayList<>();
         tagRepository.getMyTags(accountNumber).forEach(tag -> {
@@ -57,6 +58,7 @@ public class MyPageService {
         return dto;
     }
 
+    @Transactional
     public void setUserNickname(int accountNumber, String newNickname) {
         userRepository.setUserNickname(newNickname,  accountNumber);
     }
@@ -65,5 +67,10 @@ public class MyPageService {
     public void setUserChoiceTags(int accountNumber, List<Integer> tagNumbers) {
         userRepository.deleteUserChoiceTags(accountNumber);
         userRepository.addUserChoiceTags(tagNumbers, accountNumber);
+    }
+
+    @Transactional
+    public void setUserProfileImage(String newProfileImage, int accountNumber) {
+        userRepository.setUserProfileImage(newProfileImage, accountNumber);
     }
 }
