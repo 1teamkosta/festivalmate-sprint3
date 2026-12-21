@@ -44,7 +44,7 @@ function MyPage() {
         </div>
         <section>
           <h2>
-            <Link to="/user/selectTag" state={{ tags }}>
+            <Link to="/selectTag" state={{ tags }}>
               나의 선호태그 <HugeiconsIcon icon={PencilEdit02Icon} size={20} />
             </Link>
           </h2>
