@@ -7,12 +7,12 @@ import "./notices.css";
 import "./noticesDetail.css";
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
-import { getNotice, type NoticeDetail } from "./noticeData";
+import {getNotice, type Notice} from "../../types/notice";
 
 function NoticesDetail() {
   const goBack = useGoBack("/user/notices");
   const { noticeNumber } = useParams<{ noticeNumber: string }>();
-  const [notice, setNotice] = useState<NoticeDetail | null>(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
 
   useEffect(() => {
     if (!noticeNumber) return;

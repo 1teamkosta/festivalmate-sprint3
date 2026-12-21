@@ -4,10 +4,10 @@ import NoticeCard from "../../components/common/NoticeCard";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
 import "./notices.css";
-import {getNotices, type NoticeList} from "./noticeData";
+import {getNotices, type Notice} from "../../types/notice";
 
 function Notices() {
-    const [notices, setNotices] = useState<NoticeList[]>([]);
+    const [notices, setNotices] = useState<Notice[]>([]);
     const [page, setPage] = useState(0);
     const [hasMore, setHasMore] = useState(true);
     const loader = useRef<HTMLDivElement>(null);
