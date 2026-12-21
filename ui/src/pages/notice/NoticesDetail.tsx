@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import {getNotice, type Notice} from "../../types/notice";
 
 function NoticesDetail() {
-  const goBack = useGoBack("/user/notices");
+  const goBack = useGoBack("/notices");
   const { noticeNumber } = useParams<{ noticeNumber: string }>();
   const [notice, setNotice] = useState<Notice | null>(null);
 

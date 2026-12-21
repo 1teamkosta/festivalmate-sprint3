@@ -15,7 +15,11 @@ function Notices() {
     useEffect(() => {
         getNotices(page)
             .then(response => {
-                setNotices((prev) => [...prev, ...response.data.content]);
+                setNotices((prev) => {
+                    const exists = new Set(prev.map((notice) => notice.noticeNumber));
+                    const clean = response.data.content.filter((notice) => !exists.has(notice.noticeNumber));
+                    return [...prev, ...clean]
+                });
                 setHasMore(!response.data.last);
             })
             .catch(error => console.error("공지사항 조회 실패", error));
@@ -34,7 +38,7 @@ function Notices() {
     for (let i = 0; i < notices.length; i++) {
         const notice = notices[i];
         noticeCards.push(
-            <Link key={notice.noticeNumber} to={`/user/notices/${notice.noticeNumber}`}>
+            <Link key={notice.noticeNumber} to={`/notices/${notice.noticeNumber}`}>
                 <NoticeCard {...notice} />
             </Link>
         );

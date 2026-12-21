@@ -26,7 +26,7 @@ function FestivalApp() {
         <Route path='festivalDetail' element={<FestivalDetail />} />
         <Route path='festivalsFilter' element={<FestivalsFilter />} />
         <Route path='notices' element={<Notices />} />
-        <Route path='noticesDetail' element={<NoticesDetail />} />
+        <Route path='notices/:noticeNumber' element={<NoticesDetail />} />
         <Route path='signup' element={<Signup />} />
         <Route path='selectTag' element={<SelectTag />} />
         <Route path='login' element={<Login />} />
@@ -40,8 +40,6 @@ function FestivalApp() {
           <Route path='mypage' element={<MyPage />} />
           <Route path='myFestivalLikes' element={<MyFestivalLikes />} />
           <Route path='myFestivalReviews' element={<MyFestivalReviews />} />
-          <Route path='notices' element={<Notices />} />
-          <Route path='notices/:noticeNumber' element={<NoticesDetail />} />
           <Route path='signup' element={<Signup />} />
           <Route path='selectTag' element={<SelectTag />} />
           <Route path='login' element={<Login />} />
