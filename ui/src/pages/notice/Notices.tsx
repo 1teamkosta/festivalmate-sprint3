@@ -4,7 +4,7 @@ import NoticeCard from "../../components/common/NoticeCard";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
 import "./notices.css";
-import {getNotices, type NoticeList} from "./noticeData.ts";
+import {getNotices, type NoticeList} from "./noticeData";
 
 function Notices() {
     const [notices, setNotices] = useState<NoticeList[]>([]);
@@ -12,17 +12,15 @@ function Notices() {
     const [hasMore, setHasMore] = useState(true);
     const loader = useRef<HTMLDivElement>(null);
 
-    // page가 바뀔 때마다 서버에서 조회 (처음 진입 + 스크롤)
     useEffect(() => {
         getNotices(page)
-            .then((response) => {
+            .then(response => {
                 setNotices((prev) => [...prev, ...response.data.content]);
                 setHasMore(!response.data.last);
             })
-            .catch((error) => console.error("공지사항 조회 실패", error));
+            .catch(error => console.error("공지사항 조회 실패", error));
     }, [page]);
 
-    // 목록 맨 아래 요소가 화면에 보이면 다음 페이지 요청
     useEffect(() => {
         const observer = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && hasMore) setPage((p) => p + 1);

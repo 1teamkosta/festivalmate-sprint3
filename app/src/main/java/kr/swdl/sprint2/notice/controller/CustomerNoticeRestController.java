@@ -17,7 +17,7 @@ public class CustomerNoticeRestController {
     public Page<CustomerNoticeDTO> getNotices(Integer page){
         return customerNoticeService.getNotices(page);
     }
-    @GetMapping("/{noticeNumber}")
+    @GetMapping("/notices/{noticeNumber}")
     public CustomerNoticeDetailDTO getNoticeDetail(@PathVariable Integer noticeNumber){
         return customerNoticeService.getNoticeDetail(noticeNumber);
     }

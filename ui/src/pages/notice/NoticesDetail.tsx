@@ -3,13 +3,23 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
 import { useGoBack } from "../../hooks/useGoBack";
-import { notices } from "../../sampleData/noticeData";
 import "./notices.css";
 import "./noticesDetail.css";
+import { useParams } from "react-router";
+import { useEffect, useState } from "react";
+import { getNotice, type NoticeDetail } from "./noticeData";
 
 function NoticesDetail() {
   const goBack = useGoBack("/user/notices");
-  const notice = notices[0];
+  const { noticeNumber } = useParams<{ noticeNumber: string }>();
+  const [notice, setNotice] = useState<NoticeDetail | null>(null);
+
+  useEffect(() => {
+    if (!noticeNumber) return;
+    getNotice(Number(noticeNumber))
+      .then(response => setNotice(response.data))
+      .catch(error => console.error("공지사항 상세 조회 실패", error));
+  }, [noticeNumber])
 
   return (
     <>
@@ -21,13 +31,15 @@ function NoticesDetail() {
             <HugeiconsIcon icon={Cancel01Icon} size={32} strokeWidth={2} />
           </button>
         </div>
-        <article className="notice-detail">
-          <header>
+        {notice && (
+          <article className="notice-detail">
+            <header>
             <h2>{notice.title}</h2>
             <p>{notice.inDate}</p>
-          </header>
-          <p className="notice-content">{notice.contents}</p>
-        </article>
+            </header>
+            <p className="notice-content">{notice.contents}</p>
+          </article>
+        )}
       </main>
       <BottomNav />
     </>

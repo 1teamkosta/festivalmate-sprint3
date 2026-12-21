@@ -36,7 +36,7 @@ function FestivalApp() {
           <Route path='myFestivalLikes' element={<MyFestivalLikes />} />
           <Route path='myFestivalReviews' element={<MyFestivalReviews />} />
           <Route path='notices' element={<Notices />} />
-          <Route path='noticesDetail' element={<NoticesDetail />} />
+          <Route path='notices/:noticeNumber' element={<NoticesDetail />} />
           <Route path='signup' element={<Signup />} />
           <Route path='selectTag' element={<SelectTag />} />
           <Route path='login' element={<Login />} />
