@@ -271,4 +271,18 @@
           AND is_kick IS NULL
     </update>
 
+    <select id="getCountAttendee" resultType="int">
+        SELECT COUNT(*)
+        FROM attendees
+        WHERE club_number = #{clubNumber}
+          AND account_number = #{accountNumber}
+          AND is_kick = null
+    </select>
+
+    <update id="setPopularity">
+        UPDATE accounts
+        SET popularity = popularity + #{point}
+        WHERE account_number = #{accountNumber}
+    </update>
+
 </mapper>

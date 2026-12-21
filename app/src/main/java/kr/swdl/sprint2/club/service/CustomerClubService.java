@@ -7,6 +7,8 @@ import kr.swdl.sprint2.club.dto.*;
 import kr.swdl.sprint2.club.repository.ClubRepository;
 import kr.swdl.sprint2.club.vo.Attendee;
 import kr.swdl.sprint2.club.vo.Club;
+import kr.swdl.sprint2.user.repository.CustomerPopularityRepository;
+import kr.swdl.sprint2.user.vo.CustomerPopularity;
 import kr.swdl.sprint2.util.pagination.Pagination;
 import kr.swdl.sprint2.util.properties.AttendeeRole;
 import kr.swdl.sprint2.util.properties.PageProperties;
@@ -15,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.SimpleDateFormat;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +24,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CustomerClubService {
 
+    private final CustomerPopularityRepository customerPopularityRepository;
     private final ClubRepository clubRepository;
     private final PageProperties pageProperties;
     private final AttendeeRole attendeeRole;
@@ -292,11 +294,23 @@ public class CustomerClubService {
         clubRepository.delClub(clubNumber);
     }
 
+    @Transactional
+    public void reviewMember(int clubNumber, int accountNumber, int reviewedAccountNumber, int point) {
+        int reviewerCount = clubRepository.getCountAttendee(clubNumber, accountNumber);
+        int reviewedCount = clubRepository.getCountAttendee(clubNumber, reviewedAccountNumber);
 
+        if (reviewerCount == 0 || reviewedCount == 0) {
+            throw new IllegalStateException("같은 모임에 참여한 회원만 평가할 수 있습니다.");
+        }
 
+        customerPopularityRepository.saveAndFlush(
+                CustomerPopularity.builder()
+                        .accountNumber(accountNumber)
+                        .reviewedAccountNumber(reviewedAccountNumber)
+                        .build()
+        );
 
-
-
-
+        clubRepository.setPopularity(reviewedAccountNumber, point);
+    }
 
 }

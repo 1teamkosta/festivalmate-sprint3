@@ -66,6 +66,11 @@ public interface ClubRepository {
 
     int setKick(@Param("clubNumber") int clubNumber,
                      @Param("accountNumber") int accountNumber);
+    int getCountAttendee(@Param("clubNumber") int clubNumber,
+                         @Param("accountNumber") int accountNumber);
+    int setPopularity(@Param("accountNumber") int accountNumber,
+                         @Param("point") int point);
+
 
 }
 
