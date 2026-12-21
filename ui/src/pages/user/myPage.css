@@ -28,6 +28,14 @@
   font-size: clamp(16px, 5vw, 22px);
 }
 
+.nickname-input {
+  width: 140px;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--main-color-blue);
+  border-radius: 6px;
+}
+
 .profile-card p {
   margin-top: 4px;
   font-size: 20px;
@@ -41,6 +49,10 @@
 
 .profile-image img {
   width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--main-color-blue);
+  border-radius: 50%;
 }
 
 .profile-image button {
