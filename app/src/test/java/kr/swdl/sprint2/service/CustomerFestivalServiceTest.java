@@ -19,7 +19,7 @@ public class CustomerFestivalServiceTest {
     }
     @Test
     void getFestivalDetail(){
-        System.out.println(customerFestivalService.getFestival(141105));
+        System.out.println(customerFestivalService.getFestival(141105,25));
     }
     @Test
     void addFestivalLikes(){

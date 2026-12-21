@@ -23,4 +23,7 @@ public class CustomerFestivalDetailDTO {
     private String contents;
     private String imageUrl;
     private List<FestivalTagDTO> addTag;
+    private Integer festivalLike;
+    private Integer festivalreview;
+
 }

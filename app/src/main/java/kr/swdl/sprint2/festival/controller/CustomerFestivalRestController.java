@@ -23,8 +23,9 @@ public class CustomerFestivalRestController {
         return ResponseEntity.ok(festivals);
     }
     @GetMapping("festival/{festivalNumber}")
-    public ResponseEntity<CustomerFestivalDetailDTO> getFestivalDetail(@PathVariable("festivalNumber") int festivalNumber){
-        return ResponseEntity.ok(customerFestivalService.getFestival(festivalNumber));
+    public ResponseEntity<CustomerFestivalDetailDTO> getFestivalDetail(@PathVariable("festivalNumber") int festivalNumber,@AuthenticationPrincipal UserLoginDetail userLoginDetail){
+        Integer accountNumber = (userLoginDetail != null) ? userLoginDetail.getAccountNumber() : null;
+        return ResponseEntity.ok(customerFestivalService.getFestival(festivalNumber,accountNumber));
     }
     @PostMapping("user/festival/{festivalNumber}/like")
     public ResponseEntity<Void> addFestivalLike(@PathVariable("festivalNumber") int festivalNumber ,@AuthenticationPrincipal UserLoginDetail userLoginDetail){

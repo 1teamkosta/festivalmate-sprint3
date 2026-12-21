@@ -73,7 +73,7 @@ public class CustomerFestivalService {
         return result;
     }
 
-    public CustomerFestivalDetailDTO getFestival(int festivalNumber){
+    public CustomerFestivalDetailDTO getFestival(int festivalNumber, int accountNumber){
         Festival festival = festivalsRepository.getFestival(festivalNumber);
         if (festival == null){
             return null;
@@ -85,6 +85,8 @@ public class CustomerFestivalService {
                         .color(tag.getColor())
                         .build())
                 .toList();
+        Integer festivalLike = (festivalsRepository.getFestivalLike(festivalNumber, accountNumber) != null) ? 1 : 0;
+        Integer festivalReview = (festivalsRepository.getFestivalReview(festivalNumber, accountNumber) != null) ? 1 : 0;
 
         return CustomerFestivalDetailDTO.builder()
                 .festivalNumber(festivalNumber)
@@ -98,6 +100,8 @@ public class CustomerFestivalService {
                 .contents(festival.getContents())
                 .imageUrl(festival.getImageUrl())
                 .addTag(addTags)
+                .festivalLike(festivalLike)
+                .festivalreview(festivalReview)
                 .build();
     }
     public void addFestivalLikes(int festivalNumber,int accountNumber){
