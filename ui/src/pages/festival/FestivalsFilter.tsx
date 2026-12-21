@@ -8,7 +8,7 @@ import { filterTags, selectedTags } from "../../sampleData/tagData";
 import "./festivalsFilter.css";
 
 function FestivalsFilter() {
-  const goBack = useGoBack("/user/");
+  const goBack = useGoBack("/");
   const tagButtons = [];
 
   for (let i = 0; i < filterTags.length; i++) {

@@ -15,7 +15,7 @@ function Festivals() {
   for (let i = 0; i < festivals.length; i++) {
     const festival = festivals[i];
     festivalCards.push(
-      <Link key={festival.festivalNumber} to="/user/festivalDetail">
+      <Link key={festival.festivalNumber} to="/festivalDetail">
         <FestivalCard {...festival} />
       </Link>
     );
@@ -34,7 +34,7 @@ function Festivals() {
             </select>
             <HugeiconsIcon icon={PlayIcon} size={14} />
           </div>
-          <Link to="/user/festivalsFilter">필터</Link>
+          <Link to="/festivalsFilter">필터</Link>
         </div>
         <SearchField searchStyle="outlined" />
         <div className="festivals-list">
