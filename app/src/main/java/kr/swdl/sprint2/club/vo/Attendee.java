@@ -15,4 +15,7 @@ public class Attendee {
         private int clubNumber;
         private int accountNumber;
         private String nickname;
+        private Integer isKick;
+//        private String profileImage;
+        private int popularity;
 }
