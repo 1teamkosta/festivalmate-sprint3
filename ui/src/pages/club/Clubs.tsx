@@ -10,7 +10,7 @@ import { clubs } from "../../sampleData/clubData";
 import "./clubs.css";
 
 function Clubs(props: { myClubs?: boolean }) {
-  const goBack = useGoBack("/user/festivalDetail");
+  const goBack = useGoBack("/festivalDetail");
   const clubCards = [];
 
   for (let i = 0; i < clubs.length; i++) {

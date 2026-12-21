@@ -20,7 +20,7 @@ function Header() {
       if (event.key === "Escape" && menuOpen) closeMenu();
     }}>
       <header className="header">
-        <Link to='/user/'>
+        <Link to='/'>
           <span className="header-logo">
             <img src={logo} alt="" />
             축제메이트

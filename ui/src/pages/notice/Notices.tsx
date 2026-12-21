@@ -11,7 +11,7 @@ function Notices() {
   for (let i = 0; i < notices.length; i++) {
     const notice = notices[i];
     noticeCards.push(
-      <Link key={notice.noticeNumber} to="/user/noticesDetail">
+      <Link key={notice.noticeNumber} to="/noticesDetail">
         <NoticeCard {...notice} />
       </Link>
     );

@@ -22,24 +22,24 @@ function FestivalApp() {
   return (
     <>
       <Routes>
+        <Route index element={<Festivals />} />
+        <Route path='festivalDetail' element={<FestivalDetail />} />
+        <Route path='festivalsFilter' element={<FestivalsFilter />} />
+        <Route path='notices' element={<Notices />} />
+        <Route path='noticesDetail' element={<NoticesDetail />} />
+        <Route path='signup' element={<Signup />} />
+        <Route path='selectTag' element={<SelectTag />} />
+        <Route path='login' element={<Login />} />
         <Route path='/user'>
-          <Route index element={<Festivals />} />
-          <Route path='festivalDetail' element={<FestivalDetail />} />
-          <Route path='festivalsFilter' element={<FestivalsFilter />} />
-          <Route path='myClubs' element={<MyClubs />} />
           <Route path='findClubs' element={<FindClubs />} />
           <Route path='clubDetail' element={<ClubDetail />} />
+          <Route path='myClubs' element={<MyClubs />} />
           <Route path='myClubDetail' element={<ClubDetail myClub />} />
           <Route path='editClub' element={<ClubsForm edit />} />
           <Route path='clubsForm' element={<ClubsForm />} />
           <Route path='mypage' element={<MyPage />} />
           <Route path='myFestivalLikes' element={<MyFestivalLikes />} />
           <Route path='myFestivalReviews' element={<MyFestivalReviews />} />
-          <Route path='notices' element={<Notices />} />
-          <Route path='noticesDetail' element={<NoticesDetail />} />
-          <Route path='signup' element={<Signup />} />
-          <Route path='selectTag' element={<SelectTag />} />
-          <Route path='login' element={<Login />} />
         </Route>
       </Routes>
     </>
