@@ -2,11 +2,12 @@ package kr.swdl.sprint2.club.dto;
 
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
-@Builder
+@NoArgsConstructor
 public class ClubMemberReviewRequestDTO {
-    private int ReviewedAccountNumber;
+    private int reviewedAccountNumber;
     private int point;
 
 }

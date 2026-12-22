@@ -74,7 +74,7 @@ class CustomerClubServiceTest {
         log.info("위임 전 참여자 목록: {}",
                 customerClubService.getClubDetailByFestival(clubNo, HOST_ACCOUNT_NO).getCustomerClubAttendeeDTO());
 
-        customerClubService.delegateHost(clubNo, HOST_ACCOUNT_NO, MEMBER_ACCOUNT_NO);
+        customerClubService.setHost(clubNo, HOST_ACCOUNT_NO, MEMBER_ACCOUNT_NO);
 
         CustomerClubDetailDTO oldHostView = customerClubService.getClubDetailByFestival(clubNo, HOST_ACCOUNT_NO);
         CustomerClubDetailDTO newHostView = customerClubService.getClubDetailByFestival(clubNo, MEMBER_ACCOUNT_NO);

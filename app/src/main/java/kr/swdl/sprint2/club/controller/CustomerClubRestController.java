@@ -69,7 +69,7 @@ public class CustomerClubRestController {
     }
 
     // 6. 모임 삭제
-    @DeleteMapping("/club/{clubNumber}")
+    @PutMapping("/club/{clubNumber}/status")
     public void delClub(@PathVariable int clubNumber) {
         customerClubService.delClub(clubNumber);
     }
@@ -94,12 +94,12 @@ public class CustomerClubRestController {
 
     // 9. 방장 위임
     @PutMapping("/club/{clubNumber}/host/{targetAccountNumber}")
-    public void delegateHost(
+    public void setHost(
             @PathVariable int clubNumber,
             @RequestParam int hostAccountNumber,
             @PathVariable int targetAccountNumber
     ) {
-        customerClubService.delegateHost(clubNumber, hostAccountNumber, targetAccountNumber);
+        customerClubService.setHost(clubNumber, hostAccountNumber, targetAccountNumber);
     }
 
     // 10. 참여자 강퇴
