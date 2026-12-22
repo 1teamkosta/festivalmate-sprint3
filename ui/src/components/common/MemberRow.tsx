@@ -9,6 +9,10 @@ interface MemberRowProps extends Account {
   attendee?: Attendee;
   showLikes?: boolean;
   showOwnerActions?: boolean;
+  onLike?: () => void;
+  onDislike?: () => void;
+  onKick?: () => void;
+  onTransfer?: () => void;
 }
 
 const attendeeRoles: Record<number, string> = { 0: "개설자", 1: "참여자" };
