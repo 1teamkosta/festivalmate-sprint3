@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="kr.swdl.sprint2.auth.LoginRepository">
+<mapper namespace="kr.swdl.sprint2.auth.repository.LoginRepository">
     <select id="getUserById" parameterType="java.lang.String" resultType="kr.swdl.sprint2.user.vo.User">
         SELECT account_number, id, password, account_role, nickname
         FROM accounts
@@ -11,4 +11,9 @@
         INSERT INTO accounts (account_number, account_role, id, password, nickname, email, popularity, in_date, status)
         VALUES(NEXT VALUE FOR accounts_seq, #{accountRole}, #{id}, #{password}, #{nickname}, #{email}, 0, sysdate(), 1)
     </insert>
+    <select id="getUserByEmail" parameterType="java.lang.String" resultType="kr.swdl.sprint2.user.vo.User">
+        SELECT account_number, id, password, account_role, nickname
+        FROM accounts
+        WHERE email = #{email}
+    </select>
 </mapper>

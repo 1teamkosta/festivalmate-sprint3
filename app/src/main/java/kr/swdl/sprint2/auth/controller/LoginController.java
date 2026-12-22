@@ -1,4 +1,4 @@
-package kr.swdl.sprint2.auth;
+package kr.swdl.sprint2.auth.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

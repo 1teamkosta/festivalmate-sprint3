@@ -1,4 +1,4 @@
-package kr.swdl.sprint2.auth.jwt;
+package kr.swdl.sprint2.auth.filter;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
@@ -6,9 +6,9 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import kr.swdl.sprint2.auth.JwtProperties;
 import kr.swdl.sprint2.auth.UserLoginDetail;
-import kr.swdl.sprint2.auth.UserLoginService;
-import kr.swdl.sprint2.user.vo.User;
+import kr.swdl.sprint2.auth.service.UserLoginService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -43,5 +43,6 @@ public class JwtBasicAuthenticationFilter extends BasicAuthenticationFilter {
             Authentication auth = new UsernamePasswordAuthenticationToken(details, null, details.getAuthorities());
             SecurityContextHolder.getContext().setAuthentication(auth);
         }
+        chain.doFilter(request, response);
     }
 }

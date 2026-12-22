@@ -1,4 +1,4 @@
-package kr.swdl.sprint2.auth.jwt;
+package kr.swdl.sprint2.auth;
 
 public interface JwtProperties {
     String SECRET_KEY = "festivalMate";

@@ -1,4 +1,4 @@
-package kr.swdl.sprint2.auth;
+package kr.swdl.sprint2.auth.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -1,5 +1,7 @@
-package kr.swdl.sprint2.auth;
+package kr.swdl.sprint2.auth.service;
 
+import kr.swdl.sprint2.auth.repository.LoginRepository;
+import kr.swdl.sprint2.auth.UserJoinDTO;
 import kr.swdl.sprint2.user.vo.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

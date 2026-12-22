@@ -1,6 +1,6 @@
 package kr.swdl.sprint2.repository;
 
-import kr.swdl.sprint2.auth.LoginRepository;
+import kr.swdl.sprint2.auth.repository.LoginRepository;
 import kr.swdl.sprint2.util.properties.AccountRole;
 import kr.swdl.sprint2.user.vo.User;
 import org.junit.jupiter.api.Assertions;
@@ -32,5 +32,11 @@ public class LoginRepositoryTest {
                 .nickname("임시관리자").email("admin@a.com").accountRole(role.admin().code()).build());
 
         Assertions.assertNotNull(repository.getUserById("admin01"));
+    }
+
+    @Test
+    public void getUserByEmail() {
+        Assertions.assertNotNull(repository.getUserByEmail("test@a.com"));
+        Assertions.assertNull(repository.getUserByEmail("dvasdvab@a.com"));
     }
 }

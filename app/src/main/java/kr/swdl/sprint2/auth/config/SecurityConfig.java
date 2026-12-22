@@ -1,5 +1,9 @@
-package kr.swdl.sprint2.auth;
+package kr.swdl.sprint2.auth.config;
 
+import kr.swdl.sprint2.auth.GoogleOAuth2SuccessHandler;
+import kr.swdl.sprint2.auth.service.UserLoginService;
+import kr.swdl.sprint2.auth.filter.JwtAuthenticationFilter;
+import kr.swdl.sprint2.auth.filter.JwtBasicAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +22,7 @@ import org.springframework.web.filter.CorsFilter;
 public class SecurityConfig {
     @Autowired
     private CorsFilter corsFilter;
+
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
@@ -48,15 +53,20 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    public SecurityFilterChain userSecurityFilterChain(HttpSecurity http, AuthenticationManager am){
+    public SecurityFilterChain userSecurityFilterChain(HttpSecurity http, AuthenticationManager am, UserLoginService userLoginService){
         http.csrf(csrf -> csrf.disable());
 
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         http.addFilter(corsFilter);
+        http.addFilter(new JwtAuthenticationFilter(am));
+        http.addFilter(new JwtBasicAuthenticationFilter(am, userLoginService));
 
         http.authorizeHttpRequests(auth ->
                 auth.requestMatchers("/user/**").hasRole("USER")
-                        .anyRequest().authenticated());
+                        .anyRequest().permitAll());
+
+        http.oauth2Login( oauth2Login ->
+                oauth2Login.successHandler(new GoogleOAuth2SuccessHandler()));
 
         return http.build();
     }
