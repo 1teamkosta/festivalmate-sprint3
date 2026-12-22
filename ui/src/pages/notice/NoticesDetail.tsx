@@ -8,7 +8,7 @@ import "./notices.css";
 import "./noticesDetail.css";
 
 function NoticesDetail() {
-  const goBack = useGoBack("/user/notices");
+  const goBack = useGoBack("/notices");
   const notice = notices[0];
 
   return (

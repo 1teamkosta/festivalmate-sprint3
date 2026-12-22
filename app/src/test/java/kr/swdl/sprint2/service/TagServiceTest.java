@@ -2,6 +2,7 @@ package kr.swdl.sprint2.service;
 
 import kr.swdl.sprint2.tag.dto.TagDetailDTO;
 import kr.swdl.sprint2.tag.TagListQuery;
+import kr.swdl.sprint2.tag.service.UserTagService;
 import kr.swdl.sprint2.util.properties.Status;
 import kr.swdl.sprint2.util.properties.TagType;
 import kr.swdl.sprint2.tag.service.TagService;
@@ -20,6 +21,8 @@ public class TagServiceTest {
     private TagType tagType;
     @Autowired
     private Status status;
+    @Autowired
+    private UserTagService userTagService;
 
     @Test
     public void countByTagType() {
@@ -107,5 +110,10 @@ public class TagServiceTest {
                 .tagType(tagType.target()).build());
 
         System.out.println(service.getTags(TagListQuery.builder().searchBy("tagName").keyword("addName").build()));
+    }
+
+    @Test
+    public void getUserTag() {
+        Assertions.assertTrue(userTagService.getTags().size() > 0);
     }
 }

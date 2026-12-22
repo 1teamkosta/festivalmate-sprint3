@@ -172,5 +172,12 @@ public class UserRepositoryTest {
         userRepository.deleteUserChoiceTags(2);
         Assertions.assertEquals(0, tagRepository.getMyTags(2).size());
     }
+
+    @Test
+    void setUserProfileImage(){
+        String newProfileImage = "newProfileImage";
+        userRepository.setUserProfileImage(newProfileImage, 2);
+        Assertions.assertEquals(newProfileImage, userRepository.getUser(2).getProfileImage() );
+    }
 }
 

@@ -11,6 +11,7 @@ public class MyPageDTO {
     private int accountNumber;
     private String nickname;
     private int popularity;
+    private String profileImage;
     private List<MyFestivalDTO> likeFestivals;
     private List<MyFestivalDTO> reviewFestivals;
     private List<MyTagDTO> myTags;

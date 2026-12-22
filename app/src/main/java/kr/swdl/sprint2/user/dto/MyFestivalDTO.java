@@ -16,4 +16,6 @@ public class MyFestivalDTO {
     private String endDate;
     private String address;
     private String imageUrl;
+    private String tagName;
+    private String color;
 }

@@ -8,7 +8,7 @@ import { useGoBack } from "../../hooks/useGoBack";
 import "./login.css";
 
 function Login(props: { passwordError?: boolean }) {
-  const goBack = useGoBack("/user/");
+  const goBack = useGoBack("/");
 
   return (
     <>
@@ -31,13 +31,13 @@ function Login(props: { passwordError?: boolean }) {
           />
         </div>
 
-        <Link to="/user">
+        <Link to="/">
           <Button fullWidth>로그인</Button>
         </Link>
         <a href="#">
           <Button buttonStyle="google" fullWidth>Google로 계속하기</Button>
         </a>
-        <Link to="/user/signup" className="login-signup">
+        <Link to="/signup" className="login-signup">
           회원가입
         </Link>
       </main>

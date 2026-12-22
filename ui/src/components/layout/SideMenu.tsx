@@ -14,12 +14,12 @@ function SideMenu(props: SideMenuProps) {
       <nav className="side-menu">
         <ul>
           <li>
-            <Link to="/user/notices">
+            <Link to="/notices">
               <button type="button" className="side-menu-item">공지사항</button>
             </Link>
           </li>
           <li>
-            <Link to="/user/">
+            <Link to="/">
               <button type="button" className="side-menu-item">축제 조회</button>
             </Link>
           </li>
