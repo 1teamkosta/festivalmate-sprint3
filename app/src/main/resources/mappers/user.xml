@@ -91,9 +91,13 @@
         f.start_date,
         f.end_date,
         f.address,
-        f.image_url
+        f.image_url,
+        t.tag_name AS mainTag,
+        t.color
         FROM festivals f
         JOIN festival_likes fl ON fl.account_number = #{accountNumber}
+        JOIN add_tags at ON at.festival_number = f.festival_number AND at.is_main = 1
+        JOIN tags t ON t.tag_number = at.tag_number
         WHERE f.festival_number = fl.festival_number
     </select>
     <select id="getMyReviewFestivals" resultType="kr.swdl.sprint2.festival.vo.Festival">
@@ -103,9 +107,13 @@
             f.start_date,
             f.end_date,
             f.address,
-            f.image_url
+            f.image_url,
+            t.tag_name AS mainTag,
+            t.color
         FROM festivals f
         JOIN festival_reviews fr ON fr.account_number = #{accountNumber}
+        JOIN add_tags at ON at.festival_number = f.festival_number AND at.is_main = 1
+        JOIN tags t ON t.tag_number = at.tag_number
         WHERE f.festival_number = fr.festival_number
     </select>
     <update id="setUserNickname">
