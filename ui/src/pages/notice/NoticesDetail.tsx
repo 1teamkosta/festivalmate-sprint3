@@ -7,7 +7,8 @@ import "./notices.css";
 import "./noticesDetail.css";
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
-import {getNotice, type Notice} from "../../types/notice";
+import { type Notice } from "../../types/notice";
+import { getNotice } from "../../utils/noticeApi";
 
 function NoticesDetail() {
   const goBack = useGoBack("/notices");
@@ -17,7 +18,7 @@ function NoticesDetail() {
   useEffect(() => {
     if (!noticeNumber) return;
     getNotice(Number(noticeNumber))
-      .then(response => setNotice(response.data))
+      .then(setNotice)
       .catch(error => console.error("공지사항 상세 조회 실패", error));
   }, [noticeNumber])
 

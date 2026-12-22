@@ -4,7 +4,8 @@ import NoticeCard from "../../components/common/NoticeCard";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
 import "./notices.css";
-import {getNotices, type Notice} from "../../types/notice";
+import { type Notice } from "../../types/notice";
+import { getNotices } from "../../utils/noticeApi";
 
 function Notices() {
     const [notices, setNotices] = useState<Notice[]>([]);
@@ -14,13 +15,13 @@ function Notices() {
 
     useEffect(() => {
         getNotices(page)
-            .then(response => {
+            .then(data => {
                 setNotices((prev) => {
                     const exists = new Set(prev.map((notice) => notice.noticeNumber));
-                    const clean = response.data.content.filter((notice) => !exists.has(notice.noticeNumber));
+                    const clean = data.content.filter((notice) => !exists.has(notice.noticeNumber));
                     return [...prev, ...clean]
                 });
-                setHasMore(!response.data.last);
+                setHasMore(!data.last);
             })
             .catch(error => console.error("공지사항 조회 실패", error));
     }, [page]);
