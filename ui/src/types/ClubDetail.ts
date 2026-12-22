@@ -1,16 +1,17 @@
 import type { Club } from "./club";
 
-export interface CustomerClubDetail extends Club {
+export interface ClubDetail extends Club {
   festivalName: string;
   accountNumber: number;
   attendRole: string;
-  customerClubAttendeeDTO: CustomerClubAttendee[];
+  customerClubAttendeeDTO: ClubAttendee[];
 }
 
-export interface CustomerClubAttendee {
+export interface ClubAttendee {
   attendeeRole: number;
   accountNumber: number;
   nickname: string;
   isKick: number | null;
   popularity: number;
+  profileImage?: string | null;
 }
