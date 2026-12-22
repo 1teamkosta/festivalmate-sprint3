@@ -1,0 +1,96 @@
+.festivals-page {
+  --up-button-size: min(20vw, 85px);
+}
+
+.festivals-heading {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.festivals-heading h1 {
+  margin-right: auto;
+  padding-bottom: 8px;
+  font-size: clamp(24px, 7.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.festivals-sort select,
+.festivals-heading a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.festivals-sort {
+  position: relative;
+}
+
+.festivals-sort select {
+  padding-right: 27px;
+  cursor: pointer;
+}
+
+.festivals-sort svg {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  color: var(--color-gray-500);
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+}
+
+.festivals-sort path {
+  fill: currentColor;
+}
+
+.festivals-page .search-field {
+  border: 0;
+}
+
+.festivals-page .search-field-type {
+  margin-right: 8px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 20px;
+}
+
+.festivals-page .search-field input {
+  border: 1px solid var(--color-gray-500);
+  border-right: 0;
+  border-radius: 20px 0 0 20px;
+}
+
+.festivals-page .search-field-submit {
+  border: 1px solid var(--color-gray-500);
+  border-left: 0;
+  border-radius: 0 20px 20px 0;
+}
+
+.festivals-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px clamp(8px, 4vw, 18px);
+  margin-top: 14px;
+  padding-bottom: var(--up-button-size);
+}
+
+.festivals-list .festival-card {
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 1.35;
+}
+
+.festivals-up {
+  position: fixed;
+  right: calc(var(--page-side-space) + var(--page-padding));
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 14px);
+  width: var(--up-button-size);
+}

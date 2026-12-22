@@ -16,14 +16,14 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(auth ->
                 auth.requestMatchers("/admin/**").hasRole("ADMIN")
-                    .requestMatchers("/user/**").authenticated()
-                    .anyRequest().permitAll());
+                        .requestMatchers("/user/**").authenticated()
+                        .anyRequest().permitAll());
 
         http.formLogin(form ->
                 form.loginPage("/loginView")
-                    .loginProcessingUrl("/login")
-                    .failureUrl("/loginView?error=true")
-                    .defaultSuccessUrl("/admin/dashboardView"));
+                        .loginProcessingUrl("/login")
+                        .failureUrl("/loginView?error=true")
+                        .defaultSuccessUrl("/admin/dashboardView"));
 
         http.exceptionHandling(exception -> exception
                 .accessDeniedPage("/loginView?denied=true"));

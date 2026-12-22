@@ -1,0 +1,126 @@
+:root {
+  --header-height: 70px;
+  --bottom-nav-height: 90px;
+}
+
+.header-area,
+.bottom-nav {
+  min-width: var(--page-min-width);
+}
+
+.header-area {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+}
+
+:where(.header, .side-menu, .bottom-nav) {
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 10px 0 18px;
+  border-bottom: 2px solid var(--main-color-blue);
+  color: var(--main-color-blue);
+  background: var(--color-white);
+}
+
+.header-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-logo img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.header-menu {
+  display: grid;
+  width: 44px;
+  height: 48px;
+  place-items: center;
+}
+
+.side-menu-screen {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+}
+
+body:has(.bottom-nav) .side-menu-screen {
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+}
+
+.side-menu-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--color-black) 32%, transparent);
+}
+
+.side-menu {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(300px, 70vw);
+  padding: 29px clamp(16px, 7vw, 30px) 14px;
+  overflow: auto;
+  border-left: 2px solid var(--main-color-blue);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.side-menu-item {
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 10px;
+  font-size: clamp(19px, 5.6vw, 24px);
+  text-align: left;
+}
+
+.side-menu-logout .button {
+  width: min(161px, 100%);
+  min-height: 44px;
+  padding: 4px 10px;
+  font-size: 24px;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 2px solid var(--main-color-blue);
+  background: var(--color-white);
+}
+
+.bottom-nav-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 430px);
+  min-height: calc(var(--bottom-nav-height) - 2px);
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.bottom-nav-buttons > a {
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-500);
+}
+
+.bottom-nav-buttons > a.bottom-nav-active {
+  color: var(--main-color-blue);
+}

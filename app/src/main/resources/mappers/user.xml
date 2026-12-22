@@ -46,7 +46,7 @@
         ORDER BY in_date DESC
     </select>
     <select id="getUser" resultType="kr.swdl.sprint2.user.vo.User">
-        SELECT account_number,id,nickname,email,popularity,in_date,status
+        SELECT account_number,id,nickname,email,popularity,in_date,status,profile_image
         FROM accounts
         WHERE account_number = #{accountNumber};
     </select>
@@ -84,4 +84,58 @@
                 AND status = #{status}
             </if>
     </select>
+    <select id="getMyLikeFestivals" resultType="kr.swdl.sprint2.festival.vo.Festival">
+        SELECT
+        f.festival_number,
+        f.festival_name,
+        f.start_date,
+        f.end_date,
+        f.address,
+        f.image_url,
+        t.tag_name AS mainTag,
+        t.color
+        FROM festivals f
+        JOIN festival_likes fl ON fl.account_number = #{accountNumber}
+        JOIN add_tags at ON at.festival_number = f.festival_number AND at.is_main = 1
+        JOIN tags t ON t.tag_number = at.tag_number
+        WHERE f.festival_number = fl.festival_number
+    </select>
+    <select id="getMyReviewFestivals" resultType="kr.swdl.sprint2.festival.vo.Festival">
+        SELECT
+            f.festival_number,
+            f.festival_name,
+            f.start_date,
+            f.end_date,
+            f.address,
+            f.image_url,
+            t.tag_name AS mainTag,
+            t.color
+        FROM festivals f
+        JOIN festival_reviews fr ON fr.account_number = #{accountNumber}
+        JOIN add_tags at ON at.festival_number = f.festival_number AND at.is_main = 1
+        JOIN tags t ON t.tag_number = at.tag_number
+        WHERE f.festival_number = fr.festival_number
+    </select>
+    <update id="setUserNickname">
+        UPDATE accounts
+        SET nickname = #{newNickname}
+        WHERE account_number = #{accountNumber}
+    </update>
+    <insert id="addUserChoiceTags">
+        INSERT INTO choice_tags(choice_tag_number, tag_number, account_number)
+        VALUES <foreach collection="tagNumbers" item="tagNumber" separator="," >
+            (NEXT VALUE FOR choice_tags_seq, #{tagNumber}, #{accountNumber})
+        </foreach>
+
+    </insert>
+    <delete id="deleteUserChoiceTags">
+        DELETE FROM choice_tags
+        WHERE account_number = #{accountNumber}
+    </delete>
+    <update id="setUserProfileImage">
+        update accounts
+        set profile_image = #{profileImage}
+        WHERE account_number = #{accountNumber}
+    </update>
+
 </mapper>

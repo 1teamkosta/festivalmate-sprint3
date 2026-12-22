@@ -1,0 +1,165 @@
+.club-tabs {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 10px 10px;
+}
+
+.club-tabs button {
+  width: 42%;
+  min-height: 41px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.club-tabs .club-tab-active {
+  background: var(--color-gray-100);
+}
+
+.club-hint,
+.club-detail .page-heading p,
+.club-date,
+.club-count span,
+.club-members > .member-info {
+  color: var(--color-gray-500);
+}
+
+.club-hint {
+  margin: 10px 5px;
+}
+
+.clubs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.club-hint + .clubs {
+  margin-top: 10px;
+}
+
+.club-add {
+  position: fixed;
+  right: calc(var(--page-side-space) + var(--page-padding));
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 8px);
+  width: min(20vw, 85px);
+}
+
+.clubs:has(+ .club-add) {
+  padding-bottom: 64px;
+}
+
+.club-date {
+  margin-top: 8px;
+  font-size: 15px;
+  word-spacing: 5px;
+}
+
+.club-description {
+  margin: 40px 0 24px;
+  white-space: pre-line;
+}
+
+.club-edit {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.club-count {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-gray-500);
+  margin: 18px 0 24px;
+  padding-top: 28px;
+  font-size: 20px;
+}
+
+.club-members .member-info {
+  grid-template-columns: 32px minmax(0, 1fr) 60px 52px;
+  flex: 1;
+}
+
+.club-members .member-actions {
+  gap: 4px;
+}
+
+.club-members .member-row {
+  margin-top: 8px;
+}
+
+.club-detail > .button,
+.club-form > .button {
+  display: flex;
+  margin: 20px auto 0;
+}
+
+.club-form {
+  display: grid;
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.club-form > label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.club-form label,
+.club-form legend {
+  font-weight: 600;
+}
+
+.club-form > label input,
+.club-form textarea,
+.club-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 53px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-gray-500);
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+.club-form input[readonly] {
+  background: var(--color-gray-100);
+}
+
+.club-form textarea {
+  min-height: 186px;
+  resize: vertical;
+}
+
+.club-form fieldset {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  border: 0;
+}
+
+.club-form fieldset label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.club-form input[type="radio"] {
+  appearance: auto;
+  width: 20px;
+  height: 20px;
+}
+
+.club-form select {
+  appearance: auto;
+  width: 100px;
+  min-height: 44px;
+  border-radius: 24px;
+}
+
+.club-form > .button {
+  margin-top: 0;
+  width: min(100%, 258px);
+}
