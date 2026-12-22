@@ -233,4 +233,8 @@
         FROM festival_reviews
         WHERE festival_number = #{festivalNumber} AND account_number = #{accountNumber}
     </select>
+    <select id="getTags">
+        SELECT tag_number, tag_name, color
+        FROM tags
+    </select>
 </mapper>

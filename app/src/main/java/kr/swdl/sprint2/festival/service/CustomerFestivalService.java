@@ -3,13 +3,11 @@ package kr.swdl.sprint2.festival.service;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageInfo;
 import kr.swdl.sprint2.festival.FestivalListQuery;
-import kr.swdl.sprint2.festival.dto.CustomerFestivalDTO;
-import kr.swdl.sprint2.festival.dto.CustomerFestivalDetailDTO;
-import kr.swdl.sprint2.festival.dto.FestivalDTO;
-import kr.swdl.sprint2.festival.dto.FestivalTagDTO;
+import kr.swdl.sprint2.festival.dto.*;
 import kr.swdl.sprint2.festival.repository.FestivalsRepository;
 import kr.swdl.sprint2.festival.vo.Festival;
 import kr.swdl.sprint2.festival.vo.FestivalTag;
+import kr.swdl.sprint2.festival.vo.Tag;
 import kr.swdl.sprint2.util.DateFormatConvert;
 import kr.swdl.sprint2.util.pagination.Pagination;
 import kr.swdl.sprint2.util.properties.PageProperties;
@@ -121,5 +119,16 @@ public class CustomerFestivalService {
     public void delFestivalReviews(int festivalNumber, int accountNumber){
         festivalsRepository.delFestivalReview(festivalNumber,accountNumber);
     }
+    public List<TagDTO> getTags(){
+        List<Tag> tags = festivalsRepository.getTags();
+        List<TagDTO> list = new ArrayList<>();
+        for (Tag tag:tags){
+            list.add(TagDTO.builder().tagNumber(tag.getTagNumber())
+                    .tagName(tag.getTagName())
+                    .color(tag.getColor())
+                    .build());
+        }
 
+        return list;
+    }
 }

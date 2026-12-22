@@ -46,4 +46,8 @@ public class CustomerFestivalServiceTest {
         customerFestivalService.delFestivalReviews(223,10);
         customerFestivalService.addFestivalReviews(1,223,10);
     }
+    @Test
+    void getTags(){
+        System.out.println(customerFestivalService.getTags());
+    }
 }

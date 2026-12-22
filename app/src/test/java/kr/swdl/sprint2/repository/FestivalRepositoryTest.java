@@ -279,4 +279,8 @@ public class FestivalRepositoryTest {
     void getFestivalReview(){
         festivalsRepository.getFestivalReview(506470,8);
     }
+    @Test
+    void getTags(){
+        System.out.println(festivalsRepository.getTags());
+    }
 }

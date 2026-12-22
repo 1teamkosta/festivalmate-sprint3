@@ -4,6 +4,7 @@ import kr.swdl.sprint2.festival.FestivalListQuery;
 import kr.swdl.sprint2.festival.vo.AddTag;
 import kr.swdl.sprint2.festival.vo.Festival;
 import kr.swdl.sprint2.festival.vo.FestivalTag;
+import kr.swdl.sprint2.festival.vo.Tag;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -32,4 +33,5 @@ public interface FestivalsRepository {
     void delFestivalReview(@Param("festivalNumber") int festivalNumber,@Param("accountNumber") int accountNumber);
     Integer getFestivalLike(@Param("festivalNumber") int festivalNumber,@Param("accountNumber") int accountNumber);
     Integer getFestivalReview(@Param("festivalNumber") int festivalNumber,@Param("accountNumber") int accountNumber);
+    List<Tag> getTags();
 }
