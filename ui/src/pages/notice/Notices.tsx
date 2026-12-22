@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import NoticeCard from "../../components/common/NoticeCard";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
@@ -7,11 +7,26 @@ import "./notices.css";
 import { type Notice } from "../../types/notice";
 import { getNotices } from "../../utils/noticeApi";
 
+interface NoticeListCache {
+    notices: Notice[];
+    page: number;
+    hasMore: boolean;
+}
+
+const listCache = new Map<string, NoticeListCache>();
+
 function Notices() {
-    const [notices, setNotices] = useState<Notice[]>([]);
-    const [page, setPage] = useState(0);
-    const [hasMore, setHasMore] = useState(true);
+    const { key } = useLocation();
+    const cached = listCache.get(key);
+
+    const [notices, setNotices] = useState<Notice[]>(cached?.notices ?? []);
+    const [page, setPage] = useState(cached?.page ?? 0);
+    const [hasMore, setHasMore] = useState(cached?.hasMore ?? true);
     const loader = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        listCache.set(key, { notices, page, hasMore });
+    }, [key, notices, page, hasMore]);
 
     useEffect(() => {
         getNotices(page)

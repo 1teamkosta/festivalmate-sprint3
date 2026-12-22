@@ -14,6 +14,10 @@ function NoticesDetail() {
   const goBack = useGoBack("/notices");
   const { noticeNumber } = useParams<{ noticeNumber: string }>();
   const [notice, setNotice] = useState<Notice | null>(null);
+  
+  useEffect(() => {
+  window.scrollTo(0, 0);
+  }, [noticeNumber]);
 
   useEffect(() => {
     if (!noticeNumber) return;
