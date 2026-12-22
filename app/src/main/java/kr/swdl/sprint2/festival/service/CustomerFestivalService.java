@@ -76,7 +76,7 @@ public class CustomerFestivalService {
     public CustomerFestivalDetailDTO getFestival(int festivalNumber, Integer accountNumber){
         Festival festival = festivalsRepository.getFestival(festivalNumber);
         Integer festivalLike = 0;
-        Integer festivalReview = 0;
+        Integer festivalReview = 2;
         if (festival == null){
             return null;
         }
@@ -89,7 +89,7 @@ public class CustomerFestivalService {
                 .toList();
         if (accountNumber != null){
             festivalLike = (festivalsRepository.getFestivalLike(festivalNumber, accountNumber) != null) ? 1 : 0;
-            festivalReview = (festivalsRepository.getFestivalReview(festivalNumber, accountNumber) != null) ? 1 : 0;
+            festivalReview = festivalsRepository.getFestivalReview(festivalNumber, accountNumber);
         }
 
 

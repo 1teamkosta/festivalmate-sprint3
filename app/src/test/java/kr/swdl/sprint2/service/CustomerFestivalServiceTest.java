@@ -1,6 +1,7 @@
 package kr.swdl.sprint2.service;
 
 import kr.swdl.sprint2.festival.FestivalListQuery;
+import kr.swdl.sprint2.festival.repository.FestivalsRepository;
 import kr.swdl.sprint2.festival.service.CustomerFestivalService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class CustomerFestivalServiceTest {
     @Autowired
     private CustomerFestivalService customerFestivalService;
+    @Autowired
+    private FestivalsRepository festivalsRepository;
+
     @Test
     void getFestivals(){
         Assertions.assertEquals(10,customerFestivalService.getFestivals(FestivalListQuery.builder().build()).size());
@@ -34,6 +38,7 @@ public class CustomerFestivalServiceTest {
     @Test
     void addFestivalReviews(){
         customerFestivalService.addFestivalReviews(1,223,10);
+        System.out.println(festivalsRepository.getFestivalReview(223,10));
     }
     @Test
     void delFestivalReviews(){

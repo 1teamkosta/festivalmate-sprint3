@@ -7,10 +7,12 @@ import kr.swdl.sprint2.festival.dto.CustomerFestivalDTO;
 import kr.swdl.sprint2.festival.dto.CustomerFestivalDetailDTO;
 import kr.swdl.sprint2.festival.service.CustomerFestivalService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @RestController
 @RequestMapping("/")
 @RequiredArgsConstructor
@@ -31,20 +33,18 @@ public class CustomerFestivalRestController {
     public ResponseEntity<Void> addFestivalLike(@PathVariable("festivalNumber") int festivalNumber ,@AuthenticationPrincipal UserLoginDetail userLoginDetail){
         int accountNumber = userLoginDetail.getAccountNumber();
         customerFestivalService.addFestivalLikes(festivalNumber,accountNumber);
-
+        log.info("축제 찜 추가");
         return ResponseEntity.ok().build();
     }
     @DeleteMapping("user/festival/{festivalNumber}/like")
     public ResponseEntity<Void> delFestivalLike(@PathVariable("festivalNumber") int festivalNumber, @AuthenticationPrincipal UserLoginDetail userLoginDetail) {
-
             int accountNumber = userLoginDetail.getAccountNumber();
             customerFestivalService.delFestivalLikes(festivalNumber, accountNumber);
+            log.info("축제 찜 삭제");
             return ResponseEntity.ok().build();
-
     }
     @PostMapping("user/festival/{festivalNumber}/review")
     public ResponseEntity<Void> addFestivalReviews(@PathVariable("festivalNumber") int festivalNumber, @RequestParam("review") int review, @AuthenticationPrincipal UserLoginDetail userDetail) {
-
         int accountNumber = userDetail.getAccountNumber();
         customerFestivalService.addFestivalReviews(review,festivalNumber, accountNumber);
         return ResponseEntity.ok().build();
