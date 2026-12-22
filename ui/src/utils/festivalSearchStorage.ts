@@ -1,9 +1,11 @@
 interface FestivalSearch {
-  searchBy: string;
-  keyword: string;
-  progressStatus: 0 | 1 | 2 | null;
-  tagNumbers: number[];
-  sortType: string;
+  page? : number;
+  searchBy? : string;
+  keyword? : string;
+  progressStatus : 0 | 1 | 2 | null;
+  tagNumbers? : number[];
+  sortType?: string;
+  sortDirection? : string;
 }
 
 const festivalSearchKey = "festivalmate:festival-search";

@@ -5,12 +5,15 @@ import kr.swdl.sprint2.auth.UserLoginDetail;
 import kr.swdl.sprint2.festival.FestivalListQuery;
 import kr.swdl.sprint2.festival.dto.CustomerFestivalDTO;
 import kr.swdl.sprint2.festival.dto.CustomerFestivalDetailDTO;
+import kr.swdl.sprint2.festival.dto.TagDTO;
 import kr.swdl.sprint2.festival.service.CustomerFestivalService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Slf4j
 @RestController
@@ -55,5 +58,10 @@ public class CustomerFestivalRestController {
         int accountNumber = userDetail.getAccountNumber();
         customerFestivalService.delFestivalLikes(festivalNumber, accountNumber);
         return ResponseEntity.ok().build();
+    }
+    @GetMapping("/festivalsFilter")
+    public ResponseEntity<List<TagDTO>> getTags(){
+        List<TagDTO> list = customerFestivalService.getTags();
+        return ResponseEntity.ok(list);
     }
 }
