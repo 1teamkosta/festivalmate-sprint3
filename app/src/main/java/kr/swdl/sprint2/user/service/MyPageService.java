@@ -42,18 +42,23 @@ public class MyPageService {
             festivalsDTO.add(MyFestivalDTO.builder().festivalNumber(f.getFestivalNumber())
                     .festivalName(f.getFestivalName()).startDate(f.getStartDate())
                     .endDate(f.getEndDate()).address(f.getAddress())
-                    .imageUrl(f.getImageUrl()).build());
+                    .imageUrl(f.getImageUrl())
+                    .tagName(f.getMainTag())
+                    .color(f.getColor()).build());
+
         });
         dto.setLikeFestivals(festivalsDTO);
 
-        festivalsDTO.clear();
+        List<MyFestivalDTO> reviewFestivalsDTO = new ArrayList<>();
         userRepository.getMyReviewFestivals(accountNumber).forEach(f -> {
-            festivalsDTO.add(MyFestivalDTO.builder().festivalNumber(f.getFestivalNumber())
+            reviewFestivalsDTO.add(MyFestivalDTO.builder().festivalNumber(f.getFestivalNumber())
                     .festivalName(f.getFestivalName()).startDate(f.getStartDate())
                     .endDate(f.getEndDate()).address(f.getAddress())
-                    .imageUrl(f.getImageUrl()).build());
+                    .imageUrl(f.getImageUrl())
+                    .tagName(f.getMainTag())
+                    .color(f.getColor()).build());
         });
-        dto.setReviewFestivals(festivalsDTO);
+        dto.setReviewFestivals(reviewFestivalsDTO);
 
         return dto;
     }
@@ -66,7 +71,9 @@ public class MyPageService {
     @Transactional
     public void setUserChoiceTags(int accountNumber, List<Integer> tagNumbers) {
         userRepository.deleteUserChoiceTags(accountNumber);
-        userRepository.addUserChoiceTags(tagNumbers, accountNumber);
+        if (!tagNumbers.isEmpty()) {
+            userRepository.addUserChoiceTags(tagNumbers, accountNumber);
+        }
     }
 
     @Transactional
