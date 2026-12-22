@@ -1,19 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
-import Button from "../../components/common/Button";
 import RoundButton from "../../components/common/RoundButton";
 import Header from "../../components/layout/Header";
 import type { Tag } from "../../types/tag";
-import { allTags, tags } from "../../sampleData/tagData";
 import "./selectTag.css";
-import { updateSelectTag } from "../../utils/userApi";
+import { getTags, updateSelectTag } from "../../utils/userApi";
 
 function SelectTag() {
   const { state } = useLocation();
   const fromMyPage = Boolean(state?.tags);
-  const options = fromMyPage ? allTags : tags;
-  const [selectedTags, setSelectedTags] = useState<Tag[]>(state?.tags ?? []);
+  const [options, setOptions] = useState<Tag[]>([]);
+  useEffect(() => {
+    getTags().then(setOptions);
+  }, []);
 
+  const [selectedTags, setSelectedTags] = useState<Tag[]>(state?.tags ?? []);
   function toggleTag(tag: Tag, selected: boolean) {
     if (selected) {
       setSelectedTags(selectedTags.filter(item => item.tagNumber !== tag.tagNumber));
@@ -23,7 +24,6 @@ function SelectTag() {
   }
 
   const tagButtons = [];
-
   for (let i = 0; i < options.length; i++) {
     const tag = options[i];
     const selected = selectedTags.some(item => item.tagNumber === tag.tagNumber);
@@ -37,18 +37,23 @@ function SelectTag() {
     );
   }
 
-  const navigate = useNavigate();
-
   async function saveTags() {
     const tagNumbers: number[] = [];
-
     for (let i = 0; i < selectedTags.length; i++) {
       tagNumbers.push(selectedTags[i].tagNumber);
     }
-
     await updateSelectTag(tagNumbers);
+  }
 
+  const navigate = useNavigate();
+  async function finishEdit() {
+    saveTags()
     navigate("/user/mypage", { replace: true });
+  }
+  async function finishSignup() {
+    saveTags()
+    sessionStorage.clear()
+    navigate("/login", { state: { from: "login" } });
   }
 
   return (
@@ -60,19 +65,22 @@ function SelectTag() {
           <p>딱 맞는 축제를 보여드립니다</p>
         </div>
         <div className="select-tag-list">
-          {/*axios 연결후 아래 수정 필요함. */}
           {tagButtons}
         </div>
         {fromMyPage ? (
           <button
             type="button"
             className="button button-primary button-full"
-            onClick={saveTags}
+            onClick={finishEdit}
           >
             등록하기
           </button>
         ) : (
-          <Button fullWidth>등록하기</Button>
+          <button
+            type="button"
+            className="button button-primary button-full"
+            onClick={finishSignup}
+          >등록하기</button>
         )}
       </main>
     </>
