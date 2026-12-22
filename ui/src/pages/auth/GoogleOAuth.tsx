@@ -12,7 +12,7 @@ function GoogleOAuth() {
     if (token) {
       sessionStorage.__au__=("Bearer " + token);
     }
-    navigate("/user", { replace: true }); // 메인으로 이동
+    navigate("/", { replace: true }); // 메인으로 이동
   }, []);
 
   return <p>로그인 중입니다...</p>;

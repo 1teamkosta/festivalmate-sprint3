@@ -5,6 +5,13 @@ export const axiosApi = axios.create({
   timeout: 20000,
 });
 
+axiosApi.interceptors.request.use((config) => {
+  if (sessionStorage.__au__) {
+    config.headers.Authorization = sessionStorage.__au__;
+  }
+  return config;
+});
+
 export async function requestData<T>(config: AxiosRequestConfig) {
   const response = await axiosApi.request<T>(config);
   return response.data;

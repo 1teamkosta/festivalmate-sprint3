@@ -51,7 +51,7 @@ function SelectTag() {
     navigate("/user/mypage", { replace: true });
   }
   async function finishSignup() {
-    saveTags()
+    await saveTags()
     sessionStorage.clear()
     navigate("/login", { state: { from: "login" } });
   }

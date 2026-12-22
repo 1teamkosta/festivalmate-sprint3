@@ -20,7 +20,7 @@ public class UserLoginService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = repository.getUserById(username);
         if(user == null)
-            return null;
+            throw new UsernameNotFoundException("존재하지 않는 아이디입니다.");
 
         return new UserLoginDetail(user,  accountRole);
     }

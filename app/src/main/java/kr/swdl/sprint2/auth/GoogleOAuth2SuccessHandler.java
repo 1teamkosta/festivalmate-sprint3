@@ -21,6 +21,6 @@ public class GoogleOAuth2SuccessHandler implements AuthenticationSuccessHandler 
                 .withExpiresAt(new Date(System.currentTimeMillis() + JwtProperties.EX_TIME))
                 .sign(Algorithm.HMAC256(JwtProperties.SECRET_KEY));
 
-        response.sendRedirect("http://localhost:5173/user/oauth#token=" + jwtToken);
+        response.sendRedirect("http://localhost:5173/oauth#token=" + jwtToken);
     }
 }

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Button from "../common/Button";
 import "./layout.css";
 
@@ -8,6 +8,20 @@ interface SideMenuProps {
 }
 
 function SideMenu(props: SideMenuProps) {
+  const navigate = useNavigate();
+  const isLogin = Boolean(sessionStorage.__au__); // 토큰이 있으면 로그인 상태
+
+  function handleLogin() {
+    props.onClose();
+    navigate("/login");
+  }
+
+  function handleLogout() {
+    sessionStorage.removeItem("__au__");
+    props.onClose();
+    navigate("/login", { replace: true });
+  }
+
   return (
     <div className="side-menu-screen" hidden={!props.open}>
       <button type="button" className="side-menu-back" onClick={props.onClose} />
@@ -35,7 +49,11 @@ function SideMenu(props: SideMenuProps) {
           </li>
         </ul>
         <div className="side-menu-logout">
-          <Button buttonStyle="outline">로그아웃</Button>
+          {isLogin ? (
+            <Button buttonStyle="outline" onClick={handleLogout}>로그아웃</Button>
+          ) : (
+            <Button buttonStyle="outline" onClick={handleLogin}>로그인</Button>
+          )}
         </div>
       </nav>
     </div>
