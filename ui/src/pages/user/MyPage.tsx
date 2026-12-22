@@ -7,41 +7,13 @@ import profileImage from "../../assets/defaultProfileIMG.svg";
 import UserFestivals from "./UserFestivals";
 import DragRow from "./DragRow";
 import "./myPage.css";
-import { requestData } from "../../utils/axiosApi";
-import { useEffect, useState } from "react";
-import type { Account } from "../../types/account";
-import type { Festival } from "../../types/festival";
+import { useState } from "react";
 import type { Tag } from "../../types/tag";
+import { useMyPage } from "../../hooks/useMyPage";
+import { uploadImage } from "../../utils/uploadImage";
 
 function MyPage() {
-
-  const tagChips = [];
-
-  interface MyPageData extends Account {
-    likeFestivals: Festival[];
-    reviewFestivals: Festival[];
-    myTags: Tag[];
-  }
-
-  const [myPage, setMyPage] = useState<MyPageData | null>(null);
-  const tags: Tag[] = myPage?.myTags ?? [];
-
-
-  useEffect(() => {
-    async function getMyPage() {
-      const data = await requestData<MyPageData>({
-        method: "GET",
-        url: "/user/mypage",
-        withCredentials: true,
-      });
-
-      setMyPage(data);
-
-    }
-
-    getMyPage();
-  }, []);
-
+  const { myPage, saveNickname, saveProfileImage } = useMyPage(); //커스텀훅
   const [isEditing, setIsEditing] = useState(false);
   const [nicknameInput, setNicknameInput] = useState("");
 
@@ -49,28 +21,31 @@ function MyPage() {
     setNicknameInput(myPage?.nickname ?? "");
     setIsEditing(true);
   }
-  async function saveNickname() {
+
+  async function changeNickname() {
     const nickname = nicknameInput.trim();
     if (!nickname) return;
 
-    await requestData<void>({
-      method: "PUT",
-      url: "/user/mypage/nickname",
-      data: { nickname },
-      withCredentials: true,
-    });
-
-    setMyPage(page => page ? { ...page, nickname } : page);
+    await saveNickname(nickname);
     setIsEditing(false);
   }
 
+  async function changeProfileImage(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const imageUrl = await uploadImage(file);
+    await saveProfileImage(imageUrl);
+  }
+
+  const tags: Tag[] = myPage?.myTags ?? [];
+  const tagChips = [];
   for (let i = 0; i < tags.length; i++) {
     const tag = tags[i];
     tagChips.push(
       <span key={tag.tagNumber}>{tag.tagName}</span>
     );
   }
-
 
   return (
     <>
@@ -80,21 +55,22 @@ function MyPage() {
         <div className="profile-card">
           <div className="profile-image">
             <img src={myPage?.profileImage || profileImage} alt="" />
-            <button type="button"><HugeiconsIcon icon={Camera01Icon} size={16} /></button>
+            <div className="camera-input">
+              <HugeiconsIcon icon={Camera01Icon} size={16} />
+              <input type="file" accept="image/*" onChange={changeProfileImage} />
+            </div>
           </div>
           <div className="profile-info">
             <h2>
               {isEditing ? (
-                <input
-                  className="nickname-input"
-                  value={nicknameInput}
+                <input className="nickname-input" value={nicknameInput}
                   onChange={event => setNicknameInput(event.target.value)}
                 />
               ) : (
                 <span>{myPage?.nickname}</span>
               )}
               {isEditing ? (
-                <button type="button" onClick={saveNickname}>
+                <button type="button" onClick={changeNickname}>
                   <HugeiconsIcon icon={Tick01Icon} size={20} />
                 </button>
               ) : (
@@ -108,7 +84,7 @@ function MyPage() {
         </div>
         <section>
           <h2>
-            <Link to="/selectTag" state={{ tags: myPage?.myTags ?? [] }}>
+            <Link to="/selectTag" state={{ tags }}>
               나의 선호태그 <HugeiconsIcon icon={PencilEdit02Icon} size={20} />
             </Link>
           </h2>
