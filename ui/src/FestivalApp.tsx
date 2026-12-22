@@ -14,6 +14,7 @@ import NoticesDetail from './pages/notice/NoticesDetail'
 import Signup from './pages/auth/Signup'
 import SelectTag from './pages/auth/SelectTag'
 import Login from './pages/auth/Login'
+import GoogleOAuth from './pages/auth/GoogleOAuth'
 import { useSavePage } from './hooks/useSavePage'
 
 function FestivalApp() {
@@ -30,6 +31,7 @@ function FestivalApp() {
         <Route path='signup' element={<Signup />} />
         <Route path='selectTag' element={<SelectTag />} />
         <Route path='login' element={<Login />} />
+        <Route path="oAuth" element={<GoogleOAuth />} />
         <Route path='/user'>
           <Route path='findClubs' element={<FindClubs />} />
           <Route path='clubDetail' element={<ClubDetail />} />

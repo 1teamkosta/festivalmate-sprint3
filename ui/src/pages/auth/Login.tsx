@@ -7,6 +7,11 @@ import Header from "../../components/layout/Header";
 import { useGoBack } from "../../hooks/useGoBack";
 import "./login.css";
 
+const handleGoogleLogin = () => {
+  window.location.href =
+    import.meta.env.VITE_API_BASE_URL + "/oauth2/authorization/google";
+};
+
 function Login(props: { passwordError?: boolean }) {
   const goBack = useGoBack("/");
 
@@ -34,10 +39,8 @@ function Login(props: { passwordError?: boolean }) {
         <Link to="/">
           <Button fullWidth>로그인</Button>
         </Link>
-        <a href="#">
-          <Button buttonStyle="google" fullWidth>Google로 계속하기</Button>
-        </a>
-        <Link to="/signup" className="login-signup">
+        <Button buttonStyle="google" fullWidth onClick={handleGoogleLogin}>Google로 계속하기</Button>
+        <Link to="/user/signup" className="login-signup">
           회원가입
         </Link>
       </main>

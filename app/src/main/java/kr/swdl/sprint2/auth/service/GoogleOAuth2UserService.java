@@ -37,6 +37,8 @@ public class GoogleOAuth2UserService extends DefaultOAuth2UserService {
                     .nickname("user")
                     .accountRole(accountRole.user().code())
                     .build());
+
+            user = loginRepository.getUserByEmail(email);
         }
         return new UserLoginDetail(user, accountRole);
     }
