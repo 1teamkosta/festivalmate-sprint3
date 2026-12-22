@@ -32,8 +32,8 @@ public class CustomerFestivalService {
         festivalListQuery.setSortDirection("ASC".equals(festivalListQuery.getSortDirection()) ? "ASC" : "DESC");
 
         switch (festivalListQuery.getSortType() == null ? "" :  festivalListQuery.getSortType()) {
-            case "startDate":
-                festivalListQuery.setSortType("start_date");
+            case "endDate":
+                festivalListQuery.setSortType("end_date");
                 break;
             default:
                 festivalListQuery.setSortType("festival_number");
