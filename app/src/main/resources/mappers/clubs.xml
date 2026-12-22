@@ -276,7 +276,7 @@
         FROM attendees
         WHERE club_number = #{clubNumber}
           AND account_number = #{accountNumber}
-          AND is_kick = null
+          AND is_kick IS NULL
     </select>
 
     <update id="setPopularity">

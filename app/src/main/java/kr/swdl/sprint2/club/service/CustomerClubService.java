@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -214,7 +215,7 @@ public class CustomerClubService {
     }
 
     @Transactional
-    public void delegateHost(int clubNumber, int hostAccountNumber, int targetAccountNumber) {
+    public void setHost(int clubNumber, int hostAccountNumber, int targetAccountNumber) {
 
 
         Club club = clubRepository.getClubDetailByFestival(clubNumber);
@@ -296,13 +297,38 @@ public class CustomerClubService {
 
     @Transactional
     public void reviewMember(int clubNumber, int accountNumber, int reviewedAccountNumber, int point) {
+//        // 1. 모임 존재 및 삭제(비공개) 여부 확인 (기존 ClubVO 단건 조회 메서드명 사용)
+        Club club = clubRepository.getClubDetail(clubNumber);
+//        if (club == null || club.getStatus() == 0) {
+//            throw new IllegalArgumentException("존재하지 않거나 삭제된 모임입니다.");
+//        }
+
+
+        // 2. 종료 여부 확인 (모임일 + 1일이 지나야 종료)
+        LocalDateTime endTime = club.getMeetingDate().toLocalDateTime().plusDays(1);
+        if (LocalDateTime.now().isBefore(endTime)) {
+            throw new IllegalStateException("모임 종료(모임일 + 1일) 이후에만 인기도를 평가할 수 있습니다.");
+        }
+
+        // 3. 같은 모임 참여 여부 검증
         int reviewerCount = clubRepository.getCountAttendee(clubNumber, accountNumber);
         int reviewedCount = clubRepository.getCountAttendee(clubNumber, reviewedAccountNumber);
+
+        System.out.println("club=" + clubNumber
+                + ", reviewer=" + accountNumber + "(" + reviewerCount + ")"
+                + ", reviewed=" + reviewedAccountNumber + "(" + reviewedCount + ")");
+
 
         if (reviewerCount == 0 || reviewedCount == 0) {
             throw new IllegalStateException("같은 모임에 참여한 회원만 평가할 수 있습니다.");
         }
 
+        if (customerPopularityRepository.existsByAccountNumberAndReviewedAccountNumber(accountNumber, reviewedAccountNumber)) {
+            throw new IllegalStateException("이미 인기도를 평가한 회원입니다.");
+        }
+
+
+        // 4. 평가 이력 저장 (JPA)
         customerPopularityRepository.saveAndFlush(
                 CustomerPopularity.builder()
                         .accountNumber(accountNumber)
@@ -310,7 +336,7 @@ public class CustomerClubService {
                         .build()
         );
 
+        // 5. 인기도 반영 (MyBatis)
         clubRepository.setPopularity(reviewedAccountNumber, point);
     }
-
 }
