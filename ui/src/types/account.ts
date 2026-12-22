@@ -1,3 +1,6 @@
+import type { Festival } from "./festival";
+import type { Tag } from "./tag";
+
 export interface Account {
   accountNumber: number;
   accountRole?: number;
@@ -9,4 +12,10 @@ export interface Account {
   inDate?: string;
   status?: number;
   profileImage?: string | null;
+}
+
+export interface MyPageData extends Account {
+  likeFestivals: Festival[];
+  reviewFestivals: Festival[];
+  myTags: Tag[];
 }

@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import Button from "../../components/common/Button";
 import RoundButton from "../../components/common/RoundButton";
 import Header from "../../components/layout/Header";
 import type { Tag } from "../../types/tag";
 import { allTags, tags } from "../../sampleData/tagData";
 import "./selectTag.css";
+import { updateSelectTag } from "../../utils/userApi";
 
 function SelectTag() {
   const { state } = useLocation();
@@ -36,6 +37,20 @@ function SelectTag() {
     );
   }
 
+  const navigate = useNavigate();
+
+  async function saveTags() {
+    const tagNumbers: number[] = [];
+
+    for (let i = 0; i < selectedTags.length; i++) {
+      tagNumbers.push(selectedTags[i].tagNumber);
+    }
+
+    await updateSelectTag(tagNumbers);
+
+    navigate("/user/mypage", { replace: true });
+  }
+
   return (
     <>
       <Header />
@@ -49,10 +64,13 @@ function SelectTag() {
           {tagButtons}
         </div>
         {fromMyPage ? (
-          <Link to="/user/mypage" replace state={{ tags: selectedTags }}
-            className="button button-primary button-full">
+          <button
+            type="button"
+            className="button button-primary button-full"
+            onClick={saveTags}
+          >
             등록하기
-          </Link>
+          </button>
         ) : (
           <Button fullWidth>등록하기</Button>
         )}

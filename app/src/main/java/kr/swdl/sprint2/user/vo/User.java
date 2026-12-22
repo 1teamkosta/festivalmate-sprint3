@@ -18,4 +18,5 @@ public class User {
     private int popularity;
     private String inDate;
     private int status;
+    private String profileImage;
 }
