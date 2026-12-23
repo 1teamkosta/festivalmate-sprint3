@@ -3,7 +3,7 @@ import type { Tag } from "./tag";
 export interface Festival {
   festivalNumber: number;
   festivalName?: string;
-  tagName?: Tag["tagName"];
+  mainTag?: Tag["tagName"];
   color?: Tag["color"];
   startDate?: string | null;
   endDate?: string | null;
@@ -12,4 +12,7 @@ export interface Festival {
   contents?: string;
   imageUrl?: string | null;
   status?: number;
+  addTag?: Tag[] ;
+  festivalLike?: number;
+  festivalReview?: number;
 }

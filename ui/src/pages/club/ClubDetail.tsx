@@ -1,36 +1,71 @@
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
 import Button from "../../components/common/Button";
-import MemberRow from "../../components/common/MemberRow";
 import { useGoBack } from "../../hooks/useGoBack";
-import { attendees, clubs, members, meetingTime } from "../../sampleData/clubData";
-import "./clubs.css";
+import { useClubDetail } from "../../hooks/useClubDetilePage";
+import "./clubDetaile.css";
+import ClubMembers from "./ClubMember";
 
 function ClubDetail(props: { myClub?: boolean }) {
   const goBack = useGoBack(props.myClub ? "/user/myClubs" : "/user/findClubs");
-  const club = clubs[0];
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const clubNumber = location.state?.clubNumber ?? Number(searchParams.get("clubNumber"));
+  const {
+    club, myAccountNumber, message, join, leave, removeClub, kickAttendee, transferHost, updatePopularity,
+  } = useClubDetail(clubNumber); //커스텀훅
 
-  const memberRows = [];
+  async function handleJoin() {
+    if (!confirm("모임에 참여할까요?")) return;
+    try {
+      await join();
+    } catch {
+      alert("모임에 참가하지 못했어요.");
+    }
+  }
 
-  for (const attendee of attendees) {
-    if (attendee.clubNumber !== club.clubNumber) continue;
-    const member = members.find(item => item.accountNumber === attendee.accountNumber);
-    if (!member) continue;
+  async function handleLeave() {
+    if (!confirm("모임에 탈퇴할까요?")) return;
+    try {
+      await leave();
+      navigate("/user/findClubs", { replace: true });
+    } catch {
+      alert("모임에서 탈퇴하지 못했어요.");
+    }
+  }
 
-    const showActions = props.myClub && attendee.attendeeRole === 1;
-    memberRows.push(
-      <MemberRow
-        key={attendee.attendeeId}
-        {...member}
-        attendee={attendee}
-        showLikes={showActions}
-        showOwnerActions={showActions}
-      />
+  async function handleRemove() {
+    if (!confirm("모임을 삭제할까요?")) return;
+    try {
+      await removeClub();
+      navigate("/user/findClubs", { replace: true });
+    } catch {
+      alert("모임을 삭제하지 못했어요.");
+    }
+  }
+
+  if (!club) {
+    return (
+      <>
+        <Header />
+        <main className="user-page">
+          <p>{message}</p>
+        </main>
+        <BottomNav />
+      </>
     );
   }
+
+  const isHost = club.attendRole === "HOST";
+  const isAttendee = isHost || club.attendRole === "MEMBER";
+  const curCount = club.curCount ?? 0;
+  const maxCount = club.maxCount ?? 0;
+  const isFull = curCount >= maxCount;
+
 
   return (
     <>
@@ -45,26 +80,31 @@ function ClubDetail(props: { myClub?: boolean }) {
             <HugeiconsIcon icon={Cancel01Icon} size={32} />
           </button>
         </div>
-        <p className="club-date">모임일시 {club.meetingDate} {meetingTime}</p>
+        <p className="club-date">모임일시 {club.meetingDate?.slice(0, 16)}</p>
         <p className="club-description">{club.contents}</p>
-        {props.myClub && (
+        {isHost && (
           <div className="club-edit">
-            <Link className="button button-edit" to="/user/editClub">수정</Link>
-            <Button buttonStyle="delete">삭제</Button>
+            <Link className="button button-edit" to="/user/editClub" state={{ clubNumber: club.clubNumber }}>수정</Link>
+            <Button buttonStyle="delete" onClick={handleRemove}>삭제</Button>
           </div>
         )}
         <div className="club-count">
-          모임참여자 <span>{club.curCount}/{club.maxCount}명</span>
+          모임참여자 <span>{curCount}/{maxCount}명</span>
         </div>
-        <div className="club-members">
-          <div className="member-info">
-            <span /><span>닉네임</span><span>역할</span><span>인기도</span>
+        <ClubMembers club={club} myAccountNumber={myAccountNumber} myClub={props.myClub}
+          kickAttendee={kickAttendee} transferHost={transferHost} updatePopularity={updatePopularity} />
+        {club.attendRole === "!Member" && (
+          <div className="club-join">
+            <button type="button" className="button button-primary button-rounded" disabled={isFull} onClick={handleJoin}>
+              모임 참가
+            </button>
           </div>
-          {memberRows}
-        </div>
-        <Button rounded buttonStyle={props.myClub ? "danger" : "primary"}>
-          {props.myClub ? "모임 탈퇴" : "모임 참가"}
-        </Button>
+        )}
+        {isAttendee && (
+          <Button rounded buttonStyle="danger" onClick={handleLeave}>
+            모임 탈퇴
+          </Button>
+        )}
       </main>
       <BottomNav />
     </>

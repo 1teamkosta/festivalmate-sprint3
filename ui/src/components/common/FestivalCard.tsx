@@ -8,11 +8,13 @@ function FestivalCard(festival: Festival) {
 
   return (
     <article className="festival-card">
-      <div className="festival-poster">
+      <div className="festival-poster" >
+        {festival.imageUrl && <img src={festival.imageUrl} alt={festival.festivalName} />}
         <span
           className="festival-tag" style={{ backgroundColor: festival.color ?? undefined }}
-        >{festival.tagName}</span>
+        >{festival.mainTag}</span>
       </div>
+      
       <h3>{festival.festivalName ?? "축제 이름 없음"}</h3>
       <p>{period}</p>
       <p>{festival.address}</p>
