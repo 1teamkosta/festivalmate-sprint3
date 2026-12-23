@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TagDTO {
-    int tagNumber;
-    String tagName;
-    String color;
+    private int tagNumber;
+    private String tagName;
+    private String color;
 }
