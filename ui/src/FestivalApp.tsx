@@ -14,7 +14,9 @@ import NoticesDetail from './pages/notice/NoticesDetail'
 import Signup from './pages/auth/Signup'
 import SelectTag from './pages/auth/SelectTag'
 import Login from './pages/auth/Login'
+import GoogleOAuth from './pages/auth/GoogleOAuth'
 import { useSavePage } from './hooks/useSavePage'
+import RequireLogin from './components/common/RequireLogin'
 import AddClub from './pages/club/AddClub' // [추가]
 
 
@@ -32,7 +34,8 @@ function FestivalApp() {
         <Route path='signup' element={<Signup />} />
         <Route path='selectTag' element={<SelectTag />} />
         <Route path='login' element={<Login />} />
-        <Route path='/user'>
+        <Route path="oAuth" element={<GoogleOAuth />} />
+        <Route path='/user' element={<RequireLogin />}>
           <Route path='findClubs' element={<FindClubs />} />
           <Route path='clubDetail' element={<ClubDetail />} />
           <Route path='myClubs' element={<MyClubs />} />

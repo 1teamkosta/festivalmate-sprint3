@@ -6,6 +6,24 @@ export const axiosApi = axios.create({
   timeout: 20000,
 });
 
+axiosApi.interceptors.request.use((config) => {
+  if (sessionStorage.__au__) {
+    config.headers.Authorization = sessionStorage.__au__;
+  }
+  return config;
+});
+
+axiosApi.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401 && error.config?.url !== "/login") {
+      sessionStorage.removeItem("__au__");
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);
+
 export async function requestData<T>(config: AxiosRequestConfig) {
   const response = await axiosApi.request<T>(config);
   return response.data;

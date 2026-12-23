@@ -1,5 +1,7 @@
-package kr.swdl.sprint2.auth;
+package kr.swdl.sprint2.auth.service;
 
+import kr.swdl.sprint2.auth.repository.LoginRepository;
+import kr.swdl.sprint2.auth.UserLoginDetail;
 import kr.swdl.sprint2.util.properties.AccountRole;
 import kr.swdl.sprint2.user.vo.User;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +20,7 @@ public class UserLoginService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = repository.getUserById(username);
         if(user == null)
-            return null;
+            throw new UsernameNotFoundException("존재하지 않는 아이디입니다.");
 
         return new UserLoginDetail(user,  accountRole);
     }
