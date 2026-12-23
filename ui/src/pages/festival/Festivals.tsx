@@ -20,7 +20,7 @@ function Festivals() {
   const [keyword, setKeyword] = useState<string|null>(search?.keyword ?? null);
   const [searchBy, setSearchBy] = useState<string|null>(search?.searchBy ?? null);
   const [sortType, setSortType] = useState<string>(search?.sortType ?? "endDate");
-  const [sortDirection, setSortDirection] = useState<string>(search?.sortType ?? "ASC");
+  const [sortDirection, setSortDirection] = useState<string>(search?.sortType ?? "DESC");
   const navigate = useNavigate();
   
   useEffect(() =>{

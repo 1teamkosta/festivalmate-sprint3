@@ -115,9 +115,9 @@ function FestivalDetail() {
               {tagChips}
             </dd>
             <dt>일정</dt>
-            <dd>{festival.startDate}~{festival.endDate}</dd>
+            <dd>{festival.startDate?.slice(0, 10)}~{festival.endDate?.slice(0, 10)}</dd>
             <dt>진행상황</dt>
-            <dd>{festival.progressStatus}</dd>
+            <dd>{festival.progressStatus === 0 ? "종료" : festival.progressStatus === 1 ? "진행중" : festival.progressStatus === 2 ? "예정" : ""}</dd>
             <dt>장소</dt>
             <dd>{festival.address}</dd>
           </dl>
@@ -128,8 +128,8 @@ function FestivalDetail() {
           </section>
 
           <div className="festival-links">
-            <Link className="button button-outline" to="/user/clubsForm">모임 개설</Link>
-            <Link className="button button-outline" to="/user/findClubs">모임 찾기</Link>
+            <Link className="button button-outline" to="/user/clubsForm"  state={{ festivalNumber: festival.festivalNumber, festivalName: festival.festivalName }}>모임 개설</Link>
+            <Link className="button button-outline" to="/user/findClubs" state={{ festivalNumber: festival.festivalNumber}}>모임 찾기</Link>
           </div>
         </article>
       </main>
