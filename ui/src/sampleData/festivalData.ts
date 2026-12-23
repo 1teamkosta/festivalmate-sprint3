@@ -7,7 +7,7 @@ const mainTag = tags[0];
 const festival: Festival = {
   festivalNumber: 1,
   festivalName: "김천 김밥축제",
-  tagName: mainTag.tagName,
+  mainTag: mainTag.tagName,
   color: mainTag.color,
   startDate: "26.10.30",
   endDate: "26.11.30",
