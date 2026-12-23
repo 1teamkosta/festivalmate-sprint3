@@ -7,7 +7,7 @@ export interface Festival {
   color?: Tag["color"];
   startDate?: string | null;
   endDate?: string | null;
-  progressStatus?: string;
+  progressStatus?: number;
   address?: string;
   contents?: string;
   imageUrl?: string | null;
