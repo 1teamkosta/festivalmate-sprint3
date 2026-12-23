@@ -8,6 +8,7 @@ interface ButtonProps {
   buttonStyle?: "primary" | "outline" | "danger" | "google" | "edit" | "delete";
   rounded?: boolean;
   fullWidth?: boolean;
+  onClick?: () => void;
 }
 
 function Button(props: ButtonProps) {
@@ -17,7 +18,7 @@ function Button(props: ButtonProps) {
   if (props.fullWidth) className += " button-full";
 
   return (
-    <button type="button" className={className}>
+    <button type="button" className={className} onClick={props.onClick}>
       {buttonStyle === "google" && <HugeiconsIcon icon={GoogleIcon} size={28} />}
       {props.children}
     </button>
