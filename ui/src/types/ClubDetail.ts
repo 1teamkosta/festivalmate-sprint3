@@ -1,6 +1,4 @@
-import type { Club } from "./club";
-
-export interface ClubDetail extends Club {
+export interface ClubDetail{
   festivalName: string;
   accountNumber: number;
   attendRole: string;
