@@ -15,6 +15,8 @@ import Signup from './pages/auth/Signup'
 import SelectTag from './pages/auth/SelectTag'
 import Login from './pages/auth/Login'
 import { useSavePage } from './hooks/useSavePage'
+import AddClub from './pages/club/AddClub' // [추가]
+
 
 function FestivalApp() {
   useSavePage()
@@ -37,6 +39,7 @@ function FestivalApp() {
           <Route path='myClubDetail' element={<ClubDetail myClub />} />
           <Route path='editClub' element={<ClubsForm edit />} />
           <Route path='clubsForm' element={<ClubsForm />} />
+          <Route path='addClub' element={<AddClub />} /> {/* [추가] */}
           <Route path='mypage' element={<MyPage />} />
           <Route path='myFestivalLikes' element={<MyFestivalLikes />} />
           <Route path='myFestivalReviews' element={<MyFestivalReviews />} />
