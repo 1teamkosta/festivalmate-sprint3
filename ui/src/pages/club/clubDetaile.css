@@ -1,0 +1,111 @@
+.club-detail .page-heading p,
+.club-detail .club-date,
+.club-detail .club-count span,
+.club-detail .member-heading {
+  color: var(--color-gray-500);
+}
+
+.club-detail .club-date {
+  margin-top: 8px;
+  font-size: 15px;
+  word-spacing: 5px;
+}
+
+.club-detail .club-description {
+  margin: 40px 0 24px;
+  white-space: pre-line;
+}
+
+.club-detail .club-edit {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.club-detail .club-count {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-gray-500);
+  margin: 18px 0 24px;
+  padding-top: 28px;
+  font-size: 20px;
+}
+
+.club-detail .member-heading,
+.club-detail .member-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.club-detail .club-members:has(.member-actions) :is(.member-heading, .member-row) {
+  grid-template-columns: minmax(0, 1fr) clamp(56px, 24%, 120px);
+  column-gap: 12px;
+}
+
+.club-detail .member-info {
+  grid-template-columns: 32px minmax(80px, 1.2fr) minmax(48px, 1fr) minmax(48px, 1fr);
+}
+
+.club-detail .member-role,
+.club-detail .member-popularity {
+  text-align: center;
+}
+
+.club-detail .member-actions {
+  justify-content: flex-end;
+  gap: 4px;
+  margin-left: 0;
+}
+
+.club-detail .member-row {
+  margin-top: 8px;
+}
+
+.club-detail > .button,
+.club-detail .club-join > .button {
+  display: flex;
+  margin: 20px auto 0;
+}
+
+.club-detail .club-join > .button:disabled {
+  border-color: var(--color-gray-100);
+  background: var(--color-gray-100);
+  color: var(--color-gray-500);
+  cursor: not-allowed;
+}
+
+/* 위임 버튼까지 보일 때(모임장 화면) 한 줄에 들어가도록 간격 조정 */
+.club-detail .club-members:has(.member-transfer) :is(.member-heading, .member-row) {
+  grid-template-columns: minmax(0, 1fr) 108px;
+  column-gap: 4px;
+  font-size: 14px;
+}
+
+.club-detail .club-members:has(.member-transfer) .member-info {
+  grid-template-columns: 28px minmax(84px, 1.2fr) minmax(42px, 1fr) minmax(42px, 1fr);
+  gap: 4px;
+}
+
+.club-detail .club-members:has(.member-transfer) .member-actions {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.club-detail .club-members:has(.member-transfer) :is(.member-like, .member-dislike) {
+  width: 22px;
+  height: 22px;
+}
+
+.club-detail .member-transfer {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 닉네임은 두 줄까지만 보여주고, 넘치면 ...으로 표시 */
+.club-detail .member-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
