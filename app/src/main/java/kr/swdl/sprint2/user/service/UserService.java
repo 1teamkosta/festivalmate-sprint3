@@ -81,11 +81,11 @@ public class UserService {
 
     public UserDetailDTO getUserDetail(int accountNumber) {
 
-        User user= userRepository.getUser(accountNumber);
-        if(user == null)
+        User user = userRepository.getUser(accountNumber);
+        if (user == null)
             return null;
 
-        List<UserActivityDTO> activitiesDTO = getUserActivities(accountNumber,1);
+        List<UserActivityDTO> activitiesDTO = getUserActivities(accountNumber, 1);
 
 
         return UserDetailDTO.builder()
@@ -142,7 +142,7 @@ public class UserService {
         userRepository.setUserStatus(accountNumber, status);
     }
 
-    public void setUsersStatus (List<Integer> accountNumbers, int status) {
-        userRepository.setUsersStatus(accountNumbers,status);
+    public void setUsersStatus(List<Integer> accountNumbers, int status) {
+        userRepository.setUsersStatus(accountNumbers, status);
     }
 }

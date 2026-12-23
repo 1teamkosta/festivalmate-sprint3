@@ -15,6 +15,7 @@ interface TextFieldProps {
   message?: string;
   status?: "default" | "error" | "id-available" | "email-available";
   inputStyle?: "filled" | "outline";
+  name?: string; //추가
 }
 
 function TextField(props: TextFieldProps) {
@@ -29,6 +30,7 @@ function TextField(props: TextFieldProps) {
     <div className={"text-field text-field-" + inputStyle + " text-field-" + statusClass}>
       <label htmlFor={id}>{props.label}</label>
       <input
+        name={props.name} 
         id={id}
         type={props.type ?? "text"}
         defaultValue={props.value ?? ""}

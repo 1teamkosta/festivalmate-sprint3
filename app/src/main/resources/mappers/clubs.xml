@@ -88,6 +88,201 @@
         </foreach>
     </update>
 
+    <select id="getMyClubs" resultType="kr.swdl.sprint2.club.vo.Club">
+        SELECT
+        c.club_number,
+        c.club_name,
+        c.purpose,
+        (
+        SELECT COUNT(*)
+        FROM attendees sub
+        WHERE sub.club_number = c.club_number
+        AND sub.is_kick IS NULL
+        ) AS curCount,
+        c.max_count,
+        c.meeting_date
+        FROM clubs c, attendees a, festivals f
+        WHERE c.club_number = a.club_number
+        AND c.festival_number = f.festival_number
+        AND a.account_number = #{accountNumber}
+        AND a.is_kick IS NULL
+        AND c.status = 1
+        AND c.purpose = #{purpose}
+        AND c.meeting_date >= DATE_SUB(CURDATE(), INTERVAL 3 DAY)
+        AND c.meeting_date &lt; DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+        <if test="query != null and query.keyword != null and query.keyword.trim() != ''">
+            AND (
+            f.festival_name LIKE CONCAT('%', REPLACE(REPLACE(REPLACE(#{query.keyword}, '!', '!!'), '%', '!%'), '_', '!_'), '%') ESCAPE '!'
+            OR c.club_name LIKE CONCAT('%', REPLACE(REPLACE(REPLACE(#{query.keyword}, '!', '!!'), '%', '!%'), '_', '!_'), '%') ESCAPE '!'
+            OR c.contents LIKE CONCAT('%', REPLACE(REPLACE(REPLACE(#{query.keyword}, '!', '!!'), '%', '!%'), '_', '!_'), '%') ESCAPE '!'
+            )
+        </if>
+    </select>
 
+    <select id="getClubsByFestival" resultType="kr.swdl.sprint2.club.vo.Club">
+        SELECT
+        c.club_number,
+        c.festival_number,
+        c.club_name,
+        c.purpose,
+        (
+        SELECT COUNT(*)
+        FROM attendees sub
+        WHERE sub.club_number = c.club_number
+        AND sub.is_kick IS NULL
+        ) AS curCount,
+        c.max_count,
+        c.meeting_date
+        FROM clubs c
+        WHERE c.festival_number = #{festivalNumber}
+        AND c.status = 1
+        AND c.purpose = #{purpose}
+        AND c.meeting_date >= CURDATE()
+        <if test="query != null and query.keyword != null and query.keyword.trim() != ''">
+            AND (
+            c.club_name LIKE CONCAT('%', REPLACE(REPLACE(REPLACE(#{query.keyword}, '!', '!!'), '%', '!%'), '_', '!_'), '%') ESCAPE '!'
+            OR c.contents LIKE CONCAT('%', REPLACE(REPLACE(REPLACE(#{query.keyword}, '!', '!!'), '%', '!%'), '_', '!_'), '%') ESCAPE '!'
+            )
+        </if>
+    </select>
+
+    <insert id="addClub" parameterType="kr.swdl.sprint2.club.vo.Club">
+        INSERT INTO clubs (
+            club_number, club_name, purpose, meeting_date,
+            created_at, status, contents, max_count, festival_number
+        ) VALUES (
+                     NEXT VALUE FOR clubs_seq, #{clubName}, #{purpose}, #{meetingDate},
+                     NOW(), 1, #{contents}, #{maxCount}, #{festivalNumber}
+                 )
+    </insert>
+
+    <insert id="addHostRole">
+        INSERT INTO attendees (
+            attendee_id, attendee_role, club_number, is_kick, account_number
+        ) VALUES (
+                     NEXT VALUE FOR attendees_seq, 0, PREVIOUS VALUE FOR clubs_seq, NULL, #{accountNumber}
+                 )
+    </insert>
+
+    <select id="getClubDetailByFestival" resultType="kr.swdl.sprint2.club.vo.Club">
+        SELECT
+            c.club_number,
+            c.festival_number,
+            f.festival_name,
+            c.purpose,
+            c.club_name,
+            c.meeting_date,
+            c.created_at,
+            c.contents,
+            (
+                SELECT COUNT(*)
+                FROM attendees sub
+                WHERE sub.club_number = c.club_number
+                  AND sub.is_kick IS NULL
+            ) AS curCount,
+            c.max_count
+        FROM clubs c, festivals f
+        WHERE c.festival_number = f.festival_number
+          AND c.club_number = #{clubNumber}
+          AND c.status = 1
+    </select>
+
+    <select id="getClubAttendeesByFestival" resultType="kr.swdl.sprint2.club.vo.Attendee">
+        SELECT
+        a.attendee_id,
+        a.account_number,
+        acc.nickname,
+        <!-- acc.profile_image, -->
+        a.attendee_role,
+        NVL(acc.popularity, 0) AS popularity
+        FROM attendees a, accounts acc
+        WHERE a.account_number = acc.account_number
+        AND a.club_number = #{clubNumber}
+        AND a.is_kick IS NULL
+        ORDER BY a.attendee_role ASC, a.attendee_id ASC
+    </select>
+
+    <select id="getAttendeeStatus" resultType="kr.swdl.sprint2.club.vo.Attendee">
+        SELECT
+            attendee_id,
+            attendee_role,
+            club_number,
+            is_kick,
+            account_number
+        FROM attendees
+        WHERE club_number = #{clubNumber}
+          AND account_number = #{accountNumber}
+    </select>
+
+    <insert id="addAttendee">
+        INSERT INTO attendees (
+            attendee_id,
+            attendee_role,
+            club_number,
+            is_kick,
+            account_number
+        ) VALUES (
+                     NEXT VALUE FOR attendees_seq,
+                     1,
+                     #{clubNumber},
+                     NULL,
+                     #{accountNumber}
+                 )
+    </insert>
+
+    <delete id="delAttendee">
+        DELETE FROM attendees
+        WHERE club_number = #{clubNumber}
+          AND account_number = #{accountNumber}
+          AND is_kick IS NULL
+    </delete>
+
+    <update id="setAttendeeRole">
+        UPDATE attendees
+        SET attendee_role = #{attendeeRole}
+        WHERE club_number = #{clubNumber}
+          AND account_number = #{accountNumber}
+          AND is_kick IS NULL
+    </update>
+
+    <update id="delClub">
+        UPDATE clubs
+        SET status = 0
+        WHERE club_number = #{clubNumber}
+    </update>
+
+    <update id="setClub" parameterType="kr.swdl.sprint2.club.vo.Club">
+        UPDATE clubs
+        SET club_name = #{clubName},
+            purpose = #{purpose},
+            meeting_date = #{meetingDate},
+            contents = #{contents},
+            max_count = #{maxCount}
+        WHERE club_number = #{clubNumber}
+          AND status = 1
+    </update>
+
+    <update id="setKick">
+        UPDATE attendees
+        SET is_kick = 1
+        WHERE club_number = #{clubNumber}
+          AND account_number = #{accountNumber}
+          AND attendee_role = 1
+          AND is_kick IS NULL
+    </update>
+
+    <select id="getCountAttendee" resultType="int">
+        SELECT COUNT(*)
+        FROM attendees
+        WHERE club_number = #{clubNumber}
+          AND account_number = #{accountNumber}
+          AND is_kick IS NULL
+    </select>
+
+    <update id="setPopularity">
+        UPDATE accounts
+        SET popularity = popularity + #{point}
+        WHERE account_number = #{accountNumber}
+    </update>
 
 </mapper>

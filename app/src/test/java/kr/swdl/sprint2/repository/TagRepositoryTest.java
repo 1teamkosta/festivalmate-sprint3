@@ -5,14 +5,18 @@ import kr.swdl.sprint2.util.properties.TagType;
 import kr.swdl.sprint2.tag.vo.Tag;
 import kr.swdl.sprint2.tag.TagListQuery;
 import kr.swdl.sprint2.tag.repository.TagRepository;
+import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @SpringBootTest
 @Transactional
+@Log4j2
 public class TagRepositoryTest {
     @Autowired
     private TagRepository tagRepo;
@@ -102,5 +106,14 @@ public class TagRepositoryTest {
                 .status(status.hidden()).tagName("updateTagName")
                 .tagType(tagType.target()).color("#0000FF")
                 .contents("updateContents").build());
+    }
+
+    @Test
+    public void getMyTags() {
+        List<Tag> myTags = tagRepo.getMyTags(2);
+        Assertions.assertEquals(5, myTags.size());
+
+        List<Tag> notFound = tagRepo.getMyTags(200);
+        Assertions.assertEquals(0, notFound.size());
     }
 }
