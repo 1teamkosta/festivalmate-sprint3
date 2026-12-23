@@ -12,6 +12,17 @@ axiosApi.interceptors.request.use((config) => {
   return config;
 });
 
+axiosApi.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401 && error.config?.url !== "/login") {
+      sessionStorage.removeItem("__au__");
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);
+
 export async function requestData<T>(config: AxiosRequestConfig) {
   const response = await axiosApi.request<T>(config);
   return response.data;
