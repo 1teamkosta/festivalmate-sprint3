@@ -48,9 +48,6 @@ function FestivalsFilter() {
     );
   }
   const filterHandling = () => {
-
-  
-
   saveFestivalSearch({
     page:prev?.page,
     searchBy:prev?.searchBy,

@@ -38,6 +38,7 @@ function SearchField(props: SearchFieldProps) {
       <input
         type="search"
         defaultValue={props.value ?? ""}
+        value={keyword}
         onChange={(e) => setKeyword(e.target.value)} // 추가
         onKeyDown={(e) => { if (e.key === "Enter") handleSearch();}}//추가
         placeholder={props.placeholder}

@@ -6,7 +6,6 @@ import RoundButton from "../../components/common/RoundButton";
 import SearchField from "../../components/common/SearchField";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
-import { festivals } from "../../sampleData/festivalData";
 import "./festivals.css";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -87,7 +86,7 @@ function Festivals() {
           </div>
           <Link to="/festivalsFilter" onClick={filterHandling}>필터</Link>
         </div>
-        <SearchField searchStyle="outlined" searchBy={searchBy} onChangeSearchBy={setSearchBy} onSearch={(newKeyword) => {setPage(1); setKeyword(newKeyword);}} />
+        <SearchField searchStyle="outlined" onChangeSearchBy={setSearchBy} onSearch={(newKeyword) => {setPage(1); setKeyword(newKeyword);}} />
         <div className="festivals-list">
           {festivalCards}
         </div>
