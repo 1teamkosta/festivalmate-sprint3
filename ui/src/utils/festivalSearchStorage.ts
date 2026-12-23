@@ -1,8 +1,8 @@
 interface FestivalSearch {
   page? : number;
-  searchBy? : string;
-  keyword? : string;
-  progressStatus : 0 | 1 | 2 | null;
+  searchBy? : string | null;
+  keyword? : string | null;
+  progressStatus? : 0 | 1 | 2 | null;
   tagNumbers? : number[];
   sortType?: string;
   sortDirection? : string;

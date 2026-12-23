@@ -1,18 +1,45 @@
 import { Cancel01Icon, FavouriteIcon, ThumbsDownEllipseIcon, ThumbsUpEllipseIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import BottomNav from "../../components/layout/BottomNav";
 import Header from "../../components/layout/Header";
 import { useGoBack } from "../../hooks/useGoBack";
-import { festivals, relatedTags } from "../../sampleData/festivalData";
 import "../../components/common/common.css";
 import "./festivalDetail.css";
+import { useEffect, useState } from "react";
+import type { Festival } from "../../types/festival";
+import axios from "axios";
+
 
 function FestivalDetail() {
-  const goBack = useGoBack("/");
-  const festival = festivals[0];
-
+  const goBack = useGoBack("/user/");
+  const [festival, setFetival] = useState<Festival>();
   const tagChips = [];
+  const [isLike, setIsLike] = useState(0);
+  const [review, setReview] = useState(0);
+  const relatedTags = festival?.addTag ?? [];
+  const location = useLocation();
+  const festivalNumber = location.state?.festivalNumber;
+
+  axios.defaults.withCredentials = true;
+
+
+  useEffect(() =>{
+    axios.get(`http://192.168.0.46:8881/festival/${festivalNumber}`)
+    .then(response =>{
+      setFetival(response.data);
+      setIsLike(response.data.festivalLike);
+      setReview(response.data.festivalReview);
+    })
+    .catch(error =>{
+      console.error("연결 실패", error);
+    })
+  },[]);
+
+  if (!festival) {
+  return <div>축제 정보를 불러오는 중입니다.</div>;
+}
+
 
   for (let i = 0; i < relatedTags.length; i++) {
     const tag = relatedTags[i];
@@ -22,6 +49,32 @@ function FestivalDetail() {
       </span>
     );
   }
+
+  const isLikeHandling = () =>{
+    if (isLike) {
+      axios.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`);
+      setIsLike(0);
+    } else {
+      axios.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`);
+      setIsLike(1);
+    }
+  }
+  const reviewHandling = async (rating: number) =>{
+  if(review === rating){
+    axios.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`)
+    setReview(2);
+  }else if (review != 2) {
+    rating === 1? 0 : 1;
+    axios.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`);
+    axios.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
+    setReview(rating);
+  } else {
+    axios.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
+    setReview(rating);
+  }
+} 
+
+
 
   return (
     <>
@@ -41,14 +94,14 @@ function FestivalDetail() {
             </div>
             <div className="festival-info">
               <div className="festival-reactions">
-                <button type="button"><HugeiconsIcon icon={FavouriteIcon} size={28} /></button>
-                <button type="button"><HugeiconsIcon icon={ThumbsUpEllipseIcon} size={28} /></button>
-                <button type="button"><HugeiconsIcon icon={ThumbsDownEllipseIcon} size={28} /></button>
+                <button type="button" onClick={isLikeHandling}><HugeiconsIcon icon={FavouriteIcon} size={28} color={isLike ? "#FF0000" : "#000000"} fill={isLike ? "#FF0000" : "none"}/></button>
+                <button type="button" onClick={() => reviewHandling(1)} ><HugeiconsIcon icon={ThumbsUpEllipseIcon} size={28} color={review === 1 ? "#008cff" : "#000000"} /></button>
+                <button type="button" onClick={() => reviewHandling(0)}><HugeiconsIcon icon={ThumbsDownEllipseIcon} size={28} color={review === 0 ? "#FF0000" : "#000000"}/></button>
               </div>
               <h2>{festival.festivalName}</h2>
               <p>대표 축제장르</p>
               <span className="festival-chip" style={{ backgroundColor: festival.color }}>
-                {festival.tagName}
+                {festival.mainTag}
               </span>
             </div>
           </div>
