@@ -1,29 +1,27 @@
 import type { ClubDetail } from "../types/ClubDetail";
 import { requestData } from "./axiosApi";
 
-export function getClubDetail(clubNumber: number, accountNumber: number) {
+// [수정] 백엔드가 JWT에서 회원번호를 추출하므로 accountNumber / hostAccountNumber 파라미터 제거
+export function getClubDetail(clubNumber: number) {
   return requestData<ClubDetail>({
     method: "GET",
     url: `/user/club/${clubNumber}`,
-    params: { accountNumber },
     withCredentials: true,
   });
 }
 
-export function joinClub(clubNumber: number, accountNumber: number) {
+export function joinClub(clubNumber: number) {
   return requestData<void>({
     method: "POST",
     url: `/user/club/${clubNumber}/attendees`,
-    params: { accountNumber },
     withCredentials: true,
   });
 }
 
-export function leaveClub(clubNumber: number, accountNumber: number) {
+export function leaveClub(clubNumber: number) {
   return requestData<void>({
     method: "DELETE",
     url: `/user/club/${clubNumber}/attendees`,
-    params: { accountNumber },
     withCredentials: true,
   });
 }
@@ -36,31 +34,31 @@ export function deleteClub(clubNumber: number) {
   });
 }
 
-export function kickClubAttendee( clubNumber: number, hostAccountNumber: number, targetAccountNumber: number) {
+export function kickClubAttendee(clubNumber: number, targetAccountNumber: number) {
   return requestData<void>({
     method: "PUT",
     url: `/user/club/${clubNumber}/attendees/${targetAccountNumber}/kick`,
-    params: { hostAccountNumber },
     withCredentials: true,
   });
 }
 
-export function updateAttendeePopularity( clubNumber: number, accountNumber: number,
-  reviewedAccountNumber: number, point: 1 | -1) {
+export function updateAttendeePopularity(
+  clubNumber: number,
+  reviewedAccountNumber: number,
+  point: 1 | -1
+) {
   return requestData<void>({
     method: "POST",
     url: `/user/club/${clubNumber}/popularity`,
-    params: { accountNumber },
     data: { reviewedAccountNumber, point },
     withCredentials: true,
   });
 }
 
-export function transferClubHost( clubNumber: number, hostAccountNumber: number, targetAccountNumber: number) {
+export function transferClubHost(clubNumber: number, targetAccountNumber: number) {
   return requestData<void>({
     method: "PUT",
     url: `/user/club/${clubNumber}/host/${targetAccountNumber}`,
-    params: { hostAccountNumber },
     withCredentials: true,
   });
 }

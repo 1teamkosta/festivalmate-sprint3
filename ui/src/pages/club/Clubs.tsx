@@ -6,9 +6,6 @@ import SearchField from "../../components/common/SearchField";
 import Header from "../../components/layout/Header";
 import BottomNav from "../../components/layout/BottomNav";
 import { useGoBack } from "../../hooks/useGoBack";
-import { useEffect, useState } from "react";
-import { getMyClubs } from "../../utils/clubApi";
-import type { MyClubs, ClubPurpose, MyClubQuery } from "../../types/club";
 import ClubTabs from "./ClubsTabs";
 import type { ClubsProps } from "../../types/club";
 
@@ -46,7 +43,11 @@ function Clubs(props: ClubsProps) {
   for (let i = 0; i < props.clubs.length; i++) {
     const club = props.clubs[i];
     clubCards.push(
-      <Link key={club.clubNumber} to={props.myClubs ? "/user/myClubDetail" : "/user/clubDetail"}>
+      <Link
+        key={club.clubNumber}
+        to={props.myClubs ? "/user/myClubDetail" : "/user/clubDetail"}
+        state={{ clubNumber: club.clubNumber }}
+      >
         <ClubCard {...club} />
       </Link>
     );
@@ -82,7 +83,11 @@ function Clubs(props: ClubsProps) {
           {clubCards}
         </div>
         {!props.myClubs && (
-          <Link className="round-button round-button-icon club-add" to="/user/clubsForm">
+          <Link
+            className="round-button round-button-icon club-add"
+            to={props.addLink ?? "/user/addClub"}
+            state={props.addState}
+          >
             <HugeiconsIcon icon={Add01Icon} size={36} strokeWidth={2.6} />
           </Link>
         )}

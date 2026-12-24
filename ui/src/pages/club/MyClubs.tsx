@@ -1,25 +1,17 @@
-// import Clubs from "./Clubs";
-
-// function MyClubs() {
-//   return <Clubs myClubs />;
-// }
-
-// export default MyClubs;
-
 import { useEffect, useState } from "react";
 import { getMyClubs } from "../../utils/clubApi";
-import type { ClubsProps, MyClubs, ClubPurpose, MyClubQuery } from "../../types/club";
+import type { MyClubs as MyClubsType, ClubPurpose, MyClubQuery } from "../../types/club";
 import Clubs from "./Clubs";
 
 function MyClubs() {
-  const [clubs, setClubs] = useState<MyClubs[]>([]);
+  const [clubs, setClubs] = useState<MyClubsType[]>([]);
   const [purpose, setPurpose] = useState<ClubPurpose>("음식메이트");
   const [keyword, setKeyword] = useState("");
   const [page, setPage] = useState(1);
-  const accountNumber = 25; // 테스트용 변경필요
 
   useEffect(() => {
-    const params: MyClubQuery = { accountNumber, purpose, page };
+    // [수정] 백엔드가 JWT에서 회원번호를 추출하므로 accountNumber 없이 바로 조회
+    const params: MyClubQuery = { purpose, page };
     if (keyword) {
       params.keyword = keyword;
     }
@@ -32,7 +24,7 @@ function MyClubs() {
       .catch((err) => {
         console.error("내 모임 조회 실패:", err);
       });
-  }, [accountNumber, purpose, page, keyword]);
+  }, [purpose, page, keyword]);
 
   return (
     <Clubs

@@ -5,10 +5,9 @@ import MyFestivalReviews from './pages/user/MyFestivalReviews'
 import Festivals from './pages/festival/Festivals'
 import FestivalDetail from './pages/festival/FestivalDetail'
 import FestivalsFilter from './pages/festival/FestivalsFilter'
-import MyClubs from './pages/club/MyClubs'
+import MyClubs from './pages/club/MyClubs' // [수정] 41번째 줄에서 사용 중이므로 주석 해제
 import FindClubs from './pages/club/FindClubs'
 import ClubDetail from './pages/club/ClubDetail'
-import ClubsForm from './pages/club/ClubsForm'
 import Notices from './pages/notice/Notices'
 import NoticesDetail from './pages/notice/NoticesDetail'
 import Signup from './pages/auth/Signup'
@@ -18,7 +17,7 @@ import GoogleOAuth from './pages/auth/GoogleOAuth'
 import { useSavePage } from './hooks/useSavePage'
 import RequireLogin from './components/common/RequireLogin'
 import AddClub from './pages/club/AddClub' // [추가]
-
+import SetClub from './pages/club/SetClub'
 
 function FestivalApp() {
   useSavePage()
@@ -40,8 +39,9 @@ function FestivalApp() {
           <Route path='clubDetail' element={<ClubDetail />} />
           <Route path='myClubs' element={<MyClubs />} />
           <Route path='myClubDetail' element={<ClubDetail myClub />} />
-          <Route path='editClub' element={<ClubsForm edit />} />
-          <Route path='clubsForm' element={<ClubsForm />} />
+          <Route path="clubDetail/:clubNumber" element={<ClubDetail />} />
+          <Route path='setClub' element={<SetClub/>} />
+          {/* <Route path='clubsForm' element={<ClubsForm />} /> */}
           <Route path='addClub' element={<AddClub />} /> {/* [추가] */}
           <Route path='mypage' element={<MyPage />} />
           <Route path='myFestivalLikes' element={<MyFestivalLikes />} />

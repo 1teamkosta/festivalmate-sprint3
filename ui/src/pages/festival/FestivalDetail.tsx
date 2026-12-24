@@ -128,7 +128,7 @@ function FestivalDetail() {
           </section>
 
           <div className="festival-links">
-            <Link className="button button-outline" to="/user/clubsForm"  state={{ festivalNumber: festival.festivalNumber, festivalName: festival.festivalName }}>모임 개설</Link>
+            <Link className="button button-outline" to="/user/addClub"  state={{ festivalNumber: festival.festivalNumber, festivalName: festival.festivalName }}>모임 개설</Link>
             <Link className="button button-outline" to="/user/findClubs" state={{ festivalNumber: festival.festivalNumber}}>모임 찾기</Link>
           </div>
         </article>

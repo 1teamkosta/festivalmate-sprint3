@@ -20,10 +20,15 @@ export interface ClubsProps {
   onPurposeChange: (purpose: ClubPurpose) => void;
   onSearch: (keyword: string) => void;
   addLink?: string;
+  // [추가] 모임 생성 페이지로 전달할 축제 정보(state)
+  addState?: {
+    festivalNumber?: number;
+    festivalName?: string;
+  };
 }
 
 export interface MyClubQuery {
-  accountNumber: number;
+  // [수정] 백엔드가 JWT에서 회원번호를 추출하므로 accountNumber 제거
   purpose?: ClubPurpose;
   keyword?: string;
   page?: number;
@@ -50,7 +55,7 @@ export interface PageResponse<T> {
 
 export interface ClubRequest {
   festivalNumber: number;
-  accountNumber: number;
+  // [수정] 백엔드가 JWT에서 회원번호를 추출하므로 accountNumber 제거
   purpose: ClubPurpose;
   clubName: string;
   meetingDate: string;

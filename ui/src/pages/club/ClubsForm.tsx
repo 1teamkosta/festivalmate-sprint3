@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import TextField from "../../components/common/TextField";
@@ -17,13 +16,18 @@ function ClubsForm(props:ClubsFormProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
   const formData = new FormData(e.currentTarget);
+  const rawDate = String(formData.get("meetingDate") ?? "");
+  if (!rawDate) {
+    alert("모임일시를 선택해주세요.");
+    return;
+  }
+  const meetingDate = rawDate.includes("T") ? rawDate : `${rawDate}T00:00:00+09:00`;
 
   props.onSubmit({
-    festivalNumber: props.festivalNumber, 
-    accountNumber: 25,
+    festivalNumber: props.festivalNumber,
     purpose: String(formData.get("purpose") ?? "축제메이트") as ClubPurpose,
     clubName: String(formData.get("clubName") ?? ""),
-    meetingDate: String(formData.get("meetingDate") ?? ""),
+    meetingDate,
     contents: String(formData.get("contents") ?? ""),
     maxCount: Number(formData.get("maxCount") ?? 1),
   });
@@ -53,7 +57,7 @@ function ClubsForm(props:ClubsFormProps) {
           </fieldset>
 
           <TextField label="모임이름" name="clubName" inputStyle="outline" value={club?.clubName} />
-          <label>모임일시<input type="date" name="meetingDate" defaultValue={club?.meetingDate?.replaceAll(".", "-")} /></label>
+          <label>모임일시<input type="date" name="meetingDate" defaultValue={club?.meetingDate?.slice(0, 10).replaceAll(".", "-")} /></label>
           <label>내용<textarea name="contents" defaultValue={club?.contents ?? ""} /></label>
           <label>참여 인원
             <select name="maxCount" defaultValue={club?.maxCount ?? 1}>
