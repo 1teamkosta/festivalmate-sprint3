@@ -104,7 +104,7 @@ function Festivals() {
           {festivalCards}
         </div>
         <div className="festivals-up">
-          <RoundButton buttonStyle="up" />
+          <RoundButton buttonStyle="up" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}/>
         </div>
       </main>
       <BottomNav />
