@@ -26,7 +26,7 @@ function FestivalDetail() {
 
 
   useEffect(() =>{
-    axios.get(`http://192.168.0.46:8881/festival/${festivalNumber}`)
+    axios.get(`http://localhost:8881/festival/${festivalNumber}`)
     .then(response =>{
       setFetival(response.data);
       setIsLike(response.data.festivalLike);
@@ -53,26 +53,26 @@ function FestivalDetail() {
 
   const isLikeHandling = () =>{
     if (isLike) {
-      axiosApi.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`,{
+      axiosApi.delete(`http://localhost:8881/user/festival/${festivalNumber}/like`,{
         
       });
       setIsLike(0);
     } else {
-      axiosApi.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`);
+      axiosApi.post(`http://localhost:8881/user/festival/${festivalNumber}/like`);
       setIsLike(1);
     }
   }
   const reviewHandling = async (rating: number) =>{
   if(review === rating){
-    axiosApi.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`)
+    axiosApi.delete(`http://localhost:8881/user/festival/${festivalNumber}/review`)
     setReview(2);
   }else if (review != 2) {
     rating === 1? 0 : 1;
-    axiosApi.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`);
-    axiosApi.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
+    axiosApi.delete(`http://localhost:8881/user/festival/${festivalNumber}/review`);
+    axiosApi.post(`http://localhost:8881/user/festival/${festivalNumber}/review?review=${rating}`);
     setReview(rating);
   } else {
-    axiosApi.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
+    axiosApi.post(`http://localhost:8881/user/festival/${festivalNumber}/review?review=${rating}`);
     setReview(rating);
   }
 } 
