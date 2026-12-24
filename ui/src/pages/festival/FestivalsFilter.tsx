@@ -23,7 +23,7 @@ function FestivalsFilter() {
   
 
   useEffect(() =>{
-    axios.get("http://192.168.0.46:8881/festivalsFilter")
+    axios.get("http://localhost:8881/festivalsFilter")
     .then(response =>{
       setfilterTags(response.data);
     })
@@ -49,7 +49,7 @@ function FestivalsFilter() {
   }
   const filterHandling = () => {
   saveFestivalSearch({
-    page:prev?.page,
+    page:1,
     searchBy:prev?.searchBy,
     keyword:prev?.keyword,
     sortType:prev?.sortType,
