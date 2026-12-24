@@ -9,6 +9,7 @@ import "./festivalDetail.css";
 import { useEffect, useState } from "react";
 import type { Festival } from "../../types/festival";
 import axios from "axios";
+import { axiosApi } from "../../utils/axiosApi";
 
 
 function FestivalDetail() {
@@ -52,24 +53,26 @@ function FestivalDetail() {
 
   const isLikeHandling = () =>{
     if (isLike) {
-      axios.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`);
+      axiosApi.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`,{
+        
+      });
       setIsLike(0);
     } else {
-      axios.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`);
+      axiosApi.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/like`);
       setIsLike(1);
     }
   }
   const reviewHandling = async (rating: number) =>{
   if(review === rating){
-    axios.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`)
+    axiosApi.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`)
     setReview(2);
   }else if (review != 2) {
     rating === 1? 0 : 1;
-    axios.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`);
-    axios.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
+    axiosApi.delete(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review`);
+    axiosApi.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
     setReview(rating);
   } else {
-    axios.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
+    axiosApi.post(`http://192.168.0.46:8881/user/festival/${festivalNumber}/review?review=${rating}`);
     setReview(rating);
   }
 } 
@@ -112,9 +115,9 @@ function FestivalDetail() {
               {tagChips}
             </dd>
             <dt>일정</dt>
-            <dd>{festival.startDate}~{festival.endDate}</dd>
+            <dd>{festival.startDate?.slice(0, 10)}~{festival.endDate?.slice(0, 10)}</dd>
             <dt>진행상황</dt>
-            <dd>{festival.progressStatus}</dd>
+            <dd>{festival.progressStatus === 0 ? "종료" : festival.progressStatus === 1 ? "진행중" : festival.progressStatus === 2 ? "예정" : ""}</dd>
             <dt>장소</dt>
             <dd>{festival.address}</dd>
           </dl>
@@ -125,8 +128,8 @@ function FestivalDetail() {
           </section>
 
           <div className="festival-links">
-            <Link className="button button-outline" to="/user/clubsForm">모임 개설</Link>
-            <Link className="button button-outline" to="/user/findClubs">모임 찾기</Link>
+            <Link className="button button-outline" to="/user/clubsForm"  state={{ festivalNumber: festival.festivalNumber, festivalName: festival.festivalName }}>모임 개설</Link>
+            <Link className="button button-outline" to="/user/findClubs" state={{ festivalNumber: festival.festivalNumber}}>모임 찾기</Link>
           </div>
         </article>
       </main>

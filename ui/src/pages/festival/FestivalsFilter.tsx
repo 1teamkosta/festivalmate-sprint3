@@ -48,11 +48,8 @@ function FestivalsFilter() {
     );
   }
   const filterHandling = () => {
-
-  
-
   saveFestivalSearch({
-    page:prev?.page,
+    page:1,
     searchBy:prev?.searchBy,
     keyword:prev?.keyword,
     sortType:prev?.sortType,
