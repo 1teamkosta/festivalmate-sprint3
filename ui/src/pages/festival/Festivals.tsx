@@ -38,7 +38,9 @@ function Festivals() {
           }
     })
     .then(response => {
-      setFetival(response.data.list);
+      const list = response.data.list ?? [];
+      setFetival((prev) => (page === 1 ? list : [...prev, ...list]));
+      // setFetival(response.data.list);
     })
     .catch(error =>{
       console.error("연결 실패", error);
@@ -70,6 +72,17 @@ function Festivals() {
     navigate("/festivalsFilter", {
     });
   };
+
+  // 2. 스크롤 끝 감지 (window 스크롤 기준)
+  useEffect(() => {
+    const onScroll = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
+      if (nearBottom) setPage((p) => p + 1);
+    };
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
