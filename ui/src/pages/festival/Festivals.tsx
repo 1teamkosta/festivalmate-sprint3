@@ -26,7 +26,7 @@ function Festivals() {
   useEffect(() =>{
     
 
-    axios.get("http://192.168.0.46:8881/festivals",{
+    axios.get("http://localhost:8881/festivals",{
           params: {
             page:page,
             searchBy:searchBy,
