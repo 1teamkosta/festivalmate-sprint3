@@ -1,30 +1,32 @@
-// import Clubs from "./Clubs";
-
-// function FindClubs() {
-//   return <Clubs />;
-// }
-
-// export default FindClubs;
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+// [수정] location.state로 전달되는 축제 정보를 받기 위해 useLocation 추가
+import { useLocation, useSearchParams } from "react-router";
 import { getMyClubsByFestival } from "../../utils/clubApi";
 import type { MyClubs, ClubPurpose, MyClubQuery } from "../../types/club";
 import Clubs from "./Clubs";
 
+interface FindClubsLocationState {
+  festivalNumber?: number;
+  festivalName?: string;
+}
+
 function FindClubs() {
   const [searchParams] = useSearchParams();
-  const festivalNumber = Number(searchParams.get("festivalNumber"));
+  const location = useLocation();
+  const state = (location.state as FindClubsLocationState | null) ?? {};
+  const festivalNumber = state.festivalNumber ?? Number(searchParams.get("festivalNumber"));
+  const festivalName = state.festivalName ?? searchParams.get("festivalName") ?? "";
 
   const [clubs, setClubs] = useState<MyClubs[]>([]);
   const [purpose, setPurpose] = useState<ClubPurpose>("음식메이트");
   const [keyword, setKeyword] = useState("");
   const [page, setPage] = useState(1);
-  const accountNumber = 25; // 테스트용 변경필요
 
   useEffect(() => {
+    // [수정] 백엔드가 JWT에서 회원번호를 추출하므로 festivalNumber만 확인하고 조회
     if (!festivalNumber) return;
 
-    const params: MyClubQuery = { accountNumber, purpose, page };
+    const params: MyClubQuery = { purpose, page };
     if (keyword) {
       params.keyword = keyword;
     }
@@ -37,7 +39,7 @@ function FindClubs() {
       .catch((err) => {
         console.error("축제별 모임 조회 실패:", err);
       });
-  }, [festivalNumber, accountNumber, purpose, page, keyword]);
+  }, [festivalNumber, purpose, page, keyword]);
 
   return (
     <Clubs
@@ -52,7 +54,9 @@ function FindClubs() {
         setKeyword(nextKeyword);
         setPage(1);
       }}
-      addLink={`/user/clubsForm?festivalNumber=${festivalNumber}`}
+      // [수정] 모임 생성 페이지 경로를 addClub으로 맞추고 축제 일련번호/이름을 state로 전달
+      addLink="/user/addClub"
+      addState={{ festivalNumber, festivalName }}
     />
   );
 }

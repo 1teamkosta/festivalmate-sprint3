@@ -1,4 +1,5 @@
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
+// [수정] /user/clubDetail/:clubNumber URL 경로 파라미터를 읽기 위해 useParams 추가
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Header from "../../components/layout/Header";
@@ -14,7 +15,9 @@ function ClubDetail(props: { myClub?: boolean }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
-  const clubNumber = location.state?.clubNumber ?? Number(searchParams.get("clubNumber"));
+  // [추가] URL 경로 파라미터(:clubNumber) 지원
+  const { clubNumber: paramClubNumber } = useParams();
+  const clubNumber = Number(paramClubNumber) || location.state?.clubNumber || Number(searchParams.get("clubNumber"));
   const {
     club, myAccountNumber, message, join, leave, removeClub, kickAttendee, transferHost, updatePopularity,
   } = useClubDetail(clubNumber); //커스텀훅
@@ -32,7 +35,8 @@ function ClubDetail(props: { myClub?: boolean }) {
     if (!confirm("모임에 탈퇴할까요?")) return;
     try {
       await leave();
-      navigate("/user/findClubs", { replace: true });
+      // [수정] 탈퇴 후 /user/findClubs 고정 이동 대신 이전 화면으로 이동
+      goBack();
     } catch {
       alert("모임에서 탈퇴하지 못했어요.");
     }
@@ -84,7 +88,18 @@ function ClubDetail(props: { myClub?: boolean }) {
         <p className="club-description">{club.contents}</p>
         {isHost && (
           <div className="club-edit">
-            <Link className="button button-edit" to="/user/editClub" state={{ clubNumber: club.clubNumber }}>수정</Link>
+            {/* [수정] 라우트 경로를 setClub으로 맞추고 축제 정보만 state로 전달 (accountNumber는 JWT 처리) */}
+            <Link
+              className="button button-edit"
+              to="/user/setClub"
+              state={{
+                clubNumber: club.clubNumber,
+                festivalNumber: club.festivalNumber,
+                festivalName: club.festivalName,
+              }}
+            >
+              수정
+            </Link>
             <Button buttonStyle="delete" onClick={handleRemove}>삭제</Button>
           </div>
         )}

@@ -18,11 +18,11 @@ export function getMyClubsByFestival(festivalNumber: number, query: MyClubQuery)
   });
 }
 
-export function addClub(Request: ClubRequest, accountNumber: number) {
+// [수정] 백엔드가 JWT에서 회원번호를 추출하므로 accountNumber 파라미터 제거
+export function addClub(Request: ClubRequest) {
   return requestData<void>({
     method: "POST",
     url: "/user/club",
-    params: { accountNumber },
     data: Request,
   });
 }
