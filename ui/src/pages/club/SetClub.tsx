@@ -8,6 +8,7 @@ import ClubsForm from "./ClubsForm";
 
 interface EditClubLocationState {
   clubNumber?: number;
+  accountNumber?: number;
   festivalNumber?: number;
   festivalName?: string;
 }
@@ -17,6 +18,7 @@ function EditClub() {
   const location = useLocation();
   const state = (location.state as EditClubLocationState | null) ?? {};
 
+  const accountNumber = state.accountNumber ?? 25; // 임시 테스트용
   const clubNumber = state.clubNumber ?? 1; // 임시 테스트용 (DB에 있는 모임 번호)
   const [club, setClubData] = useState<ClubDetail | undefined>(undefined);
 
@@ -27,17 +29,17 @@ function EditClub() {
       .then((data: ClubDetail) => {
         setClubData(data);
       })
-      .catch((err: unknown) => {
+      .catch((err) => {
         console.error("모임 정보 조회 실패:", err);
       });
-  }, [clubNumber]);
+  }, [clubNumber, accountNumber]);
 
   const handleEdit = (data: ClubRequest) => {
     setClub(clubNumber, data)
       .then(() => {
         navigate(`/user/clubDetail/${clubNumber}`, { replace: true });
       })
-      .catch((err: unknown) => {
+      .catch((err) => {
         console.error("모임 수정 실패:", err);
       });
   };
