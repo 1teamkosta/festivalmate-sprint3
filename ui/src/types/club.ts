@@ -1,3 +1,16 @@
+export interface Club {
+  clubNumber: number;
+  clubName?: string;
+  purpose?: string;
+  meetingDate?: string;
+  createdAt?: string;
+  status?: number;
+  contents?: string | null;
+  maxCount?: number;
+  curCount?: number;
+  festivalNumber?: number;
+}
+
 export type ClubPurpose = "축제메이트" | "음식메이트";
 
 export interface ClubsProps {
